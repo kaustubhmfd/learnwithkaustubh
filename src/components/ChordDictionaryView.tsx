@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { RotateCcw, Search, SlidersHorizontal, Volume2 } from 'lucide-react';
 import { pianoEngine } from '../audio/pianoEngine';
 import { CHORD_FAMILIES, getAllChords, getChordsForRoot } from '../theory/chords';
@@ -28,6 +28,8 @@ export const ChordDictionaryView: React.FC<ChordDictionaryViewProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<'default' | 'name' | 'notes'>('default');
   const [showFilters, setShowFilters] = useState(false);
+  const [playingChordId, setPlayingChordId] = useState<string | null>(null);
+  const playTokenRef = useRef(0);
 
   const sourceChords = useMemo(() => {
     if (selectedRoot === 'all') return getAllChords(notation);
@@ -107,9 +109,19 @@ export const ChordDictionaryView: React.FC<ChordDictionaryViewProps> = ({
 
   const quickPlay = (e: React.MouseEvent, chord: ChordInstance) => {
     e.stopPropagation();
+    const token = ++playTokenRef.current;
+    setPlayingChordId(chord.id);
     const baseMidi = 60 + chord.rootPc;
     const midis = chord.intervals.map((iv) => baseMidi + iv);
-    pianoEngine.playChord(midis, { durationSec: 1.5, strumMs: 0 });
+    pianoEngine.playChord(midis, {
+      durationSec: 1.5,
+      strumMs: 0,
+      onComplete: () => {
+        if (playTokenRef.current === token) {
+          setPlayingChordId(null);
+        }
+      },
+    });
   };
 
   return (
@@ -329,7 +341,9 @@ export const ChordDictionaryView: React.FC<ChordDictionaryViewProps> = ({
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {filteredChords.slice(0, 140).map((chord) => (
+          {filteredChords.slice(0, 140).map((chord) => {
+            const isPlaying = playingChordId === chord.id;
+            return (
               <div
                 key={chord.id}
                 role="button"
@@ -341,12 +355,20 @@ export const ChordDictionaryView: React.FC<ChordDictionaryViewProps> = ({
                     onSelectChord(chord);
                   }
                 }}
-                className="group flex cursor-pointer flex-col justify-between rounded-xl border border-white/[0.08] bg-[#0d0e14] p-4 transition-all hover:border-violet-400/45 hover:bg-[#12141e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+                className={`group flex cursor-pointer flex-col justify-between rounded-xl border p-4 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 active:border-violet-400/45 active:bg-[#12141e] ${
+                  isPlaying
+                    ? 'border-violet-400/55 bg-[#12141e] shadow-[0_0_20px_rgba(139,92,246,0.14)]'
+                    : 'border-white/[0.08] bg-[#0d0e14] hover:border-violet-400/45 hover:bg-[#12141e]'
+                }`}
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="truncate font-display text-2xl font-bold tracking-tight text-white group-hover:text-violet-100">
+                      <div
+                        className={`truncate font-display text-2xl font-bold tracking-tight transition-colors ${
+                          isPlaying ? 'text-violet-100' : 'text-white group-hover:text-violet-100'
+                        }`}
+                      >
                         {chord.symbol}
                       </div>
                       <div className="mt-0.5 truncate text-xs text-zinc-400">{chord.name}</div>
@@ -355,8 +377,13 @@ export const ChordDictionaryView: React.FC<ChordDictionaryViewProps> = ({
                       <button
                         type="button"
                         aria-label={`Play ${chord.name}`}
+                        aria-pressed={isPlaying}
                         onClick={(e) => quickPlay(e, chord)}
-                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-zinc-300 transition-colors hover:border-violet-400/60 hover:bg-violet-500/20 hover:text-white"
+                        className={`flex h-9 w-9 touch-manipulation items-center justify-center rounded-lg border transition-all duration-150 active:scale-95 active:border-violet-400/70 active:bg-violet-500/25 active:text-white sm:h-8 sm:w-8 ${
+                          isPlaying
+                            ? 'border-violet-400/70 bg-violet-500/25 text-white shadow-[0_0_14px_rgba(139,92,246,0.35)]'
+                            : 'border-white/[0.08] bg-white/[0.03] text-zinc-300 hover:border-violet-400/60 hover:bg-violet-500/20 hover:text-white'
+                        }`}
                       >
                         <Volume2 className="h-3.5 w-3.5" />
                       </button>
@@ -381,7 +408,8 @@ export const ChordDictionaryView: React.FC<ChordDictionaryViewProps> = ({
                   </div>
                 </div>
               </div>
-          ))}
+            );
+          })}
         </div>
       )}
 

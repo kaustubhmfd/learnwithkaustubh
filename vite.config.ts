@@ -13,6 +13,7 @@ export default defineConfig(() => {
       VitePWA({
         registerType: 'prompt',
         includeAssets: [
+          'brand-wordmark.png',
           'favicon.ico',
           'favicon-16x16.png',
           'favicon-32x32.png',

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Play, RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
 import { pianoEngine } from '../audio/pianoEngine';
 import { ALL_PITCH_CLASSES, formatRootLabel } from '../theory/notes';
@@ -33,6 +33,8 @@ export const ScaleDictionaryView: React.FC<ScaleDictionaryViewProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<'default' | 'name' | 'notes'>('default');
   const [showFilters, setShowFilters] = useState(false);
+  const [playingScaleId, setPlayingScaleId] = useState<string | null>(null);
+  const playTokenRef = useRef(0);
 
   const sourceScales = useMemo(() => {
     if (selectedRoot === 'all') return getAllScales(notation);
@@ -105,8 +107,17 @@ export const ScaleDictionaryView: React.FC<ScaleDictionaryViewProps> = ({
 
   const quickPlayScale = (e: React.MouseEvent, scale: ScaleInstance) => {
     e.stopPropagation();
+    const token = ++playTokenRef.current;
+    setPlayingScaleId(scale.id);
     const seq = getScaleMidiSequence(scale, 4, 'asc');
-    pianoEngine.playSequence(seq, { bpm: tempoBpm });
+    pianoEngine.playSequence(seq, {
+      bpm: tempoBpm,
+      onComplete: () => {
+        if (playTokenRef.current === token) {
+          setPlayingScaleId(null);
+        }
+      },
+    });
   };
 
   return (
@@ -323,7 +334,9 @@ export const ScaleDictionaryView: React.FC<ScaleDictionaryViewProps> = ({
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredScales.slice(0, 120).map((scale) => (
+          {filteredScales.slice(0, 120).map((scale) => {
+            const isPlaying = playingScaleId === scale.id;
+            return (
               <div
                 key={scale.id}
                 role="button"
@@ -335,12 +348,20 @@ export const ScaleDictionaryView: React.FC<ScaleDictionaryViewProps> = ({
                     onSelectScale(scale);
                   }
                 }}
-                className="group flex cursor-pointer flex-col justify-between rounded-xl border border-white/[0.08] bg-[#0d0e14] p-4 transition-all hover:border-teal-400/45 hover:bg-[#12141e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+                className={`group flex cursor-pointer flex-col justify-between rounded-xl border p-4 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 active:border-teal-400/45 active:bg-[#12141e] ${
+                  isPlaying
+                    ? 'border-teal-400/55 bg-[#12141e] shadow-[0_0_20px_rgba(20,184,166,0.14)]'
+                    : 'border-white/[0.08] bg-[#0d0e14] hover:border-teal-400/45 hover:bg-[#12141e]'
+                }`}
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="truncate font-display text-lg font-bold tracking-tight text-white group-hover:text-teal-100">
+                      <div
+                        className={`truncate font-display text-lg font-bold tracking-tight transition-colors ${
+                          isPlaying ? 'text-teal-100' : 'text-white group-hover:text-teal-100'
+                        }`}
+                      >
                         {scale.name}
                       </div>
                       <div className="mt-0.5 flex items-center gap-2 text-[11px] text-zinc-500">
@@ -354,10 +375,15 @@ export const ScaleDictionaryView: React.FC<ScaleDictionaryViewProps> = ({
                       <button
                         type="button"
                         aria-label={`Play ${scale.name}`}
+                        aria-pressed={isPlaying}
                         onClick={(e) => quickPlayScale(e, scale)}
-                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-zinc-300 transition-colors hover:border-teal-400/60 hover:bg-teal-500/20 hover:text-white"
+                        className={`flex h-9 w-9 touch-manipulation items-center justify-center rounded-lg border transition-all duration-150 active:scale-95 active:border-teal-400/70 active:bg-teal-500/25 active:text-white sm:h-8 sm:w-8 ${
+                          isPlaying
+                            ? 'border-teal-400/70 bg-teal-500/25 text-white shadow-[0_0_14px_rgba(20,184,166,0.35)]'
+                            : 'border-white/[0.08] bg-white/[0.03] text-zinc-300 hover:border-teal-400/60 hover:bg-teal-500/20 hover:text-white'
+                        }`}
                       >
-                        <Play className="h-3.5 w-3.5" />
+                        <Play className={`h-3.5 w-3.5 ${isPlaying ? 'fill-current' : ''}`} />
                       </button>
                     </div>
                   </div>
@@ -377,7 +403,8 @@ export const ScaleDictionaryView: React.FC<ScaleDictionaryViewProps> = ({
                   </div>
                 </div>
               </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

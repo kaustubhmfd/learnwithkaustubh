@@ -6,16 +6,14 @@ interface BrandLogoProps {
 }
 
 const SIZE_CLASSES: Record<NonNullable<BrandLogoProps['size']>, string> = {
-  mobile: 'w-[94px] aspect-[25/8]',
-  header: 'w-[108px] aspect-[25/8]',
-  footer: 'w-[122px] aspect-[25/8]',
+  mobile: 'h-[26px] w-auto',
+  header: 'h-[30px] w-auto',
+  footer: 'h-[34px] w-auto',
 };
 
 /**
- * Renders the original Learn With Kaustubh transparent PNG wordmark at exact
- * native proportions without distortion, boxes, or altering the asset.
- * The tight outer window trims only empty transparent canvas margins so the
- * wordmark sits flush and reads crisply across header and footer scales.
+ * Renders the trimmed Learn With Kaustubh transparent PNG wordmark (640x180)
+ * in normal document flow for crisp rendering across desktop, mobile, and offline PWA.
  */
 export function BrandLogo({ size = 'header', className = '' }: BrandLogoProps) {
   const [failed, setFailed] = useState(false);
@@ -33,17 +31,15 @@ export function BrandLogo({ size = 'header', className = '' }: BrandLogoProps) {
   }
 
   return (
-    <span
-      className={`relative inline-block shrink-0 overflow-hidden align-middle ${SIZE_CLASSES[size]} ${className}`}
-    >
-      <img
-        src="/assets/aistudio/Duo_Logo_a6f2888f.png"
-        alt="Learn With Kaustubh"
-        draggable={false}
-        referrerPolicy="no-referrer"
-        onError={() => setFailed(true)}
-        className="pointer-events-none absolute top-1/2 left-[-30.4%] h-auto w-[160%] max-w-none -translate-y-1/2 select-none object-contain"
-      />
-    </span>
+    <img
+      src="/brand-wordmark.png"
+      alt="Learn With Kaustubh"
+      width={640}
+      height={180}
+      loading="eager"
+      draggable={false}
+      onError={() => setFailed(true)}
+      className={`block shrink-0 select-none object-contain ${SIZE_CLASSES[size]} ${className}`}
+    />
   );
 }

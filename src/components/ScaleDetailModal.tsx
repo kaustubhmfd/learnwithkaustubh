@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpDown, Bookmark, Square, X } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpDown, Square, X } from 'lucide-react';
 import { pianoEngine } from '../audio/pianoEngine';
 import {
   getDerivedChordsForScale,
@@ -13,8 +13,6 @@ import { PianoKeyboard } from './PianoKeyboard';
 interface ScaleDetailModalProps {
   scale: ScaleInstance;
   notation: NotationMode;
-  isFavorite: boolean;
-  onToggleFavorite: (scaleId: string) => void;
   onSelectScale: (scaleId: string) => void;
   onOpenChord: (chordId: string) => void;
   onClose: () => void;
@@ -27,8 +25,6 @@ interface ScaleDetailModalProps {
 export const ScaleDetailModal: React.FC<ScaleDetailModalProps> = ({
   scale,
   notation,
-  isFavorite,
-  onToggleFavorite,
   onSelectScale,
   onOpenChord,
   onClose,
@@ -127,18 +123,6 @@ export const ScaleDetailModal: React.FC<ScaleDetailModalProps> = ({
           </div>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => onToggleFavorite(scale.id)}
-              className={`flex h-10 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors whitespace-nowrap ${
-                isFavorite
-                  ? 'border-teal-400/50 bg-teal-500/20 text-teal-200'
-                  : 'border-white/[0.1] bg-white/[0.04] text-zinc-300 hover:bg-white/10 hover:text-white'
-              }`}
-            >
-              <Bookmark className={`h-3.5 w-3.5 ${isFavorite ? 'fill-current' : ''}`} />
-              <span>{isFavorite ? 'Saved' : 'Save'}</span>
-            </button>
             <button
               type="button"
               onClick={onClose}

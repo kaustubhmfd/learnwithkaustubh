@@ -13,7 +13,10 @@ export default defineConfig(() => {
       VitePWA({
         registerType: 'prompt',
         includeAssets: [
-          'icon.svg',
+          'favicon.ico',
+          'favicon-16x16.png',
+          'favicon-32x32.png',
+          'favicon-48x48.png',
           'apple-touch-icon.png',
           'pwa-192x192.png',
           'pwa-512x512.png',
@@ -23,8 +26,8 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: '/',
-          name: 'Learn With Kaustubh — Music Theory Studio',
-          short_name: 'Kaustubh',
+          name: 'Learn With Kaustubh',
+          short_name: 'Learn With Kaustubh',
           description:
             'For musicians, by a musician. Explore chords, scales, note-based finders, local audio analysis utilities, and live online piano courses.',
           theme_color: '#060608',
@@ -55,6 +58,7 @@ export default defineConfig(() => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
+          globIgnores: ['assets/aistudio/**'],
           navigateFallback: '/index.html',
           navigateFallbackDenylist: [/^\/api\//],
           runtimeCaching: [

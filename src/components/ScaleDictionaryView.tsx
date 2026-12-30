@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Bookmark, Play, RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
+import { Play, RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
 import { pianoEngine } from '../audio/pianoEngine';
 import { ALL_PITCH_CLASSES, formatRootLabel } from '../theory/notes';
 import {
@@ -15,8 +15,6 @@ interface ScaleDictionaryViewProps {
   notation: NotationMode;
   onChangeNotation: (n: NotationMode) => void;
   onSelectScale: (scale: ScaleInstance) => void;
-  favoriteScaleIds: string[];
-  onToggleFavorite: (scaleId: string) => void;
   tempoBpm: number;
   onGoToFinder: () => void;
 }
@@ -25,8 +23,6 @@ export const ScaleDictionaryView: React.FC<ScaleDictionaryViewProps> = ({
   notation,
   onChangeNotation,
   onSelectScale,
-  favoriteScaleIds,
-  onToggleFavorite,
   tempoBpm,
   onGoToFinder,
 }) => {
@@ -36,7 +32,6 @@ export const ScaleDictionaryView: React.FC<ScaleDictionaryViewProps> = ({
   const [patternQuery, setPatternQuery] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<'default' | 'name' | 'notes'>('default');
-  const [savedOnly, setSavedOnly] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
 
   const sourceScales = useMemo(() => {
@@ -49,7 +44,6 @@ export const ScaleDictionaryView: React.FC<ScaleDictionaryViewProps> = ({
     const pQ = patternQuery.trim().toLowerCase().replace(/\s+/g, '');
 
     let list = sourceScales.filter((sc) => {
-      if (savedOnly && !favoriteScaleIds.includes(sc.id)) return false;
       if (familyFilter !== 'All' && sc.family !== familyFilter) return false;
       if (noteCountFilter !== 'all') {
         if (noteCountFilter === 8) {
@@ -86,8 +80,6 @@ export const ScaleDictionaryView: React.FC<ScaleDictionaryViewProps> = ({
     return list;
   }, [
     sourceScales,
-    savedOnly,
-    favoriteScaleIds,
     familyFilter,
     noteCountFilter,
     patternQuery,
@@ -101,7 +93,6 @@ export const ScaleDictionaryView: React.FC<ScaleDictionaryViewProps> = ({
     setNoteCountFilter('all');
     setPatternQuery('');
     setSearchQuery('');
-    setSavedOnly(false);
     setSortBy('default');
   };
 
@@ -110,7 +101,6 @@ export const ScaleDictionaryView: React.FC<ScaleDictionaryViewProps> = ({
     noteCountFilter !== 'all' ||
     patternQuery.trim() !== '' ||
     searchQuery.trim() !== '' ||
-    savedOnly ||
     selectedRoot === 'all';
 
   const quickPlayScale = (e: React.MouseEvent, scale: ScaleInstance) => {
@@ -212,19 +202,6 @@ export const ScaleDictionaryView: React.FC<ScaleDictionaryViewProps> = ({
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
             Filters
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setSavedOnly((s) => !s)}
-            className={`flex h-10 w-full items-center justify-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors whitespace-nowrap sm:w-auto ${
-              savedOnly
-                ? 'border-teal-400/60 bg-teal-500/20 text-teal-200'
-                : 'border-white/[0.09] bg-[#101219] text-zinc-300 hover:text-white'
-            }`}
-          >
-            <Bookmark className={`h-3.5 w-3.5 ${savedOnly ? 'fill-current' : ''}`} />
-            Saved
           </button>
 
           <select
@@ -346,9 +323,7 @@ export const ScaleDictionaryView: React.FC<ScaleDictionaryViewProps> = ({
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredScales.slice(0, 120).map((scale) => {
-            const isSaved = favoriteScaleIds.includes(scale.id);
-            return (
+          {filteredScales.slice(0, 120).map((scale) => (
               <div
                 key={scale.id}
                 role="button"
@@ -384,21 +359,6 @@ export const ScaleDictionaryView: React.FC<ScaleDictionaryViewProps> = ({
                       >
                         <Play className="h-3.5 w-3.5" />
                       </button>
-                      <button
-                        type="button"
-                        aria-label={isSaved ? 'Unsave scale' : 'Save scale'}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onToggleFavorite(scale.id);
-                        }}
-                        className={`flex h-8 w-8 items-center justify-center rounded-lg border transition-colors ${
-                          isSaved
-                            ? 'border-teal-400/40 bg-teal-500/20 text-teal-300'
-                            : 'border-white/[0.08] bg-white/[0.03] text-zinc-500 hover:text-white'
-                        }`}
-                      >
-                        <Bookmark className={`h-3.5 w-3.5 ${isSaved ? 'fill-current' : ''}`} />
-                      </button>
                     </div>
                   </div>
 
@@ -417,8 +377,7 @@ export const ScaleDictionaryView: React.FC<ScaleDictionaryViewProps> = ({
                   </div>
                 </div>
               </div>
-            );
-          })}
+          ))}
         </div>
       )}
     </div>

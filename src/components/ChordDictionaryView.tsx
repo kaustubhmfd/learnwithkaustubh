@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Bookmark, RotateCcw, Search, SlidersHorizontal, Volume2 } from 'lucide-react';
+import { RotateCcw, Search, SlidersHorizontal, Volume2 } from 'lucide-react';
 import { pianoEngine } from '../audio/pianoEngine';
 import { CHORD_FAMILIES, getAllChords, getChordsForRoot } from '../theory/chords';
 import { ALL_PITCH_CLASSES, formatRootLabel } from '../theory/notes';
@@ -10,8 +10,6 @@ interface ChordDictionaryViewProps {
   notation: NotationMode;
   onChangeNotation: (n: NotationMode) => void;
   onSelectChord: (chord: ChordInstance) => void;
-  favoriteChordIds: string[];
-  onToggleFavorite: (chordId: string) => void;
   initialRoot?: PitchClass;
   onGoToFinder: () => void;
 }
@@ -20,8 +18,6 @@ export const ChordDictionaryView: React.FC<ChordDictionaryViewProps> = ({
   notation,
   onChangeNotation,
   onSelectChord,
-  favoriteChordIds,
-  onToggleFavorite,
   initialRoot = 0,
   onGoToFinder,
 }) => {
@@ -31,7 +27,6 @@ export const ChordDictionaryView: React.FC<ChordDictionaryViewProps> = ({
   const [formulaQuery, setFormulaQuery] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<'default' | 'name' | 'notes'>('default');
-  const [savedOnly, setSavedOnly] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
 
   const sourceChords = useMemo(() => {
@@ -44,7 +39,6 @@ export const ChordDictionaryView: React.FC<ChordDictionaryViewProps> = ({
     const fQ = formulaQuery.trim().toLowerCase().replace(/\s+/g, '');
 
     let list = sourceChords.filter((ch) => {
-      if (savedOnly && !favoriteChordIds.includes(ch.id)) return false;
       if (familyFilter !== 'All') {
         const matchesFamily =
           ch.family === familyFilter || ch.secondaryFamilies.includes(familyFilter);
@@ -88,8 +82,6 @@ export const ChordDictionaryView: React.FC<ChordDictionaryViewProps> = ({
     return list;
   }, [
     sourceChords,
-    savedOnly,
-    favoriteChordIds,
     familyFilter,
     noteCountFilter,
     formulaQuery,
@@ -102,7 +94,6 @@ export const ChordDictionaryView: React.FC<ChordDictionaryViewProps> = ({
     noteCountFilter !== 'all' ||
     formulaQuery.trim() !== '' ||
     searchQuery.trim() !== '' ||
-    savedOnly ||
     selectedRoot === 'all';
 
   const clearFilters = () => {
@@ -111,7 +102,6 @@ export const ChordDictionaryView: React.FC<ChordDictionaryViewProps> = ({
     setNoteCountFilter('all');
     setFormulaQuery('');
     setSearchQuery('');
-    setSavedOnly(false);
     setSortBy('default');
   };
 
@@ -217,19 +207,6 @@ export const ChordDictionaryView: React.FC<ChordDictionaryViewProps> = ({
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
             Filters
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setSavedOnly((s) => !s)}
-            className={`flex h-10 w-full items-center justify-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors whitespace-nowrap sm:w-auto ${
-              savedOnly
-                ? 'border-violet-400/60 bg-violet-500/20 text-violet-200'
-                : 'border-white/[0.09] bg-[#101219] text-zinc-300 hover:text-white'
-            }`}
-          >
-            <Bookmark className={`h-3.5 w-3.5 ${savedOnly ? 'fill-current' : ''}`} />
-            Saved
           </button>
 
           <select
@@ -352,9 +329,7 @@ export const ChordDictionaryView: React.FC<ChordDictionaryViewProps> = ({
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {filteredChords.slice(0, 140).map((chord) => {
-            const isSaved = favoriteChordIds.includes(chord.id);
-            return (
+          {filteredChords.slice(0, 140).map((chord) => (
               <div
                 key={chord.id}
                 role="button"
@@ -385,21 +360,6 @@ export const ChordDictionaryView: React.FC<ChordDictionaryViewProps> = ({
                       >
                         <Volume2 className="h-3.5 w-3.5" />
                       </button>
-                      <button
-                        type="button"
-                        aria-label={isSaved ? 'Unsave chord' : 'Save chord'}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onToggleFavorite(chord.id);
-                        }}
-                        className={`flex h-8 w-8 items-center justify-center rounded-lg border transition-colors ${
-                          isSaved
-                            ? 'border-violet-400/40 bg-violet-500/20 text-violet-300'
-                            : 'border-white/[0.08] bg-white/[0.03] text-zinc-500 hover:text-white'
-                        }`}
-                      >
-                        <Bookmark className={`h-3.5 w-3.5 ${isSaved ? 'fill-current' : ''}`} />
-                      </button>
                     </div>
                   </div>
 
@@ -421,8 +381,7 @@ export const ChordDictionaryView: React.FC<ChordDictionaryViewProps> = ({
                   </div>
                 </div>
               </div>
-            );
-          })}
+          ))}
         </div>
       )}
 

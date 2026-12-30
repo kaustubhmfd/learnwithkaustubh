@@ -35,7 +35,7 @@ function readInitialRoute(): AppRoute {
 }
 
 export default function App() {
-  const { prefs, updatePrefs, toggleFavoriteChord, toggleFavoriteScale } = usePreferences();
+  const { prefs, updatePrefs } = usePreferences();
   const [route, setRoute] = useState<AppRoute>(readInitialRoute);
   const [searchOpen, setSearchOpen] = useState(false);
   const [selectedChordId, setSelectedChordId] = useState<string | null>(() => {
@@ -213,8 +213,6 @@ export default function App() {
             notation={prefs.notation}
             onChangeNotation={(n) => updatePrefs({ notation: n })}
             onSelectChord={handleOpenChord}
-            favoriteChordIds={prefs.favorites.chords}
-            onToggleFavorite={toggleFavoriteChord}
             onGoToFinder={() => handleNavigate('finder', 'chords')}
           />
         )}
@@ -224,8 +222,6 @@ export default function App() {
             notation={prefs.notation}
             onChangeNotation={(n) => updatePrefs({ notation: n })}
             onSelectScale={handleOpenScale}
-            favoriteScaleIds={prefs.favorites.scales}
-            onToggleFavorite={toggleFavoriteScale}
             tempoBpm={prefs.tempoBpm}
             onGoToFinder={() => handleNavigate('finder', 'scales')}
           />
@@ -263,8 +259,6 @@ export default function App() {
         <ChordDetailModal
           chord={selectedChord}
           notation={prefs.notation}
-          isFavorite={prefs.favorites.chords.includes(selectedChord.id)}
-          onToggleFavorite={toggleFavoriteChord}
           onClose={handleCloseChordModal}
           showLabels={prefs.showNoteLabels}
           tempoBpm={prefs.tempoBpm}
@@ -275,8 +269,6 @@ export default function App() {
         <ScaleDetailModal
           scale={selectedScale}
           notation={prefs.notation}
-          isFavorite={prefs.favorites.scales.includes(selectedScale.id)}
-          onToggleFavorite={toggleFavoriteScale}
           onSelectScale={(scaleId) => {
             setSelectedScaleId(scaleId);
             if (activeNav === 'scales') {

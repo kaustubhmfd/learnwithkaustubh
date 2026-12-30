@@ -185,10 +185,6 @@ export interface UserPreferences {
   pianoStartOctave: number;
   pianoOctaveCount: number;
   tempoBpm: number;
-  favorites: {
-    chords: string[];
-    scales: string[];
-  };
 }
 
 export interface KeyHighlight {

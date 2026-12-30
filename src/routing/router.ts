@@ -151,24 +151,21 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
   switch (route.section) {
     case 'chords':
       return {
-        title: 'Chord Dictionary — Learn With Kaustubh',
+        title: 'Learn With Kaustubh',
         description:
           'Explore major, minor, seventh, extended, altered, suspended, and slash piano chords with formulas, inversions, and audio playback.',
         robots: 'index, follow',
       };
     case 'scales':
       return {
-        title: 'Scale Dictionary — Learn With Kaustubh',
+        title: 'Learn With Kaustubh',
         description:
           'Browse major, minor, modal, pentatonic, blues, jazz, and exotic scales with derived triads, seventh chords, intervals, and audio playback.',
         robots: 'index, follow',
       };
     case 'finder':
       return {
-        title:
-          route.finderTab === 'scales'
-            ? 'Find Scales by Notes — Learn With Kaustubh'
-            : 'Find Chords by Notes — Learn With Kaustubh',
+        title: 'Learn With Kaustubh',
         description:
           'Select notes to instantly identify exact and partial chords or scales, inversions, and enharmonic equivalents.',
         robots: 'index, follow',
@@ -176,7 +173,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     case 'utilities': {
       if (route.utilityTool === 'key') {
         return {
-          title: 'Key Finder — Music Utilities | Learn With Kaustubh',
+          title: 'Learn With Kaustubh',
           description:
             'Estimate musical key, relative major/minor, and harmonic or modal scale possibilities locally in your browser using Web Audio.',
           robots: 'index, follow',
@@ -184,7 +181,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       }
       if (route.utilityTool === 'bpm') {
         return {
-          title: 'BPM Finder & Metronome — Music Utilities | Learn With Kaustubh',
+          title: 'Learn With Kaustubh',
           description:
             'Detect tempo and beat positions locally from audio files or microphone input, plus a sample-accurate 30–300 BPM metronome.',
           robots: 'index, follow',
@@ -192,14 +189,14 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       }
       if (route.utilityTool === 'timesig') {
         return {
-          title: 'Time Signature Finder — Music Utilities | Learn With Kaustubh',
+          title: 'Learn With Kaustubh',
           description:
             'Analyse recurring accent patterns and duple-vs-triple subdivisions locally in your browser to estimate time signatures.',
           robots: 'index, follow',
         };
       }
       return {
-        title: 'Music Utilities — Key, BPM & Time Signature Finder | Learn With Kaustubh',
+        title: 'Learn With Kaustubh',
         description:
           'Free local Web Audio tools for key detection, BPM detection with metronome, and time signature estimation with no API keys required.',
         robots: 'index, follow',
@@ -207,7 +204,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     }
     case 'courses':
       return {
-        title: 'Learn Piano With Kaustubh — Live Online Piano Courses',
+        title: 'Learn With Kaustubh',
         description:
           'Structured Beginner, Intermediate, Advanced, and Complete Piano Mastery online programs with live classes, recorded lectures, and WhatsApp enrolment.',
         robots: 'index, follow',

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, Bookmark, Play, Sparkles, Square, Volume2, X } from 'lucide-react';
+import { ArrowLeft, Play, Sparkles, Square, Volume2, X } from 'lucide-react';
 import { pianoEngine } from '../audio/pianoEngine';
 import { getChordInversions } from '../theory/chords';
 import { formatNotesDisplay, semitonesToIntervalName } from '../theory/notes';
@@ -10,8 +10,6 @@ import { PianoKeyboard } from './PianoKeyboard';
 interface ChordDetailModalProps {
   chord: ChordInstance;
   notation: NotationMode;
-  isFavorite: boolean;
-  onToggleFavorite: (chordId: string) => void;
   onClose: () => void;
   showLabels: boolean;
   tempoBpm: number;
@@ -20,8 +18,6 @@ interface ChordDetailModalProps {
 export const ChordDetailModal: React.FC<ChordDetailModalProps> = ({
   chord,
   notation,
-  isFavorite,
-  onToggleFavorite,
   onClose,
   showLabels,
   tempoBpm,
@@ -131,19 +127,6 @@ export const ChordDetailModal: React.FC<ChordDetailModalProps> = ({
           </div>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => onToggleFavorite(chord.id)}
-              aria-label={isFavorite ? 'Remove from saved chords' : 'Save chord'}
-              className={`flex h-10 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors whitespace-nowrap ${
-                isFavorite
-                  ? 'border-violet-400/50 bg-violet-500/20 text-violet-200'
-                  : 'border-white/[0.1] bg-white/[0.04] text-zinc-300 hover:bg-white/10 hover:text-white'
-              }`}
-            >
-              <Bookmark className={`h-3.5 w-3.5 ${isFavorite ? 'fill-current' : ''}`} />
-              <span>{isFavorite ? 'Saved' : 'Save'}</span>
-            </button>
             <button
               type="button"
               onClick={onClose}

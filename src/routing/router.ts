@@ -11,6 +11,9 @@ export type AppRoute =
   | { kind: 'section'; section: 'courses'; path: string }
   | { kind: 'not-found'; path: string };
 
+/** Production origin used for canonical URLs and social metadata. */
+export const SITE_ORIGIN = 'https://learnwithkaustubh.vercel.app';
+
 /** Canonical paths for the ONLY 5 approved main navigation sections. */
 export const SECTION_PATHS: Record<NavSection, string> = {
   chords: '/chord-dictionary',
@@ -61,12 +64,16 @@ export function parseRoute(rawPathname: string): AppRoute {
   if (lower.startsWith('/chord-dictionary/')) {
     const rest = path.slice('/chord-dictionary/'.length);
     if (!rest.includes('/') && rest.trim().length > 0) {
-      return {
-        kind: 'section',
-        section: 'chords',
-        chordId: decodeURIComponent(rest),
-        path,
-      };
+      try {
+        return {
+          kind: 'section',
+          section: 'chords',
+          chordId: decodeURIComponent(rest),
+          path,
+        };
+      } catch {
+        return { kind: 'not-found', path };
+      }
     }
     return { kind: 'not-found', path };
   }
@@ -78,12 +85,16 @@ export function parseRoute(rawPathname: string): AppRoute {
   if (lower.startsWith('/scale-dictionary/')) {
     const rest = path.slice('/scale-dictionary/'.length);
     if (!rest.includes('/') && rest.trim().length > 0) {
-      return {
-        kind: 'section',
-        section: 'scales',
-        scaleId: decodeURIComponent(rest),
-        path,
-      };
+      try {
+        return {
+          kind: 'section',
+          section: 'scales',
+          scaleId: decodeURIComponent(rest),
+          path,
+        };
+      } catch {
+        return { kind: 'not-found', path };
+      }
     }
     return { kind: 'not-found', path };
   }
@@ -233,13 +244,21 @@ export function applyRouteSeo(route: AppRoute): void {
   upsertMeta('name', 'twitter:title', meta.title);
   upsertMeta('name', 'twitter:description', meta.description);
 
-  const canonicalUrl = `${window.location.origin}${route.path}`;
+  const canonicalUrl = `${SITE_ORIGIN}${route.path}`;
   upsertMeta('property', 'og:url', canonicalUrl);
-  let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-  if (!canonical) {
-    canonical = document.createElement('link');
+
+  const existingCanonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (route.kind === 'not-found') {
+    existingCanonical?.remove();
+    return;
+  }
+
+  if (existingCanonical) {
+    existingCanonical.setAttribute('href', canonicalUrl);
+  } else {
+    const canonical = document.createElement('link');
     canonical.setAttribute('rel', 'canonical');
+    canonical.setAttribute('href', canonicalUrl);
     document.head.appendChild(canonical);
   }
-  canonical.setAttribute('href', canonicalUrl);
 }

@@ -524,7 +524,7 @@ export const BrandHeader = memo(function BrandHeader({
             </div>
 
             {/* Mobile Search Shortcut */}
-            <div className="shrink-0 px-4 pt-4 pb-2">
+            <div className="shrink-0 space-y-2 px-4 pt-4 pb-2">
               <button
                 type="button"
                 onClick={() => {
@@ -536,6 +536,9 @@ export const BrandHeader = memo(function BrandHeader({
                 <Search className="h-4 w-4 text-zinc-400" />
                 <span>Search</span>
               </button>
+              <div className="empty:hidden sm:hidden">
+                <PWAInstallButton variant="drawer" />
+              </div>
             </div>
 
             {/* Main Navigation Links */}
@@ -572,7 +575,7 @@ export const BrandHeader = memo(function BrandHeader({
                   </a>
                 );
               })}
-              <div className="pt-3 empty:hidden">
+              <div className="hidden pt-3 empty:hidden sm:block">
                 <PWAInstallButton variant="drawer" />
               </div>
             </nav>

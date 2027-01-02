@@ -76,11 +76,11 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ variant = 'h
         role="status"
         aria-live="polite"
         title="App Installed"
-        className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-emerald-400/20 bg-emerald-500/[0.06] px-2.5 text-xs font-medium whitespace-nowrap text-emerald-300"
+        className="hidden h-9 shrink-0 items-center gap-1.5 rounded-lg border border-emerald-400/20 bg-emerald-500/[0.06] px-2.5 text-xs font-medium whitespace-nowrap text-emerald-300 sm:inline-flex"
       >
         <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         <span className="hidden xl:inline">App Installed</span>
-        <span className="hidden sm:inline xl:hidden">Installed</span>
+        <span className="xl:hidden">Installed</span>
       </span>
     );
   }
@@ -237,10 +237,10 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ variant = 'h
               ? 'Install Learn With Kaustubh'
               : 'Install App (view instructions if prompt is unavailable)'
           }
-          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-white/[0.14] bg-white/[0.05] px-2.5 text-xs font-medium whitespace-nowrap text-zinc-200 transition-colors hover:border-teal-400/40 hover:bg-white/[0.1] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/70 disabled:opacity-60 sm:px-3"
+          className="hidden h-9 shrink-0 items-center gap-1.5 rounded-lg border border-white/[0.14] bg-white/[0.05] px-2.5 text-xs font-medium whitespace-nowrap text-zinc-200 transition-colors hover:border-teal-400/40 hover:bg-white/[0.1] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/70 disabled:opacity-60 sm:inline-flex sm:px-3"
         >
           <Download className="h-3.5 w-3.5 shrink-0 text-teal-300" aria-hidden="true" />
-          <span className="hidden min-[380px]:inline xl:hidden">Install</span>
+          <span className="xl:hidden">Install</span>
           <span className="hidden xl:inline">Install App</span>
         </button>
       )}

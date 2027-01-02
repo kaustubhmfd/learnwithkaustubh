@@ -89,6 +89,21 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <!-- Early PWA install-event capture (prevents missing fast browser events before hydration) -->
+    <script>
+      window.__lwkDeferredInstallPrompt = null;
+      window.__lwkAppInstalled = false;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.__lwkDeferredInstallPrompt = e;
+        window.dispatchEvent(new CustomEvent('lwk:installpromptready'));
+      });
+      window.addEventListener('appinstalled', function () {
+        window.__lwkDeferredInstallPrompt = null;
+        window.__lwkAppInstalled = true;
+        window.dispatchEvent(new CustomEvent('lwk:appinstalled'));
+      });
+    </script>
   </head>
   <body class="bg-[#060608] text-white antialiased selection:bg-violet-500/30 selection:text-white">
     <div id="root"></div>

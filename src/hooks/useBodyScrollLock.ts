@@ -2,7 +2,9 @@ import { useEffect } from 'react';
 
 let activeLocks = 0;
 let savedHtmlOverflow = '';
+let savedHtmlOverscroll = '';
 let savedBodyOverflow = '';
+let savedBodyOverscroll = '';
 let savedBodyPaddingRight = '';
 let savedBodyPosition = '';
 let savedBodyTop = '';
@@ -25,7 +27,9 @@ export function useBodyScrollLock(locked: boolean) {
 
       savedScrollY = window.scrollY;
       savedHtmlOverflow = html.style.overflow;
+      savedHtmlOverscroll = html.style.overscrollBehavior;
       savedBodyOverflow = body.style.overflow;
+      savedBodyOverscroll = body.style.overscrollBehavior;
       savedBodyPaddingRight = body.style.paddingRight;
       savedBodyPosition = body.style.position;
       savedBodyTop = body.style.top;
@@ -38,7 +42,9 @@ export function useBodyScrollLock(locked: boolean) {
       }
 
       html.style.overflow = 'hidden';
+      html.style.overscrollBehavior = 'none';
       body.style.overflow = 'hidden';
+      body.style.overscrollBehavior = 'none';
       // Pin body so iOS/touch devices cannot rubber-band scroll behind modals
       body.style.position = 'fixed';
       body.style.top = `-${savedScrollY}px`;
@@ -55,7 +61,9 @@ export function useBodyScrollLock(locked: boolean) {
         const body = document.body;
 
         html.style.overflow = savedHtmlOverflow;
+        html.style.overscrollBehavior = savedHtmlOverscroll;
         body.style.overflow = savedBodyOverflow;
+        body.style.overscrollBehavior = savedBodyOverscroll;
         body.style.paddingRight = savedBodyPaddingRight;
         body.style.position = savedBodyPosition;
         body.style.top = savedBodyTop;

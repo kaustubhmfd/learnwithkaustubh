@@ -2,11 +2,11 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Learn With Kaustubh</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Online Piano Classes &amp; Courses | Learn With Kaustubh</title>
     <meta
       name="description"
-      content="Explore chords, scales, note finders, local audio analysis utilities, and live online piano courses with Learn With Kaustubh. For musicians, by a musician."
+      content="Learn piano and keyboard online with structured Beginner, Intermediate, Advanced, and Complete Mastery programs featuring live classes, chord and scale dictionaries, audio utilities, and ear training games."
     />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#060608" />
@@ -14,7 +14,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Learn With Kaustubh" />
-    <link rel="canonical" href="https://learnwithkaustubh.vercel.app/" />
+    <link rel="canonical" href="https://learnwithkaustubh.vercel.app/courses" />
 
     <!-- Icons -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -26,38 +26,59 @@
     <!-- OpenGraph Social Card -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Learn With Kaustubh" />
-    <meta property="og:url" content="https://learnwithkaustubh.vercel.app/" />
-    <meta property="og:title" content="Learn With Kaustubh" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content="https://learnwithkaustubh.vercel.app/courses" />
+    <meta property="og:title" content="Online Piano Classes &amp; Courses | Learn With Kaustubh" />
     <meta
       property="og:description"
-      content="Explore chords, scales, note finders, local audio analysis utilities, and live online piano courses with Learn With Kaustubh."
+      content="Structured online piano programs, chord &amp; scale dictionaries, note finders, Key/BPM/Time Signature tools, and interactive ear training games."
     />
-    <meta property="og:image" content="https://learnwithkaustubh.vercel.app/pwa-512x512.png" />
+    <meta property="og:image" content="https://learnwithkaustubh.vercel.app/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Learn With Kaustubh — Online Piano Classes &amp; Music Theory Platform"
+    />
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Learn With Kaustubh" />
+    <meta name="twitter:title" content="Online Piano Classes &amp; Courses | Learn With Kaustubh" />
     <meta
       name="twitter:description"
-      content="Explore chords, scales, note finders, local audio analysis utilities, and live online piano courses with Learn With Kaustubh."
+      content="Structured online piano programs, chord &amp; scale dictionaries, note finders, Key/BPM/Time Signature tools, and interactive ear training games."
     />
-    <meta name="twitter:image" content="https://learnwithkaustubh.vercel.app/pwa-512x512.png" />
+    <meta name="twitter:image" content="https://learnwithkaustubh.vercel.app/og-image.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Learn With Kaustubh — Online Piano Classes &amp; Music Theory Platform"
+    />
 
-    <!-- Structured Data (JSON-LD) -->
+    <!-- Baseline Structured Data (JSON-LD) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "Learn With Kaustubh",
-        "url": "https://learnwithkaustubh.vercel.app/",
-        "applicationCategory": "EducationalApplication",
-        "operatingSystem": "All",
-        "description": "Chord Dictionary, Scale Dictionary, Find by Notes, Music Utilities (Key, BPM, Time Signature), and live online piano courses.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "INR"
-        }
+        "@graph": [
+          {
+            "@type": ["Organization", "EducationalOrganization"],
+            "@id": "https://learnwithkaustubh.vercel.app/#organization",
+            "name": "Learn With Kaustubh",
+            "url": "https://learnwithkaustubh.vercel.app",
+            "logo": "https://learnwithkaustubh.vercel.app/pwa-512x512.png",
+            "description": "Online piano and keyboard classes, chord and scale dictionaries, note-based finders, browser audio utilities, and interactive music learning mini games."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://learnwithkaustubh.vercel.app/#website",
+            "url": "https://learnwithkaustubh.vercel.app",
+            "name": "Learn With Kaustubh",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://learnwithkaustubh.vercel.app/#organization"
+            }
+          }
+        ]
       }
     </script>
 
@@ -71,6 +92,6 @@
   </head>
   <body class="bg-[#060608] text-white antialiased selection:bg-violet-500/30 selection:text-white">
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/app/main.tsx"></script>
   </body>
 </html>

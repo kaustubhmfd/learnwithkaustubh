@@ -1,0 +1,5594 @@
+{
+  "meta": {
+    "schemaVersion": "1.0.0",
+    "source": "Learn With Kaustubh",
+    "exportedAt": "2026-12-31T17:15:57.862Z",
+    "collectionCounts": {
+      "site_config": 2,
+      "chord_templates": 116,
+      "scale_templates": 62,
+      "course_benefits": 6,
+      "curriculum_programs": 3,
+      "pricing_entries": 16,
+      "testimonials": 3
+    }
+  },
+  "collections": {
+    "site_config": {
+      "brand_contact": {
+        "brandName": "Learn With Kaustubh",
+        "tagline": "For musicians, by a musician.",
+        "whatsappNumber": "+91 9196 100886",
+        "whatsappBaseUrl": "https://wa.me/919196100886",
+        "instagramHandle": "@itskaustubh.wav",
+        "instagramUrl": "https://www.instagram.com/itskaustubh.wav/",
+        "email": "official.kaustubhs@gmail.com",
+        "emailUrl": "mailto:official.kaustubhs@gmail.com",
+        "brochurePdfUrl": "/assets/aistudio/Learn_With_Kaustubh_47a84b16.pdf",
+        "curriculumPdfUrl": "/assets/aistudio/Curriculum_-_Learn_With_Kaustubh_eff3fc3a.pdf"
+      },
+      "catalog_metadata": {
+        "chordFamilies": [
+          "Major",
+          "Minor",
+          "Augmented",
+          "Diminished",
+          "Half-Diminished",
+          "Suspended",
+          "Added-Tone",
+          "Sixth",
+          "Dominant",
+          "Major Seventh",
+          "Minor Seventh",
+          "Ninth",
+          "Eleventh",
+          "Thirteenth",
+          "Extended",
+          "Altered Dominant",
+          "Power",
+          "Quartal",
+          "Slash",
+          "Jazz",
+          "Other"
+        ],
+        "scaleFamilies": [
+          "Major",
+          "Minor",
+          "Modes",
+          "Pentatonic",
+          "Blues",
+          "Symmetrical",
+          "Bebop",
+          "Exotic & World",
+          "Jazz"
+        ],
+        "completeMasteryProgram": {
+          "id": "mastery",
+          "title": "Complete Piano Mastery Program",
+          "subtitle": "All Three Stages · Complete Learning Journey",
+          "description": "Combines the complete Beginner, Intermediate, and Advanced Piano Programs across the respective course duration.",
+          "stages": [
+            {
+              "label": "Beginner",
+              "stage": "Foundation Stage"
+            },
+            {
+              "label": "Intermediate",
+              "stage": "Development Stage"
+            },
+            {
+              "label": "Advanced",
+              "stage": "Mastery Stage"
+            }
+          ]
+        },
+        "courseModeLabels": {
+          "regular": {
+            "title": "Regular Course",
+            "subtitle": "2 months per stage (16 classes per stage)"
+          },
+          "crash": {
+            "title": "Crash Course",
+            "subtitle": "1 month per stage (8 classes per stage)"
+          }
+        },
+        "sessionTypeLabels": {
+          "group": {
+            "title": "Group Session",
+            "subtitle": "Collaborative live online batch learning"
+          },
+          "private": {
+            "title": "1:1 Private Session",
+            "subtitle": "Personalised one-on-one live online guidance"
+          }
+        },
+        "allProgramIds": [
+          "beginner",
+          "intermediate",
+          "advanced",
+          "mastery"
+        ]
+      }
+    },
+    "chord_templates": {
+      "5": {
+        "id": "5",
+        "name": "Power Chord (5th)",
+        "symbol": "5",
+        "family": "Power",
+        "intervals": [
+          0,
+          7
+        ],
+        "formula": [
+          "1",
+          "5"
+        ],
+        "description": "Gender-neutral open fifth interval used in rock, orchestral ostinatos, and cinematic bass.",
+        "sortOrder": 85,
+        "aliases": [
+          "no3",
+          "P5"
+        ]
+      },
+      "6": {
+        "id": "6",
+        "name": "Major 6th",
+        "symbol": "6",
+        "family": "Sixth",
+        "intervals": [
+          0,
+          4,
+          7,
+          9
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "6"
+        ],
+        "description": "A warm, settled tonic major sound sharing pitch classes with the relative minor 7th.",
+        "sortOrder": 34,
+        "secondaryFamilies": [
+          "Major",
+          "Jazz"
+        ],
+        "aliases": [
+          "M6",
+          "maj6"
+        ]
+      },
+      "7": {
+        "id": "7",
+        "name": "Dominant 7th",
+        "symbol": "7",
+        "family": "Dominant",
+        "intervals": [
+          0,
+          4,
+          7,
+          10
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "b7"
+        ],
+        "description": "The engine of tonal harmony, combining a major triad with a minor seventh tritone pull.",
+        "sortOrder": 39,
+        "aliases": [
+          "dom7",
+          "V7"
+        ]
+      },
+      "9": {
+        "id": "9",
+        "name": "Dominant 9th",
+        "symbol": "9",
+        "family": "Ninth",
+        "intervals": [
+          0,
+          4,
+          7,
+          10,
+          14
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "b7",
+          "9"
+        ],
+        "description": "A lively funk, blues, and jazz dominant adding a major ninth sparkle above the 7th.",
+        "sortOrder": 52,
+        "secondaryFamilies": [
+          "Dominant",
+          "Extended"
+        ],
+        "aliases": [
+          "dom9"
+        ]
+      },
+      "11": {
+        "id": "11",
+        "name": "Dominant 11th",
+        "symbol": "11",
+        "family": "Eleventh",
+        "intervals": [
+          0,
+          4,
+          7,
+          10,
+          14,
+          17
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "b7",
+          "9",
+          "11"
+        ],
+        "description": "Full dominant stack including root through eleventh; in practice the 3rd is often omitted.",
+        "sortOrder": 57,
+        "secondaryFamilies": [
+          "Dominant",
+          "Extended"
+        ],
+        "aliases": [
+          "dom11"
+        ]
+      },
+      "13": {
+        "id": "13",
+        "name": "Dominant 13th",
+        "symbol": "13",
+        "family": "Thirteenth",
+        "intervals": [
+          0,
+          4,
+          7,
+          10,
+          14,
+          17,
+          21
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "b7",
+          "9",
+          "11",
+          "13"
+        ],
+        "description": "The complete seven-note dominant stack from the Mixolydian scale (5th & 11th often omitted).",
+        "sortOrder": 62,
+        "secondaryFamilies": [
+          "Dominant",
+          "Extended",
+          "Jazz"
+        ],
+        "aliases": [
+          "dom13"
+        ]
+      },
+      "maj": {
+        "id": "maj",
+        "name": "Major",
+        "symbol": "",
+        "family": "Major",
+        "intervals": [
+          0,
+          4,
+          7
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5"
+        ],
+        "description": "The foundational consonant triad built from a root, major third, and perfect fifth.",
+        "sortOrder": 0,
+        "aliases": [
+          "M",
+          "maj",
+          "Δ"
+        ]
+      },
+      "maj_b5": {
+        "id": "maj_b5",
+        "name": "Major Flat 5",
+        "symbol": "(b5)",
+        "family": "Major",
+        "intervals": [
+          0,
+          4,
+          6
+        ],
+        "formula": [
+          "1",
+          "3",
+          "b5"
+        ],
+        "description": "A major triad with a lowered fifth, creating a bright yet unstable tritone tension.",
+        "sortOrder": 1,
+        "secondaryFamilies": [
+          "Other"
+        ],
+        "aliases": [
+          "maj(b5)",
+          "M-5"
+        ]
+      },
+      "maj_no5": {
+        "id": "maj_no5",
+        "name": "Major (No 5th)",
+        "symbol": "(no5)",
+        "family": "Major",
+        "intervals": [
+          0,
+          4
+        ],
+        "formula": [
+          "1",
+          "3"
+        ],
+        "description": "A stripped-down major dyad retaining only the root and defining major third.",
+        "sortOrder": 2,
+        "secondaryFamilies": [
+          "Other"
+        ],
+        "aliases": [
+          "dyad M3"
+        ]
+      },
+      "min": {
+        "id": "min",
+        "name": "Minor",
+        "symbol": "m",
+        "family": "Minor",
+        "intervals": [
+          0,
+          3,
+          7
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "5"
+        ],
+        "description": "The primary minor triad characterized by the melancholic minor third above the root.",
+        "sortOrder": 3,
+        "aliases": [
+          "min",
+          "-",
+          "mi"
+        ]
+      },
+      "min_no5": {
+        "id": "min_no5",
+        "name": "Minor (No 5th)",
+        "symbol": "m(no5)",
+        "family": "Minor",
+        "intervals": [
+          0,
+          3
+        ],
+        "formula": [
+          "1",
+          "b3"
+        ],
+        "description": "A minor dyad containing only the root and minor third.",
+        "sortOrder": 4,
+        "secondaryFamilies": [
+          "Other"
+        ],
+        "aliases": [
+          "dyad m3"
+        ]
+      },
+      "aug": {
+        "id": "aug",
+        "name": "Augmented",
+        "symbol": "aug",
+        "family": "Augmented",
+        "intervals": [
+          0,
+          4,
+          8
+        ],
+        "formula": [
+          "1",
+          "3",
+          "#5"
+        ],
+        "description": "A symmetrical triad composed of two stacked major thirds, producing dreamlike tension.",
+        "sortOrder": 5,
+        "aliases": [
+          "+",
+          "M#5"
+        ]
+      },
+      "aug7": {
+        "id": "aug7",
+        "name": "Augmented 7th",
+        "symbol": "aug7",
+        "family": "Augmented",
+        "intervals": [
+          0,
+          4,
+          8,
+          10
+        ],
+        "formula": [
+          "1",
+          "3",
+          "#5",
+          "b7"
+        ],
+        "description": "A dominant seventh chord with a raised fifth (also written 7#5), intensifying chromatic voice leading toward resolution.",
+        "sortOrder": 6,
+        "secondaryFamilies": [
+          "Dominant",
+          "Altered Dominant"
+        ],
+        "aliases": [
+          "7#5",
+          "+7",
+          "7+5",
+          "dom7#5"
+        ]
+      },
+      "aug_maj7": {
+        "id": "aug_maj7",
+        "name": "Augmented Major 7th",
+        "symbol": "maj7#5",
+        "family": "Augmented",
+        "intervals": [
+          0,
+          4,
+          8,
+          11
+        ],
+        "formula": [
+          "1",
+          "3",
+          "#5",
+          "7"
+        ],
+        "description": "The diatonic III chord of the harmonic and melodic minor scales with shimmering upper tension.",
+        "sortOrder": 7,
+        "secondaryFamilies": [
+          "Major Seventh",
+          "Jazz"
+        ],
+        "aliases": [
+          "aug(maj7)",
+          "+M7",
+          "Δ#5"
+        ]
+      },
+      "aug9": {
+        "id": "aug9",
+        "name": "Dominant 9th Sharp 5",
+        "symbol": "9#5",
+        "family": "Augmented",
+        "intervals": [
+          0,
+          4,
+          8,
+          10,
+          14
+        ],
+        "formula": [
+          "1",
+          "3",
+          "#5",
+          "b7",
+          "9"
+        ],
+        "description": "An extended augmented dominant chord belonging naturally to the whole-tone scale (distinct from 7#9).",
+        "sortOrder": 8,
+        "secondaryFamilies": [
+          "Ninth",
+          "Dominant",
+          "Altered Dominant"
+        ],
+        "aliases": [
+          "aug9",
+          "+9",
+          "9+5"
+        ]
+      },
+      "aug_maj9": {
+        "id": "aug_maj9",
+        "name": "Augmented Major 9th",
+        "symbol": "maj9#5",
+        "family": "Augmented",
+        "intervals": [
+          0,
+          4,
+          8,
+          11,
+          14
+        ],
+        "formula": [
+          "1",
+          "3",
+          "#5",
+          "7",
+          "9"
+        ],
+        "description": "Radiant melodic-minor III chord combining an augmented triad, major seventh, and major ninth.",
+        "sortOrder": 9,
+        "secondaryFamilies": [
+          "Major Seventh",
+          "Ninth",
+          "Jazz"
+        ],
+        "aliases": [
+          "aug(maj9)",
+          "Δ9#5",
+          "+M9"
+        ]
+      },
+      "dim": {
+        "id": "dim",
+        "name": "Diminished",
+        "symbol": "dim",
+        "family": "Diminished",
+        "intervals": [
+          0,
+          3,
+          6
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "b5"
+        ],
+        "description": "Two stacked minor thirds forming a tense tritone frame that pulls toward resolution.",
+        "sortOrder": 10,
+        "aliases": [
+          "°",
+          "mb5",
+          "m-5"
+        ]
+      },
+      "dim7": {
+        "id": "dim7",
+        "name": "Diminished 7th",
+        "symbol": "dim7",
+        "family": "Diminished",
+        "intervals": [
+          0,
+          3,
+          6,
+          9
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "b5",
+          "bb7"
+        ],
+        "description": "A completely symmetrical four-note chord dividing the octave into equal minor thirds.",
+        "sortOrder": 11,
+        "secondaryFamilies": [
+          "Jazz"
+        ],
+        "aliases": [
+          "°7",
+          "dim7th"
+        ]
+      },
+      "dim_maj7": {
+        "id": "dim_maj7",
+        "name": "Diminished Major 7th",
+        "symbol": "dim(maj7)",
+        "family": "Diminished",
+        "intervals": [
+          0,
+          3,
+          6,
+          11
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "b5",
+          "7"
+        ],
+        "description": "A dramatic dissonant sonority pairing a diminished triad with a leading-tone major seventh.",
+        "sortOrder": 12,
+        "secondaryFamilies": [
+          "Jazz",
+          "Other"
+        ],
+        "aliases": [
+          "°M7",
+          "°Δ"
+        ]
+      },
+      "m7b5": {
+        "id": "m7b5",
+        "name": "Half-Diminished 7th",
+        "symbol": "m7b5",
+        "family": "Half-Diminished",
+        "intervals": [
+          0,
+          3,
+          6,
+          10
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "b5",
+          "b7"
+        ],
+        "description": "The classic ii°7 chord of minor keys, blending diminished tension with a smooth minor seventh.",
+        "sortOrder": 13,
+        "secondaryFamilies": [
+          "Diminished",
+          "Minor Seventh",
+          "Jazz"
+        ],
+        "aliases": [
+          "ø7",
+          "ø",
+          "min7b5",
+          "-7b5"
+        ]
+      },
+      "m9b5": {
+        "id": "m9b5",
+        "name": "Half-Diminished 9th",
+        "symbol": "m9b5",
+        "family": "Half-Diminished",
+        "intervals": [
+          0,
+          3,
+          6,
+          10,
+          14
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "b5",
+          "b7",
+          "9"
+        ],
+        "description": "Derived from the Locrian #2 mode of melodic minor for sophisticated minor ii-V-i cadences.",
+        "sortOrder": 14,
+        "secondaryFamilies": [
+          "Extended",
+          "Jazz"
+        ],
+        "aliases": [
+          "ø9",
+          "min9b5"
+        ]
+      },
+      "m11b5": {
+        "id": "m11b5",
+        "name": "Half-Diminished 11th",
+        "symbol": "m11b5",
+        "family": "Half-Diminished",
+        "intervals": [
+          0,
+          3,
+          6,
+          10,
+          17
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "b5",
+          "b7",
+          "11"
+        ],
+        "description": "An open, modern voicing of the half-diminished chord emphasizing the stable 11th.",
+        "sortOrder": 15,
+        "secondaryFamilies": [
+          "Eleventh",
+          "Jazz"
+        ],
+        "aliases": [
+          "ø11",
+          "min11b5"
+        ]
+      },
+      "sus2": {
+        "id": "sus2",
+        "name": "Suspended 2nd",
+        "symbol": "sus2",
+        "family": "Suspended",
+        "intervals": [
+          0,
+          2,
+          7
+        ],
+        "formula": [
+          "1",
+          "2",
+          "5"
+        ],
+        "description": "Replaces the third with a major second for an airy, open, ambiguous sound.",
+        "sortOrder": 16,
+        "aliases": [
+          "2",
+          "M2sus"
+        ]
+      },
+      "sus4": {
+        "id": "sus4",
+        "name": "Suspended 4th",
+        "symbol": "sus4",
+        "family": "Suspended",
+        "intervals": [
+          0,
+          5,
+          7
+        ],
+        "formula": [
+          "1",
+          "4",
+          "5"
+        ],
+        "description": "Replaces the third with a perfect fourth, creating forward pull toward the major or minor triad.",
+        "sortOrder": 17,
+        "aliases": [
+          "sus"
+        ]
+      },
+      "sus2sus4": {
+        "id": "sus2sus4",
+        "name": "Suspended 2 & 4",
+        "symbol": "sus2sus4",
+        "family": "Suspended",
+        "intervals": [
+          0,
+          2,
+          5,
+          7
+        ],
+        "formula": [
+          "1",
+          "2",
+          "4",
+          "5"
+        ],
+        "description": "Includes both the 2nd and 4th around the root and fifth with no third.",
+        "sortOrder": 18,
+        "secondaryFamilies": [
+          "Quartal",
+          "Other"
+        ],
+        "aliases": [
+          "sus4add2",
+          "2/4"
+        ]
+      },
+      "7sus4": {
+        "id": "7sus4",
+        "name": "Dominant 7th Sus4",
+        "symbol": "7sus4",
+        "family": "Suspended",
+        "intervals": [
+          0,
+          5,
+          7,
+          10
+        ],
+        "formula": [
+          "1",
+          "4",
+          "5",
+          "b7"
+        ],
+        "description": "A modal staple in jazz, gospel, and R&B that softens dominant resolution.",
+        "sortOrder": 19,
+        "secondaryFamilies": [
+          "Dominant",
+          "Jazz"
+        ],
+        "aliases": [
+          "7sus",
+          "11(no3)"
+        ]
+      },
+      "7sus2": {
+        "id": "7sus2",
+        "name": "Dominant 7th Sus2",
+        "symbol": "7sus2",
+        "family": "Suspended",
+        "intervals": [
+          0,
+          2,
+          7,
+          10
+        ],
+        "formula": [
+          "1",
+          "2",
+          "5",
+          "b7"
+        ],
+        "description": "A buoyant dominant chord substituting the third with a clear major second.",
+        "sortOrder": 20,
+        "secondaryFamilies": [
+          "Dominant"
+        ],
+        "aliases": [
+          "9sus2(no3)"
+        ]
+      },
+      "9sus4": {
+        "id": "9sus4",
+        "name": "Dominant 9th Sus4",
+        "symbol": "9sus4",
+        "family": "Suspended",
+        "intervals": [
+          0,
+          5,
+          7,
+          10,
+          14
+        ],
+        "formula": [
+          "1",
+          "4",
+          "5",
+          "b7",
+          "9"
+        ],
+        "description": "Often voiced as a major triad a whole step below the root over the bass note.",
+        "sortOrder": 21,
+        "secondaryFamilies": [
+          "Ninth",
+          "Dominant",
+          "Jazz"
+        ],
+        "aliases": [
+          "9sus",
+          "11no3"
+        ]
+      },
+      "13sus4": {
+        "id": "13sus4",
+        "name": "Dominant 13th Sus4",
+        "symbol": "13sus4",
+        "family": "Suspended",
+        "intervals": [
+          0,
+          5,
+          7,
+          10,
+          14,
+          21
+        ],
+        "formula": [
+          "1",
+          "4",
+          "5",
+          "b7",
+          "9",
+          "13"
+        ],
+        "description": "A lush gospel and neo-soul dominant voicing combining a suspended fourth with a bright 13th.",
+        "sortOrder": 22,
+        "secondaryFamilies": [
+          "Thirteenth",
+          "Jazz"
+        ],
+        "aliases": [
+          "13sus"
+        ]
+      },
+      "maj7sus4": {
+        "id": "maj7sus4",
+        "name": "Major 7th Sus4",
+        "symbol": "maj7sus4",
+        "family": "Suspended",
+        "intervals": [
+          0,
+          5,
+          7,
+          11
+        ],
+        "formula": [
+          "1",
+          "4",
+          "5",
+          "7"
+        ],
+        "description": "Delicate harmonic shimmer from the rub between the suspended 4th and major 7th.",
+        "sortOrder": 23,
+        "secondaryFamilies": [
+          "Major Seventh"
+        ],
+        "aliases": [
+          "Δsus4",
+          "M7sus4"
+        ]
+      },
+      "maj7sus2": {
+        "id": "maj7sus2",
+        "name": "Major 7th Sus2",
+        "symbol": "maj7sus2",
+        "family": "Suspended",
+        "intervals": [
+          0,
+          2,
+          7,
+          11
+        ],
+        "formula": [
+          "1",
+          "2",
+          "5",
+          "7"
+        ],
+        "description": "Spacious modern chord replacing the third with a major second beneath a bright major seventh.",
+        "sortOrder": 24,
+        "secondaryFamilies": [
+          "Major Seventh",
+          "Jazz"
+        ],
+        "aliases": [
+          "Δsus2",
+          "M7sus2"
+        ]
+      },
+      "6sus4": {
+        "id": "6sus4",
+        "name": "Sixth Sus4",
+        "symbol": "6sus4",
+        "family": "Suspended",
+        "intervals": [
+          0,
+          5,
+          7,
+          9
+        ],
+        "formula": [
+          "1",
+          "4",
+          "5",
+          "6"
+        ],
+        "description": "A suspended fourth chord warmed by a major sixth, common in pop ballads and film scoring.",
+        "sortOrder": 25,
+        "secondaryFamilies": [
+          "Sixth"
+        ],
+        "aliases": [
+          "sus4add6",
+          "6sus"
+        ]
+      },
+      "maj9sus4": {
+        "id": "maj9sus4",
+        "name": "Major 9th Sus4",
+        "symbol": "maj9sus4",
+        "family": "Suspended",
+        "intervals": [
+          0,
+          5,
+          7,
+          11,
+          14
+        ],
+        "formula": [
+          "1",
+          "4",
+          "5",
+          "7",
+          "9"
+        ],
+        "description": "An expansive suspended voicing stacking a shimmering ninth and major seventh over a sus4 frame.",
+        "sortOrder": 26,
+        "secondaryFamilies": [
+          "Major Seventh",
+          "Ninth",
+          "Jazz"
+        ],
+        "aliases": [
+          "M9sus4",
+          "Δ9sus4"
+        ]
+      },
+      "add9": {
+        "id": "add9",
+        "name": "Major Add 9",
+        "symbol": "add9",
+        "family": "Added-Tone",
+        "intervals": [
+          0,
+          4,
+          7,
+          14
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "9"
+        ],
+        "description": "A major triad colored with a ninth without the seventh, giving warmth and shimmer.",
+        "sortOrder": 27,
+        "secondaryFamilies": [
+          "Major"
+        ],
+        "aliases": [
+          "add2",
+          "Madd9"
+        ]
+      },
+      "madd9": {
+        "id": "madd9",
+        "name": "Minor Add 9",
+        "symbol": "madd9",
+        "family": "Added-Tone",
+        "intervals": [
+          0,
+          3,
+          7,
+          14
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "5",
+          "9"
+        ],
+        "description": "A poignant minor triad enriched with the crystalline color of the major ninth.",
+        "sortOrder": 28,
+        "secondaryFamilies": [
+          "Minor"
+        ],
+        "aliases": [
+          "m(add2)",
+          "min(add9)"
+        ]
+      },
+      "add11": {
+        "id": "add11",
+        "name": "Major Add 11",
+        "symbol": "add11",
+        "family": "Added-Tone",
+        "intervals": [
+          0,
+          4,
+          7,
+          17
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "11"
+        ],
+        "description": "A major triad with an added fourth/eleventh, used generously in acoustic and pop textures.",
+        "sortOrder": 29,
+        "secondaryFamilies": [
+          "Major"
+        ],
+        "aliases": [
+          "add4",
+          "Madd11"
+        ]
+      },
+      "madd11": {
+        "id": "madd11",
+        "name": "Minor Add 11",
+        "symbol": "madd11",
+        "family": "Added-Tone",
+        "intervals": [
+          0,
+          3,
+          7,
+          17
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "5",
+          "11"
+        ],
+        "description": "An atmospheric minor triad with a resonant eleventh above the root.",
+        "sortOrder": 30,
+        "secondaryFamilies": [
+          "Minor"
+        ],
+        "aliases": [
+          "m(add4)",
+          "min(add11)"
+        ]
+      },
+      "add_b9": {
+        "id": "add_b9",
+        "name": "Major Add b9",
+        "symbol": "(addb9)",
+        "family": "Added-Tone",
+        "intervals": [
+          0,
+          4,
+          7,
+          13
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "b9"
+        ],
+        "description": "Evokes Spanish Phrygian and cinematic suspense through the minor-ninth rub.",
+        "sortOrder": 31,
+        "secondaryFamilies": [
+          "Other"
+        ],
+        "aliases": [
+          "addb2"
+        ]
+      },
+      "add_s11": {
+        "id": "add_s11",
+        "name": "Major Add #11",
+        "symbol": "(add#11)",
+        "family": "Added-Tone",
+        "intervals": [
+          0,
+          4,
+          7,
+          18
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "#11"
+        ],
+        "description": "A major triad with a Lydian raised fourth for a floating, luminous quality.",
+        "sortOrder": 32,
+        "secondaryFamilies": [
+          "Jazz"
+        ],
+        "aliases": [
+          "lydian triad",
+          "add#4"
+        ]
+      },
+      "mu_major": {
+        "id": "mu_major",
+        "name": "Mu Major",
+        "symbol": "mu",
+        "family": "Added-Tone",
+        "intervals": [
+          0,
+          2,
+          4,
+          7
+        ],
+        "formula": [
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "description": "Popularized by Steely Dan, placing the added 2nd tightly beside the major third.",
+        "sortOrder": 33,
+        "secondaryFamilies": [
+          "Jazz",
+          "Other"
+        ],
+        "aliases": [
+          "add2 (close)",
+          "μ"
+        ]
+      },
+      "m6": {
+        "id": "m6",
+        "name": "Minor 6th",
+        "symbol": "m6",
+        "family": "Sixth",
+        "intervals": [
+          0,
+          3,
+          7,
+          9
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "5",
+          "6"
+        ],
+        "description": "Classic noir and jazz minor tonic combining a minor third with a raised major sixth.",
+        "sortOrder": 35,
+        "secondaryFamilies": [
+          "Minor",
+          "Jazz"
+        ],
+        "aliases": [
+          "min6",
+          "-6"
+        ]
+      },
+      "6_9": {
+        "id": "6_9",
+        "name": "Major 6/9",
+        "symbol": "6/9",
+        "family": "Sixth",
+        "intervals": [
+          0,
+          4,
+          7,
+          9,
+          14
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "6",
+          "9"
+        ],
+        "description": "A bright, pentatonic-based jazz tonic chord with no harsh leading-tone rub.",
+        "sortOrder": 36,
+        "secondaryFamilies": [
+          "Jazz",
+          "Extended"
+        ],
+        "aliases": [
+          "M6/9",
+          "69",
+          "maj6/9"
+        ]
+      },
+      "m6_9": {
+        "id": "m6_9",
+        "name": "Minor 6/9",
+        "symbol": "m6/9",
+        "family": "Sixth",
+        "intervals": [
+          0,
+          3,
+          7,
+          9,
+          14
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "5",
+          "6",
+          "9"
+        ],
+        "description": "A sleek Dorian/melodic minor tonic voicing rich with fourth intervals.",
+        "sortOrder": 37,
+        "secondaryFamilies": [
+          "Minor",
+          "Jazz",
+          "Extended"
+        ],
+        "aliases": [
+          "min6/9",
+          "-6/9"
+        ]
+      },
+      "6_s11": {
+        "id": "6_s11",
+        "name": "Major 6 (#11)",
+        "symbol": "6#11",
+        "family": "Sixth",
+        "intervals": [
+          0,
+          4,
+          7,
+          9,
+          18
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "6",
+          "#11"
+        ],
+        "description": "A shimmering Lydian tonic chord with an open major sixth and raised eleventh.",
+        "sortOrder": 38,
+        "secondaryFamilies": [
+          "Jazz"
+        ],
+        "aliases": [
+          "6(#4)"
+        ]
+      },
+      "7b5": {
+        "id": "7b5",
+        "name": "Dominant 7th Flat 5",
+        "symbol": "7b5",
+        "family": "Dominant",
+        "intervals": [
+          0,
+          4,
+          6,
+          10
+        ],
+        "formula": [
+          "1",
+          "3",
+          "b5",
+          "b7"
+        ],
+        "description": "A symmetrical dominant sonority featuring two interlocking tritones.",
+        "sortOrder": 40,
+        "secondaryFamilies": [
+          "Altered Dominant",
+          "Jazz"
+        ],
+        "aliases": [
+          "7-5",
+          "dom7b5"
+        ]
+      },
+      "7no5": {
+        "id": "7no5",
+        "name": "Dominant 7th (Shell)",
+        "symbol": "7(no5)",
+        "family": "Dominant",
+        "intervals": [
+          0,
+          4,
+          10
+        ],
+        "formula": [
+          "1",
+          "3",
+          "b7"
+        ],
+        "description": "Essential jazz shell voicing containing only the root and guide tones (3rd and b7th).",
+        "sortOrder": 41,
+        "secondaryFamilies": [
+          "Jazz"
+        ],
+        "aliases": [
+          "dom shell"
+        ]
+      },
+      "maj7": {
+        "id": "maj7",
+        "name": "Major 7th",
+        "symbol": "maj7",
+        "family": "Major Seventh",
+        "intervals": [
+          0,
+          4,
+          7,
+          11
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "7"
+        ],
+        "description": "Warm, reflective, and expansive tonic harmony found across jazz, pop, and film scores.",
+        "sortOrder": 42,
+        "aliases": [
+          "M7",
+          "Δ7",
+          "Δ"
+        ]
+      },
+      "maj7b5": {
+        "id": "maj7b5",
+        "name": "Major 7th Flat 5",
+        "symbol": "maj7b5",
+        "family": "Major Seventh",
+        "intervals": [
+          0,
+          4,
+          6,
+          11
+        ],
+        "formula": [
+          "1",
+          "3",
+          "b5",
+          "7"
+        ],
+        "description": "Adds a Lydian flat-five/sharp-four edge to the serene major seventh chord.",
+        "sortOrder": 43,
+        "secondaryFamilies": [
+          "Jazz"
+        ],
+        "aliases": [
+          "Δb5",
+          "M7b5"
+        ]
+      },
+      "maj7_s11": {
+        "id": "maj7_s11",
+        "name": "Major 7th Sharp 11 (Lydian)",
+        "symbol": "maj7#11",
+        "family": "Major Seventh",
+        "intervals": [
+          0,
+          4,
+          7,
+          11,
+          18
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "7",
+          "#11"
+        ],
+        "description": "The signature dreamy Lydian tonic chord widely used in modern film music and fusion.",
+        "sortOrder": 44,
+        "secondaryFamilies": [
+          "Extended",
+          "Jazz"
+        ],
+        "aliases": [
+          "Lydian maj7",
+          "Δ#11",
+          "M7#11"
+        ]
+      },
+      "maj7no5": {
+        "id": "maj7no5",
+        "name": "Major 7th (Shell)",
+        "symbol": "maj7(no5)",
+        "family": "Major Seventh",
+        "intervals": [
+          0,
+          4,
+          11
+        ],
+        "formula": [
+          "1",
+          "3",
+          "7"
+        ],
+        "description": "Pure guide-tone major seventh voicing stripped of the neutral fifth.",
+        "sortOrder": 45,
+        "secondaryFamilies": [
+          "Jazz"
+        ],
+        "aliases": [
+          "M7 shell"
+        ]
+      },
+      "m7": {
+        "id": "m7",
+        "name": "Minor 7th",
+        "symbol": "m7",
+        "family": "Minor Seventh",
+        "intervals": [
+          0,
+          3,
+          7,
+          10
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "5",
+          "b7"
+        ],
+        "description": "Smooth, mellow minor harmony essential to ii-V-I progressions, soul, and lo-fi.",
+        "sortOrder": 46,
+        "secondaryFamilies": [
+          "Minor"
+        ],
+        "aliases": [
+          "min7",
+          "-7",
+          "mi7"
+        ]
+      },
+      "m_maj7": {
+        "id": "m_maj7",
+        "name": "Minor Major 7th",
+        "symbol": "m(maj7)",
+        "family": "Minor Seventh",
+        "intervals": [
+          0,
+          3,
+          7,
+          11
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "5",
+          "7"
+        ],
+        "description": "The dramatic spy-movie and tonic melodic-minor chord uniting a minor triad with a major 7th.",
+        "sortOrder": 47,
+        "secondaryFamilies": [
+          "Minor",
+          "Jazz"
+        ],
+        "aliases": [
+          "mM7",
+          "minΔ7",
+          "-Δ7",
+          "mΔ7"
+        ]
+      },
+      "m_maj9": {
+        "id": "m_maj9",
+        "name": "Minor Major 9th",
+        "symbol": "m(maj9)",
+        "family": "Minor Seventh",
+        "intervals": [
+          0,
+          3,
+          7,
+          11,
+          14
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "5",
+          "7",
+          "9"
+        ],
+        "description": "An opulent tonic minor chord pairing cinematic mystery with open ninth color.",
+        "sortOrder": 48,
+        "secondaryFamilies": [
+          "Ninth",
+          "Jazz",
+          "Extended"
+        ],
+        "aliases": [
+          "mM9",
+          "-Δ9"
+        ]
+      },
+      "m_maj11": {
+        "id": "m_maj11",
+        "name": "Minor Major 11th",
+        "symbol": "m(maj11)",
+        "family": "Minor Seventh",
+        "intervals": [
+          0,
+          3,
+          7,
+          11,
+          14,
+          17
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "5",
+          "7",
+          "9",
+          "11"
+        ],
+        "description": "Expands the minor major 9th with an added eleventh for dense contemporary harmony.",
+        "sortOrder": 49,
+        "secondaryFamilies": [
+          "Eleventh",
+          "Jazz",
+          "Extended"
+        ],
+        "aliases": [
+          "mM11"
+        ]
+      },
+      "m_maj13": {
+        "id": "m_maj13",
+        "name": "Minor Major 13th",
+        "symbol": "m(maj13)",
+        "family": "Minor Seventh",
+        "intervals": [
+          0,
+          3,
+          7,
+          11,
+          14,
+          21
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "5",
+          "7",
+          "9",
+          "13"
+        ],
+        "description": "Lush melodic-minor tonic chord omitting the natural 11th to highlight the 9th and major 13th.",
+        "sortOrder": 50,
+        "secondaryFamilies": [
+          "Thirteenth",
+          "Jazz",
+          "Extended"
+        ],
+        "aliases": [
+          "mM13",
+          "-Δ13"
+        ]
+      },
+      "m7no5": {
+        "id": "m7no5",
+        "name": "Minor 7th (Shell)",
+        "symbol": "m7(no5)",
+        "family": "Minor Seventh",
+        "intervals": [
+          0,
+          3,
+          10
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "b7"
+        ],
+        "description": "Minimalist minor seventh voicing keeping only root, minor third, and minor seventh.",
+        "sortOrder": 51,
+        "secondaryFamilies": [
+          "Jazz"
+        ],
+        "aliases": [
+          "m7 shell"
+        ]
+      },
+      "maj9": {
+        "id": "maj9",
+        "name": "Major 9th",
+        "symbol": "maj9",
+        "family": "Ninth",
+        "intervals": [
+          0,
+          4,
+          7,
+          11,
+          14
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "7",
+          "9"
+        ],
+        "description": "Lush, velvet-textured tonic chord spanning a triad plus a minor seventh chord a third up.",
+        "sortOrder": 53,
+        "secondaryFamilies": [
+          "Major Seventh",
+          "Extended"
+        ],
+        "aliases": [
+          "M9",
+          "Δ9"
+        ]
+      },
+      "m9": {
+        "id": "m9",
+        "name": "Minor 9th",
+        "symbol": "m9",
+        "family": "Ninth",
+        "intervals": [
+          0,
+          3,
+          7,
+          10,
+          14
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "5",
+          "b7",
+          "9"
+        ],
+        "description": "The cornerstone neo-soul, R&B, and jazz minor chord with lush harmonic warmth.",
+        "sortOrder": 54,
+        "secondaryFamilies": [
+          "Minor Seventh",
+          "Extended"
+        ],
+        "aliases": [
+          "min9",
+          "-9"
+        ]
+      },
+      "maj9_s11": {
+        "id": "maj9_s11",
+        "name": "Major 9th (#11)",
+        "symbol": "maj9#11",
+        "family": "Ninth",
+        "intervals": [
+          0,
+          4,
+          7,
+          11,
+          14,
+          18
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "7",
+          "9",
+          "#11"
+        ],
+        "description": "Ultimate Lydian color voicing combining the major 9th with a floating sharp 11th.",
+        "sortOrder": 55,
+        "secondaryFamilies": [
+          "Extended",
+          "Jazz"
+        ],
+        "aliases": [
+          "Δ9#11",
+          "M9#11"
+        ]
+      },
+      "9b5": {
+        "id": "9b5",
+        "name": "Dominant 9th Flat 5",
+        "symbol": "9b5",
+        "family": "Ninth",
+        "intervals": [
+          0,
+          4,
+          6,
+          10,
+          14
+        ],
+        "formula": [
+          "1",
+          "3",
+          "b5",
+          "b7",
+          "9"
+        ],
+        "description": "Whole-tone dominant color featuring both a major ninth and lowered fifth.",
+        "sortOrder": 56,
+        "secondaryFamilies": [
+          "Altered Dominant",
+          "Jazz"
+        ],
+        "aliases": [
+          "9-5"
+        ]
+      },
+      "m11": {
+        "id": "m11",
+        "name": "Minor 11th",
+        "symbol": "m11",
+        "family": "Eleventh",
+        "intervals": [
+          0,
+          3,
+          7,
+          10,
+          14,
+          17
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "5",
+          "b7",
+          "9",
+          "11"
+        ],
+        "description": "Expansive, modern modal voicing used extensively in contemporary jazz, gospel, and ambient music.",
+        "sortOrder": 58,
+        "secondaryFamilies": [
+          "Minor Seventh",
+          "Extended",
+          "Jazz"
+        ],
+        "aliases": [
+          "min11",
+          "-11"
+        ]
+      },
+      "maj11": {
+        "id": "maj11",
+        "name": "Major 11th",
+        "symbol": "maj11",
+        "family": "Eleventh",
+        "intervals": [
+          0,
+          4,
+          7,
+          11,
+          14,
+          17
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "7",
+          "9",
+          "11"
+        ],
+        "description": "Rich extended major stack; players often replace the natural 11th with #11 to avoid the b9 rub.",
+        "sortOrder": 59,
+        "secondaryFamilies": [
+          "Major Seventh",
+          "Extended"
+        ],
+        "aliases": [
+          "M11",
+          "Δ11"
+        ]
+      },
+      "7_s11": {
+        "id": "7_s11",
+        "name": "Dominant 7th Sharp 11 (Lydian Dominant)",
+        "symbol": "7#11",
+        "family": "Eleventh",
+        "intervals": [
+          0,
+          4,
+          7,
+          10,
+          18
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "b7",
+          "#11"
+        ],
+        "description": "Signature chord of the Lydian Dominant scale, ideal for tritone substitutions and bII7 chords.",
+        "sortOrder": 60,
+        "secondaryFamilies": [
+          "Dominant",
+          "Altered Dominant",
+          "Jazz"
+        ],
+        "aliases": [
+          "Lydian Dom",
+          "7(#11)"
+        ]
+      },
+      "9_s11": {
+        "id": "9_s11",
+        "name": "Dominant 9th Sharp 11",
+        "symbol": "9#11",
+        "family": "Eleventh",
+        "intervals": [
+          0,
+          4,
+          7,
+          10,
+          14,
+          18
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "b7",
+          "9",
+          "#11"
+        ],
+        "description": "Combines a warm major 9th with the electric overtone brightness of the #11.",
+        "sortOrder": 61,
+        "secondaryFamilies": [
+          "Dominant",
+          "Extended",
+          "Jazz"
+        ],
+        "aliases": [
+          "9(#11)"
+        ]
+      },
+      "13_jazz": {
+        "id": "13_jazz",
+        "name": "Dominant 13th (No 11)",
+        "symbol": "13(no11)",
+        "family": "Thirteenth",
+        "intervals": [
+          0,
+          4,
+          7,
+          10,
+          14,
+          21
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "b7",
+          "9",
+          "13"
+        ],
+        "description": "Standard jazz voicing removing the clashing natural 11th for crystal clarity.",
+        "sortOrder": 63,
+        "secondaryFamilies": [
+          "Dominant",
+          "Jazz"
+        ],
+        "aliases": [
+          "13 voicing"
+        ]
+      },
+      "maj13": {
+        "id": "maj13",
+        "name": "Major 13th",
+        "symbol": "maj13",
+        "family": "Thirteenth",
+        "intervals": [
+          0,
+          4,
+          7,
+          11,
+          14,
+          21
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "7",
+          "9",
+          "13"
+        ],
+        "description": "Luxurious, radiant major voicing excluding the natural 11th to preserve harmonic serenity.",
+        "sortOrder": 64,
+        "secondaryFamilies": [
+          "Major Seventh",
+          "Extended",
+          "Jazz"
+        ],
+        "aliases": [
+          "M13",
+          "Δ13"
+        ]
+      },
+      "maj13_s11": {
+        "id": "maj13_s11",
+        "name": "Major 13th Sharp 11",
+        "symbol": "maj13#11",
+        "family": "Thirteenth",
+        "intervals": [
+          0,
+          4,
+          7,
+          11,
+          14,
+          18,
+          21
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "7",
+          "9",
+          "#11",
+          "13"
+        ],
+        "description": "All seven notes of the Lydian scale stacked in thirds for orchestral richness.",
+        "sortOrder": 65,
+        "secondaryFamilies": [
+          "Extended",
+          "Jazz"
+        ],
+        "aliases": [
+          "Δ13#11",
+          "Lydian 13"
+        ]
+      },
+      "m13": {
+        "id": "m13",
+        "name": "Minor 13th",
+        "symbol": "m13",
+        "family": "Thirteenth",
+        "intervals": [
+          0,
+          3,
+          7,
+          10,
+          14,
+          17,
+          21
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "5",
+          "b7",
+          "9",
+          "11",
+          "13"
+        ],
+        "description": "Complete Dorian minor chord capturing every degree from root to bright natural 13th.",
+        "sortOrder": 66,
+        "secondaryFamilies": [
+          "Minor Seventh",
+          "Extended",
+          "Jazz"
+        ],
+        "aliases": [
+          "min13",
+          "-13"
+        ]
+      },
+      "13_s11": {
+        "id": "13_s11",
+        "name": "Dominant 13th Sharp 11",
+        "symbol": "13#11",
+        "family": "Thirteenth",
+        "intervals": [
+          0,
+          4,
+          7,
+          10,
+          14,
+          18,
+          21
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "b7",
+          "9",
+          "#11",
+          "13"
+        ],
+        "description": "The complete Lydian Dominant stack used for radiant modern resolutions.",
+        "sortOrder": 67,
+        "secondaryFamilies": [
+          "Dominant",
+          "Jazz",
+          "Extended"
+        ],
+        "aliases": [
+          "13(#11)"
+        ]
+      },
+      "7_add13": {
+        "id": "7_add13",
+        "name": "Dominant 7th Add 13",
+        "symbol": "7(add13)",
+        "family": "Thirteenth",
+        "intervals": [
+          0,
+          4,
+          7,
+          10,
+          21
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "b7",
+          "13"
+        ],
+        "description": "Compact dominant 13th voicing omitting the 9th and 11th for crisp comping clarity.",
+        "sortOrder": 68,
+        "secondaryFamilies": [
+          "Dominant",
+          "Jazz"
+        ],
+        "aliases": [
+          "13(no9,11)",
+          "dom7add13"
+        ]
+      },
+      "m13_no11": {
+        "id": "m13_no11",
+        "name": "Minor 13th (No 11)",
+        "symbol": "m13(no11)",
+        "family": "Thirteenth",
+        "intervals": [
+          0,
+          3,
+          7,
+          10,
+          14,
+          21
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "5",
+          "b7",
+          "9",
+          "13"
+        ],
+        "description": "Streamlined Dorian jazz voicing emphasizing the 9th and bright natural 13th.",
+        "sortOrder": 69,
+        "secondaryFamilies": [
+          "Minor Seventh",
+          "Jazz",
+          "Extended"
+        ],
+        "aliases": [
+          "min13(no11)",
+          "-13(no11)"
+        ]
+      },
+      "7b9": {
+        "id": "7b9",
+        "name": "Dominant 7th Flat 9",
+        "symbol": "7b9",
+        "family": "Altered Dominant",
+        "intervals": [
+          0,
+          4,
+          7,
+          10,
+          13
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "b7",
+          "b9"
+        ],
+        "description": "Forms a diminished 7th chord above the root, pulling dramatically to a minor or major tonic.",
+        "sortOrder": 70,
+        "secondaryFamilies": [
+          "Dominant",
+          "Jazz"
+        ],
+        "aliases": [
+          "7(b9)"
+        ]
+      },
+      "7_s9": {
+        "id": "7_s9",
+        "name": "Dominant 7th Sharp 9",
+        "symbol": "7#9",
+        "family": "Altered Dominant",
+        "intervals": [
+          0,
+          4,
+          7,
+          10,
+          15
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "b7",
+          "#9"
+        ],
+        "description": "Iconic rock, blues, and jazz chord superimposing both major and minor third flavors.",
+        "sortOrder": 71,
+        "secondaryFamilies": [
+          "Dominant",
+          "Jazz"
+        ],
+        "aliases": [
+          "7(#9)",
+          "Hendrix Chord"
+        ]
+      },
+      "7b13": {
+        "id": "7b13",
+        "name": "Dominant 7th Flat 13",
+        "symbol": "7b13",
+        "family": "Altered Dominant",
+        "intervals": [
+          0,
+          4,
+          7,
+          10,
+          20
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "b7",
+          "b13"
+        ],
+        "description": "Adds a descending chromatic pull toward the fifth of the tonic chord.",
+        "sortOrder": 72,
+        "secondaryFamilies": [
+          "Dominant",
+          "Jazz"
+        ],
+        "aliases": [
+          "7(b13)"
+        ]
+      },
+      "7alt": {
+        "id": "7alt",
+        "name": "Altered Dominant",
+        "symbol": "7alt",
+        "family": "Altered Dominant",
+        "intervals": [
+          0,
+          4,
+          8,
+          10,
+          13,
+          15
+        ],
+        "formula": [
+          "1",
+          "3",
+          "#5",
+          "b7",
+          "b9",
+          "#9"
+        ],
+        "description": "Maximum dominant tension from the Super Locrian scale, resolving powerfully in jazz cadences.",
+        "sortOrder": 73,
+        "secondaryFamilies": [
+          "Jazz",
+          "Dominant"
+        ],
+        "aliases": [
+          "alt",
+          "7#5b9#9"
+        ]
+      },
+      "7b9b5": {
+        "id": "7b9b5",
+        "name": "Dominant 7th b9 b5",
+        "symbol": "7b9b5",
+        "family": "Altered Dominant",
+        "intervals": [
+          0,
+          4,
+          6,
+          10,
+          13
+        ],
+        "formula": [
+          "1",
+          "3",
+          "b5",
+          "b7",
+          "b9"
+        ],
+        "description": "Sharp symmetrical dominant tension derived from the half-whole diminished scale.",
+        "sortOrder": 74,
+        "secondaryFamilies": [
+          "Jazz"
+        ],
+        "aliases": [
+          "7(b5,b9)"
+        ]
+      },
+      "7_s9b5": {
+        "id": "7_s9b5",
+        "name": "Dominant 7th #9 b5",
+        "symbol": "7#9b5",
+        "family": "Altered Dominant",
+        "intervals": [
+          0,
+          4,
+          6,
+          10,
+          15
+        ],
+        "formula": [
+          "1",
+          "3",
+          "b5",
+          "b7",
+          "#9"
+        ],
+        "description": "Dense altered dominant often voiced over a minor ii-V cadence.",
+        "sortOrder": 75,
+        "secondaryFamilies": [
+          "Jazz"
+        ],
+        "aliases": [
+          "7(b5,#9)"
+        ]
+      },
+      "7b9_s5": {
+        "id": "7b9_s5",
+        "name": "Dominant 7th b9 #5",
+        "symbol": "7#5b9",
+        "family": "Altered Dominant",
+        "intervals": [
+          0,
+          4,
+          8,
+          10,
+          13
+        ],
+        "formula": [
+          "1",
+          "3",
+          "#5",
+          "b7",
+          "b9"
+        ],
+        "description": "Strongly resolves to a minor tonic using the descending b6 and b2 voice leadings.",
+        "sortOrder": 76,
+        "secondaryFamilies": [
+          "Augmented",
+          "Jazz"
+        ],
+        "aliases": [
+          "7b9#5",
+          "aug7b9"
+        ]
+      },
+      "7_s9_s5": {
+        "id": "7_s9_s5",
+        "name": "Dominant 7th #9 #5",
+        "symbol": "7#5#9",
+        "family": "Altered Dominant",
+        "intervals": [
+          0,
+          4,
+          8,
+          10,
+          15
+        ],
+        "formula": [
+          "1",
+          "3",
+          "#5",
+          "b7",
+          "#9"
+        ],
+        "description": "Thick gospel and jazz dominant tension built around two raised upper extensions.",
+        "sortOrder": 77,
+        "secondaryFamilies": [
+          "Augmented",
+          "Jazz"
+        ],
+        "aliases": [
+          "7#9#5",
+          "+7#9"
+        ]
+      },
+      "7b9b13": {
+        "id": "7b9b13",
+        "name": "Dominant 7th b9 b13",
+        "symbol": "7b9b13",
+        "family": "Altered Dominant",
+        "intervals": [
+          0,
+          4,
+          7,
+          10,
+          13,
+          20
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "b7",
+          "b9",
+          "b13"
+        ],
+        "description": "Classic harmonic-minor dominant tension resolving directly into a minor key tonic.",
+        "sortOrder": 78,
+        "secondaryFamilies": [
+          "Jazz"
+        ],
+        "aliases": [
+          "7(b9,b13)"
+        ]
+      },
+      "13b9": {
+        "id": "13b9",
+        "name": "Dominant 13th Flat 9",
+        "symbol": "13b9",
+        "family": "Altered Dominant",
+        "intervals": [
+          0,
+          4,
+          7,
+          10,
+          13,
+          21
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "b7",
+          "b9",
+          "13"
+        ],
+        "description": "Derived from the half-whole diminished scale, pairing bright 13th with tense flat 9.",
+        "sortOrder": 79,
+        "secondaryFamilies": [
+          "Thirteenth",
+          "Jazz"
+        ],
+        "aliases": [
+          "13(b9)"
+        ]
+      },
+      "13_s9": {
+        "id": "13_s9",
+        "name": "Dominant 13th Sharp 9",
+        "symbol": "13#9",
+        "family": "Altered Dominant",
+        "intervals": [
+          0,
+          4,
+          7,
+          10,
+          15,
+          21
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "b7",
+          "#9",
+          "13"
+        ],
+        "description": "Gritty jazz and gospel dominant pairing the sharp ninth bite with a glowing major thirteenth.",
+        "sortOrder": 80,
+        "secondaryFamilies": [
+          "Thirteenth",
+          "Jazz"
+        ],
+        "aliases": [
+          "13(#9)"
+        ]
+      },
+      "13b5": {
+        "id": "13b5",
+        "name": "Dominant 13th Flat 5",
+        "symbol": "13b5",
+        "family": "Altered Dominant",
+        "intervals": [
+          0,
+          4,
+          6,
+          10,
+          14,
+          21
+        ],
+        "formula": [
+          "1",
+          "3",
+          "b5",
+          "b7",
+          "9",
+          "13"
+        ],
+        "description": "Lydian Dominant color with the lowered fifth substituting for the natural fifth.",
+        "sortOrder": 81,
+        "secondaryFamilies": [
+          "Thirteenth",
+          "Jazz"
+        ],
+        "aliases": [
+          "13(b5)",
+          "13#11(no5)"
+        ]
+      },
+      "13b9b5": {
+        "id": "13b9b5",
+        "name": "Dominant 13th b9 b5",
+        "symbol": "13b9b5",
+        "family": "Altered Dominant",
+        "intervals": [
+          0,
+          4,
+          6,
+          10,
+          13,
+          21
+        ],
+        "formula": [
+          "1",
+          "3",
+          "b5",
+          "b7",
+          "b9",
+          "13"
+        ],
+        "description": "Symmetrical half-whole diminished dominant voicing favored in bebop and modern big-band harmony.",
+        "sortOrder": 82,
+        "secondaryFamilies": [
+          "Thirteenth",
+          "Jazz"
+        ],
+        "aliases": [
+          "13(b5,b9)"
+        ]
+      },
+      "7_s11_b9": {
+        "id": "7_s11_b9",
+        "name": "Dominant 7th b9 #11",
+        "symbol": "7b9#11",
+        "family": "Altered Dominant",
+        "intervals": [
+          0,
+          4,
+          7,
+          10,
+          13,
+          18
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "b7",
+          "b9",
+          "#11"
+        ],
+        "description": "Diminished-scale dominant combining the flat 9th tension with a soaring sharp 11th.",
+        "sortOrder": 83,
+        "secondaryFamilies": [
+          "Dominant",
+          "Jazz"
+        ],
+        "aliases": [
+          "7(b9,#11)"
+        ]
+      },
+      "7_s11_s9": {
+        "id": "7_s11_s9",
+        "name": "Dominant 7th #9 #11",
+        "symbol": "7#9#11",
+        "family": "Altered Dominant",
+        "intervals": [
+          0,
+          4,
+          7,
+          10,
+          15,
+          18
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "b7",
+          "#9",
+          "#11"
+        ],
+        "description": "Intense upper-structure dominant derived from the symmetrical half-whole diminished scale.",
+        "sortOrder": 84,
+        "secondaryFamilies": [
+          "Dominant",
+          "Jazz"
+        ],
+        "aliases": [
+          "7(#9,#11)"
+        ]
+      },
+      "5_oct": {
+        "id": "5_oct",
+        "name": "Power Chord (Octave)",
+        "symbol": "5(8)",
+        "family": "Power",
+        "intervals": [
+          0,
+          7,
+          12
+        ],
+        "formula": [
+          "1",
+          "5",
+          "8"
+        ],
+        "description": "Doubled root power chord delivering punchy low-mid weight without a major or minor third.",
+        "sortOrder": 86,
+        "aliases": [
+          "power octave"
+        ]
+      },
+      "quartal_3": {
+        "id": "quartal_3",
+        "name": "Quartal Triad",
+        "symbol": "q3",
+        "family": "Quartal",
+        "intervals": [
+          0,
+          5,
+          10
+        ],
+        "formula": [
+          "1",
+          "4",
+          "b7"
+        ],
+        "description": "Two stacked perfect fourths providing an open, ambiguous McCoy Tyner–inspired color.",
+        "sortOrder": 87,
+        "secondaryFamilies": [
+          "Jazz",
+          "Other"
+        ],
+        "aliases": [
+          "7sus4(no5)",
+          "4th triad",
+          "stacked 4ths (3)"
+        ]
+      },
+      "quartal_4": {
+        "id": "quartal_4",
+        "name": "Quartal 4-Note",
+        "symbol": "q4",
+        "family": "Quartal",
+        "intervals": [
+          0,
+          5,
+          10,
+          15
+        ],
+        "formula": [
+          "1",
+          "4",
+          "b7",
+          "b3"
+        ],
+        "description": "Three stacked perfect fourths — the quartal foundation of modern modal jazz harmony.",
+        "sortOrder": 88,
+        "secondaryFamilies": [
+          "Jazz"
+        ],
+        "aliases": [
+          "4ths",
+          "stacked 4ths"
+        ]
+      },
+      "so_what": {
+        "id": "so_what",
+        "name": "So What Chord",
+        "symbol": "m11(so what)",
+        "family": "Quartal",
+        "intervals": [
+          0,
+          5,
+          10,
+          15,
+          19
+        ],
+        "formula": [
+          "1",
+          "4",
+          "b7",
+          "b3",
+          "5"
+        ],
+        "description": "Three stacked perfect fourths topped with a major third — one of jazz’s most iconic voicings.",
+        "sortOrder": 89,
+        "secondaryFamilies": [
+          "Jazz",
+          "Minor Seventh"
+        ],
+        "aliases": [
+          "Bill Evans voicing"
+        ]
+      },
+      "quintal": {
+        "id": "quintal",
+        "name": "Quintal Triad",
+        "symbol": "5/9",
+        "family": "Quartal",
+        "intervals": [
+          0,
+          7,
+          14
+        ],
+        "formula": [
+          "1",
+          "5",
+          "9"
+        ],
+        "description": "Two stacked perfect fifths giving a crystalline, expansive, orchestral feel.",
+        "sortOrder": 90,
+        "secondaryFamilies": [
+          "Other"
+        ],
+        "aliases": [
+          "sus2(no3)",
+          "stacked 5ths"
+        ]
+      },
+      "slash_3": {
+        "id": "slash_3",
+        "name": "Major (1st Inversion)",
+        "symbol": "/3",
+        "family": "Slash",
+        "intervals": [
+          0,
+          4,
+          7
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5"
+        ],
+        "description": "Major triad voiced with the third in the bass for smooth stepwise bass lines.",
+        "sortOrder": 91,
+        "secondaryFamilies": [
+          "Major"
+        ],
+        "aliases": [
+          "first inversion triad"
+        ],
+        "slashBassOffset": 4,
+        "slashBassDegree": "3"
+      },
+      "slash_5": {
+        "id": "slash_5",
+        "name": "Major (2nd Inversion)",
+        "symbol": "/5",
+        "family": "Slash",
+        "intervals": [
+          0,
+          4,
+          7
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5"
+        ],
+        "description": "Major triad voiced with the fifth in the bass, often preparing a dominant resolution.",
+        "sortOrder": 92,
+        "secondaryFamilies": [
+          "Major"
+        ],
+        "aliases": [
+          "cadential 6/4"
+        ],
+        "slashBassOffset": 7,
+        "slashBassDegree": "5"
+      },
+      "slash_b7": {
+        "id": "slash_b7",
+        "name": "Dominant 7th (3rd Inversion)",
+        "symbol": "/b7",
+        "family": "Slash",
+        "intervals": [
+          0,
+          4,
+          7,
+          10
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "b7"
+        ],
+        "description": "Major triad over its minor seventh bass note — the 3rd inversion of a dominant 7th chord.",
+        "sortOrder": 93,
+        "secondaryFamilies": [
+          "Dominant",
+          "Jazz"
+        ],
+        "aliases": [
+          "Major over b7",
+          "IV/V style",
+          "3rd inversion 7th"
+        ],
+        "slashBassOffset": 10,
+        "slashBassDegree": "b7"
+      },
+      "slash_9_bass": {
+        "id": "slash_9_bass",
+        "name": "Major Over 2nd (9sus feel)",
+        "symbol": "/2",
+        "family": "Slash",
+        "intervals": [
+          0,
+          2,
+          4,
+          7
+        ],
+        "formula": [
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "description": "Places a major triad a whole step above the bass, creating an open 9sus4 (no 5th) / 11(no3,5) sonority.",
+        "sortOrder": 94,
+        "secondaryFamilies": [
+          "Suspended",
+          "Jazz"
+        ],
+        "aliases": [
+          "upper structure triad",
+          "Major over 2"
+        ],
+        "slashBassOffset": 2,
+        "slashBassDegree": "2"
+      },
+      "slash_m_b3": {
+        "id": "slash_m_b3",
+        "name": "Minor (1st Inversion)",
+        "symbol": "m/b3",
+        "family": "Slash",
+        "intervals": [
+          0,
+          3,
+          7
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "5"
+        ],
+        "description": "Minor triad resting on its minor third in the bass for lyrical voice leading.",
+        "sortOrder": 95,
+        "secondaryFamilies": [
+          "Minor"
+        ],
+        "aliases": [
+          "minor first inversion"
+        ],
+        "slashBassOffset": 3,
+        "slashBassDegree": "b3"
+      },
+      "slash_m_5": {
+        "id": "slash_m_5",
+        "name": "Minor (2nd Inversion)",
+        "symbol": "m/5",
+        "family": "Slash",
+        "intervals": [
+          0,
+          3,
+          7
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "5"
+        ],
+        "description": "Minor triad voiced with the perfect fifth in the bass, often preparing a minor-key dominant.",
+        "sortOrder": 96,
+        "secondaryFamilies": [
+          "Minor"
+        ],
+        "aliases": [
+          "minor second inversion",
+          "minor 6/4"
+        ],
+        "slashBassOffset": 7,
+        "slashBassDegree": "5"
+      },
+      "slash_m7_b7": {
+        "id": "slash_m7_b7",
+        "name": "Minor 7th (3rd Inversion)",
+        "symbol": "m7/b7",
+        "family": "Slash",
+        "intervals": [
+          0,
+          3,
+          7,
+          10
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "5",
+          "b7"
+        ],
+        "description": "Minor seventh chord with its minor seventh in the bass for smooth descending bass lines.",
+        "sortOrder": 97,
+        "secondaryFamilies": [
+          "Minor Seventh",
+          "Jazz"
+        ],
+        "aliases": [
+          "minor 7 third inversion"
+        ],
+        "slashBassOffset": 10,
+        "slashBassDegree": "b7"
+      },
+      "slash_maj7_3": {
+        "id": "slash_maj7_3",
+        "name": "Major 7th (1st Inversion)",
+        "symbol": "maj7/3",
+        "family": "Slash",
+        "intervals": [
+          0,
+          4,
+          7,
+          11
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "7"
+        ],
+        "description": "Major seventh chord resting on its major third in the bass for flowing pop and jazz progressions.",
+        "sortOrder": 98,
+        "secondaryFamilies": [
+          "Major Seventh",
+          "Jazz"
+        ],
+        "aliases": [
+          "major 7 first inversion"
+        ],
+        "slashBassOffset": 4,
+        "slashBassDegree": "3"
+      },
+      "slash_maj7_5": {
+        "id": "slash_maj7_5",
+        "name": "Major 7th (2nd Inversion)",
+        "symbol": "maj7/5",
+        "family": "Slash",
+        "intervals": [
+          0,
+          4,
+          7,
+          11
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "7"
+        ],
+        "description": "Major seventh chord voiced with its fifth in the bass for suspended, floating motion.",
+        "sortOrder": 99,
+        "secondaryFamilies": [
+          "Major Seventh",
+          "Jazz"
+        ],
+        "aliases": [
+          "major 7 second inversion"
+        ],
+        "slashBassOffset": 7,
+        "slashBassDegree": "5"
+      },
+      "slash_maj7_7": {
+        "id": "slash_maj7_7",
+        "name": "Major 7th (3rd Inversion)",
+        "symbol": "maj7/7",
+        "family": "Slash",
+        "intervals": [
+          0,
+          4,
+          7,
+          11
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "7"
+        ],
+        "description": "Places the major seventh in the bass, creating tender half-step dissonance and leading-tone pull.",
+        "sortOrder": 100,
+        "secondaryFamilies": [
+          "Major Seventh",
+          "Jazz"
+        ],
+        "aliases": [
+          "major 7 third inversion"
+        ],
+        "slashBassOffset": 11,
+        "slashBassDegree": "7"
+      },
+      "slash_7_3": {
+        "id": "slash_7_3",
+        "name": "Dominant 7th (1st Inversion)",
+        "symbol": "7/3",
+        "family": "Slash",
+        "intervals": [
+          0,
+          4,
+          7,
+          10
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "b7"
+        ],
+        "description": "Classic V6/5 voicing with the leading-tone major third in the bass resolving up by half step.",
+        "sortOrder": 101,
+        "secondaryFamilies": [
+          "Dominant",
+          "Jazz"
+        ],
+        "aliases": [
+          "dominant 7 first inversion",
+          "V6/5"
+        ],
+        "slashBassOffset": 4,
+        "slashBassDegree": "3"
+      },
+      "slash_7_5": {
+        "id": "slash_7_5",
+        "name": "Dominant 7th (2nd Inversion)",
+        "symbol": "7/5",
+        "family": "Slash",
+        "intervals": [
+          0,
+          4,
+          7,
+          10
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "b7"
+        ],
+        "description": "Dominant seventh chord with the fifth in the bass for smooth passing motion between I and I6.",
+        "sortOrder": 102,
+        "secondaryFamilies": [
+          "Dominant",
+          "Jazz"
+        ],
+        "aliases": [
+          "dominant 7 second inversion",
+          "V4/3"
+        ],
+        "slashBassOffset": 7,
+        "slashBassDegree": "5"
+      },
+      "slash_dim_b3": {
+        "id": "slash_dim_b3",
+        "name": "Diminished (1st Inversion)",
+        "symbol": "dim/b3",
+        "family": "Slash",
+        "intervals": [
+          0,
+          3,
+          6
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "b5"
+        ],
+        "description": "The standard classical voicing of a diminished triad, avoiding the unstable tritone against the bass.",
+        "sortOrder": 103,
+        "secondaryFamilies": [
+          "Diminished"
+        ],
+        "aliases": [
+          "dim first inversion",
+          "vii°6"
+        ],
+        "slashBassOffset": 3,
+        "slashBassDegree": "b3"
+      },
+      "petrushka": {
+        "id": "petrushka",
+        "name": "Petrushka Polychord",
+        "symbol": "poly(#11b9)",
+        "family": "Jazz",
+        "intervals": [
+          0,
+          4,
+          6,
+          7,
+          10,
+          13
+        ],
+        "formula": [
+          "1",
+          "3",
+          "b5",
+          "5",
+          "b7",
+          "b9"
+        ],
+        "description": "Superimposes two major triads a tritone apart — famous from Stravinsky and modern jazz.",
+        "sortOrder": 104,
+        "secondaryFamilies": [
+          "Other",
+          "Altered Dominant"
+        ],
+        "aliases": [
+          "tritone polychord"
+        ]
+      },
+      "dream": {
+        "id": "dream",
+        "name": "Chromatic Cluster (Dream)",
+        "symbol": "add(4,b5)",
+        "family": "Other",
+        "intervals": [
+          0,
+          5,
+          6,
+          7
+        ],
+        "formula": [
+          "1",
+          "4",
+          "b5",
+          "5"
+        ],
+        "description": "A tight chromatic cluster stacking the 4th, flat 5th, and 5th above the root for shimmering tension.",
+        "sortOrder": 105,
+        "aliases": [
+          "cluster 4-b5-5",
+          "Dream chord"
+        ]
+      },
+      "maj7_b6": {
+        "id": "maj7_b6",
+        "name": "Major 7th Flat 6",
+        "symbol": "maj7b6",
+        "family": "Other",
+        "intervals": [
+          0,
+          4,
+          7,
+          8,
+          11
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "b6",
+          "7"
+        ],
+        "description": "Directly derived from the Harmonic Major scale, evoking bittersweet vintage cinema.",
+        "sortOrder": 106,
+        "secondaryFamilies": [
+          "Major Seventh",
+          "Jazz"
+        ],
+        "aliases": [
+          "Harmonic Major 7"
+        ]
+      },
+      "m7b9": {
+        "id": "m7b9",
+        "name": "Minor 7th Flat 9 (Phrygian)",
+        "symbol": "m7b9",
+        "family": "Jazz",
+        "intervals": [
+          0,
+          3,
+          7,
+          10,
+          13
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "5",
+          "b7",
+          "b9"
+        ],
+        "description": "Dark Phrygian minor chord featuring the haunting minor-second/flat-nine tension.",
+        "sortOrder": 107,
+        "secondaryFamilies": [
+          "Minor Seventh",
+          "Other"
+        ],
+        "aliases": [
+          "susb9 minor"
+        ]
+      },
+      "7susb9": {
+        "id": "7susb9",
+        "name": "Dominant 7th Sus4 b9",
+        "symbol": "7susb9",
+        "family": "Jazz",
+        "intervals": [
+          0,
+          5,
+          7,
+          10,
+          13
+        ],
+        "formula": [
+          "1",
+          "4",
+          "5",
+          "b7",
+          "b9"
+        ],
+        "description": "Signature chord of the Dorian b2 mode combining a smooth 4th with an exotic b9.",
+        "sortOrder": 108,
+        "secondaryFamilies": [
+          "Suspended",
+          "Altered Dominant"
+        ],
+        "aliases": [
+          "susb9",
+          "Phrygian chord"
+        ]
+      },
+      "mystic": {
+        "id": "mystic",
+        "name": "Mystic Chord (Scriabin)",
+        "symbol": "7#11(9,13)",
+        "family": "Jazz",
+        "intervals": [
+          0,
+          6,
+          10,
+          16,
+          21,
+          26
+        ],
+        "formula": [
+          "1",
+          "#4",
+          "b7",
+          "3",
+          "6",
+          "9"
+        ],
+        "description": "Scriabin’s famous six-note synthetic chord stacked in augmented, diminished, and perfect fourths.",
+        "sortOrder": 109,
+        "secondaryFamilies": [
+          "Extended",
+          "Other"
+        ],
+        "aliases": [
+          "Prometheus chord"
+        ]
+      },
+      "hendrix_alt": {
+        "id": "hendrix_alt",
+        "name": "Dominant 7th b9 #9",
+        "symbol": "7b9#9",
+        "family": "Altered Dominant",
+        "intervals": [
+          0,
+          4,
+          7,
+          10,
+          13,
+          15
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "b7",
+          "b9",
+          "#9"
+        ],
+        "description": "Double-altered ninths generating thick bebop and blues tension before resolving.",
+        "sortOrder": 110,
+        "secondaryFamilies": [
+          "Jazz"
+        ],
+        "aliases": [
+          "7(b9,#9)"
+        ]
+      },
+      "major_pent_chord": {
+        "id": "major_pent_chord",
+        "name": "Major Pentatonic Cluster",
+        "symbol": "maj(add2,6)",
+        "family": "Extended",
+        "intervals": [
+          0,
+          2,
+          4,
+          7,
+          9
+        ],
+        "formula": [
+          "1",
+          "2",
+          "3",
+          "5",
+          "6"
+        ],
+        "description": "Close-position voicing of all five major pentatonic tones (shares pitch classes with 6/9).",
+        "sortOrder": 111,
+        "secondaryFamilies": [
+          "Other",
+          "Sixth"
+        ],
+        "aliases": [
+          "close 6/9",
+          "maj(6/9)",
+          "major pentatonic"
+        ]
+      },
+      "m7_11_no9": {
+        "id": "m7_11_no9",
+        "name": "Minor 7th Add 11",
+        "symbol": "m7(add11)",
+        "family": "Eleventh",
+        "intervals": [
+          0,
+          3,
+          7,
+          10,
+          17
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "5",
+          "b7",
+          "11"
+        ],
+        "description": "Clean minor 11th voicing without the 9th for open acoustic and worship chord palettes.",
+        "sortOrder": 112,
+        "secondaryFamilies": [
+          "Minor Seventh"
+        ],
+        "aliases": [
+          "m11(no9)"
+        ]
+      },
+      "maj7_add6": {
+        "id": "maj7_add6",
+        "name": "Major 7th Add 6",
+        "symbol": "maj7(add6)",
+        "family": "Major Seventh",
+        "intervals": [
+          0,
+          4,
+          7,
+          9,
+          11
+        ],
+        "formula": [
+          "1",
+          "3",
+          "5",
+          "6",
+          "7"
+        ],
+        "description": "Places the 6th and 7th adjacent inside a major chord for lush close harmony.",
+        "sortOrder": 113,
+        "secondaryFamilies": [
+          "Sixth"
+        ],
+        "aliases": [
+          "maj13(no9)"
+        ]
+      },
+      "m_add_b6": {
+        "id": "m_add_b6",
+        "name": "Minor Add b6",
+        "symbol": "m(addb6)",
+        "family": "Added-Tone",
+        "intervals": [
+          0,
+          3,
+          7,
+          8
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "5",
+          "b6"
+        ],
+        "description": "Evocative Aeolian color with the minor sixth rubbing warmly against the fifth.",
+        "sortOrder": 114,
+        "secondaryFamilies": [
+          "Minor"
+        ],
+        "aliases": [
+          "min(b6)"
+        ]
+      },
+      "tritone": {
+        "id": "tritone",
+        "name": "Tritone Dyad",
+        "symbol": "dim(no3)",
+        "family": "Other",
+        "intervals": [
+          0,
+          6
+        ],
+        "formula": [
+          "1",
+          "b5"
+        ],
+        "description": "A stark two-note tritone interval spanning six semitones, forming the tense core of dominant chords.",
+        "sortOrder": 115,
+        "secondaryFamilies": [
+          "Diminished",
+          "Power"
+        ],
+        "aliases": [
+          "tritone dyad",
+          "flat 5 dyad"
+        ]
+      }
+    },
+    "scale_templates": {
+      "major": {
+        "id": "major",
+        "name": "Major Scale",
+        "family": "Major",
+        "intervals": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          11
+        ],
+        "formula": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "description": "The foundation of Western tonal music, producing bright, balanced diatonic harmony.",
+        "sortOrder": 0,
+        "aliases": [
+          "Ionian",
+          "Diatonic Major"
+        ],
+        "parentModeId": "major",
+        "modeDegree": 1,
+        "mood": "Bright, resolved, joyful"
+      },
+      "harmonic_major": {
+        "id": "harmonic_major",
+        "name": "Harmonic Major",
+        "family": "Major",
+        "intervals": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          8,
+          11
+        ],
+        "formula": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "b6",
+          "7"
+        ],
+        "description": "A major scale with a lowered sixth, fusing warm major tonality with dramatic augmented-second tension.",
+        "sortOrder": 1,
+        "aliases": [
+          "Major b6",
+          "Ionian b6"
+        ],
+        "mood": "Bittersweet, nostalgic, orchestral"
+      },
+      "double_harmonic_major": {
+        "id": "double_harmonic_major",
+        "name": "Double Harmonic Major",
+        "family": "Major",
+        "intervals": [
+          0,
+          1,
+          4,
+          5,
+          7,
+          8,
+          11
+        ],
+        "formula": [
+          "1",
+          "b2",
+          "3",
+          "4",
+          "5",
+          "b6",
+          "7"
+        ],
+        "description": "Features two symmetrical augmented seconds (b2–3 and b6–7), creating iconic Middle Eastern and Indian Bhairav flavor.",
+        "sortOrder": 2,
+        "aliases": [
+          "Byzantine",
+          "Arabic Major",
+          "Gypsy Major",
+          "Bhairav Thaat"
+        ],
+        "mood": "Dramatic, regal, exotic"
+      },
+      "natural_minor": {
+        "id": "natural_minor",
+        "name": "Natural Minor",
+        "family": "Minor",
+        "intervals": [
+          0,
+          2,
+          3,
+          5,
+          7,
+          8,
+          10
+        ],
+        "formula": [
+          "1",
+          "2",
+          "b3",
+          "4",
+          "5",
+          "b6",
+          "b7"
+        ],
+        "description": "The pure diatonic minor scale sharing all pitch classes with its relative major scale a minor third above.",
+        "sortOrder": 3,
+        "aliases": [
+          "Aeolian",
+          "Relative Minor"
+        ],
+        "parentModeId": "major",
+        "modeDegree": 6,
+        "mood": "Melancholic, reflective, soulful"
+      },
+      "harmonic_minor": {
+        "id": "harmonic_minor",
+        "name": "Harmonic Minor",
+        "family": "Minor",
+        "intervals": [
+          0,
+          2,
+          3,
+          5,
+          7,
+          8,
+          11
+        ],
+        "formula": [
+          "1",
+          "2",
+          "b3",
+          "4",
+          "5",
+          "b6",
+          "7"
+        ],
+        "description": "Raises the 7th degree of natural minor to create a true leading tone and powerful dominant V7 chord.",
+        "sortOrder": 4,
+        "aliases": [
+          "Aeolian #7"
+        ],
+        "parentModeId": "harmonic_minor",
+        "modeDegree": 1,
+        "mood": "Passionate, classical, dramatic"
+      },
+      "melodic_minor": {
+        "id": "melodic_minor",
+        "name": "Melodic Minor (Jazz Minor)",
+        "family": "Minor",
+        "intervals": [
+          0,
+          2,
+          3,
+          5,
+          7,
+          9,
+          11
+        ],
+        "formula": [
+          "1",
+          "2",
+          "b3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "description": "A major scale with only the 3rd lowered. The parent scale of Altered, Lydian Dominant, and Locrian #2 jazz modes.",
+        "sortOrder": 5,
+        "aliases": [
+          "Jazz Minor",
+          "Ionian b3",
+          "Ascending Melodic Minor"
+        ],
+        "parentModeId": "melodic_minor",
+        "modeDegree": 1,
+        "mood": "Sleek, sophisticated, cinematic"
+      },
+      "ionian": {
+        "id": "ionian",
+        "name": "Ionian Mode",
+        "family": "Modes",
+        "intervals": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          11
+        ],
+        "formula": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "description": "The first mode of the major scale — bright, stable, and home to classic tonal resolution.",
+        "sortOrder": 6,
+        "aliases": [
+          "Major Mode",
+          "1st Mode of Major"
+        ],
+        "parentModeId": "major",
+        "modeDegree": 1,
+        "mood": "Stable, radiant, optimistic"
+      },
+      "dorian": {
+        "id": "dorian",
+        "name": "Dorian Mode",
+        "family": "Modes",
+        "intervals": [
+          0,
+          2,
+          3,
+          5,
+          7,
+          9,
+          10
+        ],
+        "formula": [
+          "1",
+          "2",
+          "b3",
+          "4",
+          "5",
+          "6",
+          "b7"
+        ],
+        "description": "A minor mode elevated by its characteristic natural 6th. Essential for jazz, funk, rock, and Celtic music.",
+        "sortOrder": 7,
+        "aliases": [
+          "2nd Mode of Major"
+        ],
+        "parentModeId": "major",
+        "modeDegree": 2,
+        "mood": "Cool, soulful, bittersweet"
+      },
+      "phrygian": {
+        "id": "phrygian",
+        "name": "Phrygian Mode",
+        "family": "Modes",
+        "intervals": [
+          0,
+          1,
+          3,
+          5,
+          7,
+          8,
+          10
+        ],
+        "formula": [
+          "1",
+          "b2",
+          "b3",
+          "4",
+          "5",
+          "b6",
+          "b7"
+        ],
+        "description": "Dark minor mode defined by its ominous half-step b2 above the tonic.",
+        "sortOrder": 8,
+        "aliases": [
+          "3rd Mode of Major"
+        ],
+        "parentModeId": "major",
+        "modeDegree": 3,
+        "mood": "Dark, Spanish, tense"
+      },
+      "lydian": {
+        "id": "lydian",
+        "name": "Lydian Mode",
+        "family": "Modes",
+        "intervals": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          9,
+          11
+        ],
+        "formula": [
+          "1",
+          "2",
+          "3",
+          "#4",
+          "5",
+          "6",
+          "7"
+        ],
+        "description": "A major mode brightened further by a raised #4. Beloved by film composers for its wonder and lift.",
+        "sortOrder": 9,
+        "aliases": [
+          "4th Mode of Major"
+        ],
+        "parentModeId": "major",
+        "modeDegree": 4,
+        "mood": "Dreamy, soaring, futuristic"
+      },
+      "mixolydian": {
+        "id": "mixolydian",
+        "name": "Mixolydian Mode",
+        "family": "Modes",
+        "intervals": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          10
+        ],
+        "formula": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "b7"
+        ],
+        "description": "Major scale with a relaxed flat 7th — the cornerstone of blues-rock, pop grooves, and dominant V7 chords.",
+        "sortOrder": 10,
+        "aliases": [
+          "5th Mode of Major",
+          "Dominant Scale"
+        ],
+        "parentModeId": "major",
+        "modeDegree": 5,
+        "mood": "Upbeat, groovy, bluesy"
+      },
+      "aeolian": {
+        "id": "aeolian",
+        "name": "Aeolian Mode",
+        "family": "Modes",
+        "intervals": [
+          0,
+          2,
+          3,
+          5,
+          7,
+          8,
+          10
+        ],
+        "formula": [
+          "1",
+          "2",
+          "b3",
+          "4",
+          "5",
+          "b6",
+          "b7"
+        ],
+        "description": "The sixth mode of the major scale, identical to natural minor with a classic minor-sixth sadness.",
+        "sortOrder": 11,
+        "aliases": [
+          "Natural Minor Mode",
+          "6th Mode of Major"
+        ],
+        "parentModeId": "major",
+        "modeDegree": 6,
+        "mood": "Sad, lyrical, grounded"
+      },
+      "locrian": {
+        "id": "locrian",
+        "name": "Locrian Mode",
+        "family": "Modes",
+        "intervals": [
+          0,
+          1,
+          3,
+          5,
+          6,
+          8,
+          10
+        ],
+        "formula": [
+          "1",
+          "b2",
+          "b3",
+          "4",
+          "b5",
+          "b6",
+          "b7"
+        ],
+        "description": "The darkest diatonic mode, built over a half-diminished chord with both b2 and b5 destabilizing the root.",
+        "sortOrder": 12,
+        "aliases": [
+          "7th Mode of Major"
+        ],
+        "parentModeId": "major",
+        "modeDegree": 7,
+        "mood": "Unstable, brooding, dissonant"
+      },
+      "major_pentatonic": {
+        "id": "major_pentatonic",
+        "name": "Major Pentatonic",
+        "family": "Pentatonic",
+        "intervals": [
+          0,
+          2,
+          4,
+          7,
+          9
+        ],
+        "formula": [
+          "1",
+          "2",
+          "3",
+          "5",
+          "6"
+        ],
+        "description": "Five-note scale removing the 4th and 7th semitone tensions for universally consonant melodies.",
+        "sortOrder": 13,
+        "aliases": [
+          "Gong Scale",
+          "Bhupali Raga"
+        ],
+        "mood": "Open, cheerful, vocal"
+      },
+      "minor_pentatonic": {
+        "id": "minor_pentatonic",
+        "name": "Minor Pentatonic",
+        "family": "Pentatonic",
+        "intervals": [
+          0,
+          3,
+          5,
+          7,
+          10
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "4",
+          "5",
+          "b7"
+        ],
+        "description": "The quintessential improvisation scale across blues, rock, pop, gospel, and contemporary jazz.",
+        "sortOrder": 14,
+        "aliases": [
+          "Relative Minor Pentatonic",
+          "Dhani Raga"
+        ],
+        "mood": "Soulful, bold, expressive"
+      },
+      "egyptian_pentatonic": {
+        "id": "egyptian_pentatonic",
+        "name": "Egyptian (Suspended) Pentatonic",
+        "family": "Pentatonic",
+        "intervals": [
+          0,
+          2,
+          5,
+          7,
+          10
+        ],
+        "formula": [
+          "1",
+          "2",
+          "4",
+          "5",
+          "b7"
+        ],
+        "description": "A neutral five-note scale containing no third, allowing melodies to float between major and minor.",
+        "sortOrder": 15,
+        "aliases": [
+          "Suspended Pentatonic",
+          "Raga Megh"
+        ],
+        "mood": "Open, ancient, ambiguous"
+      },
+      "dominant_pentatonic": {
+        "id": "dominant_pentatonic",
+        "name": "Dominant Pentatonic",
+        "family": "Pentatonic",
+        "intervals": [
+          0,
+          2,
+          4,
+          7,
+          10
+        ],
+        "formula": [
+          "1",
+          "2",
+          "3",
+          "5",
+          "b7"
+        ],
+        "description": "Outlines a dominant 9th sound with zero avoid notes for funk and jazz comping.",
+        "sortOrder": 16,
+        "aliases": [
+          "Mixolydian Pentatonic"
+        ],
+        "mood": "Groovy, sunny, bluesy"
+      },
+      "yo_pentatonic": {
+        "id": "yo_pentatonic",
+        "name": "Yo Scale (Japanese)",
+        "family": "Pentatonic",
+        "intervals": [
+          0,
+          2,
+          5,
+          7,
+          9
+        ],
+        "formula": [
+          "1",
+          "2",
+          "4",
+          "5",
+          "6"
+        ],
+        "description": "Traditional bright Japanese pentatonic scale free of half steps, used in folk music and court melodies.",
+        "sortOrder": 17,
+        "aliases": [
+          "Ritsu Scale",
+          "Japanese Folk"
+        ],
+        "mood": "Serene, pastoral, pure"
+      },
+      "hirajoshi": {
+        "id": "hirajoshi",
+        "name": "Hirajoshi Scale",
+        "family": "Pentatonic",
+        "intervals": [
+          0,
+          2,
+          3,
+          7,
+          8
+        ],
+        "formula": [
+          "1",
+          "2",
+          "b3",
+          "5",
+          "b6"
+        ],
+        "description": "A haunting traditional Japanese five-note tuning adapted from the koto.",
+        "sortOrder": 18,
+        "aliases": [
+          "Japanese Koto Scale"
+        ],
+        "mood": "Haunting, delicate, reflective"
+      },
+      "in_sen": {
+        "id": "in_sen",
+        "name": "In Sen Scale",
+        "family": "Pentatonic",
+        "intervals": [
+          0,
+          1,
+          5,
+          7,
+          10
+        ],
+        "formula": [
+          "1",
+          "b2",
+          "4",
+          "5",
+          "b7"
+        ],
+        "description": "A stark, meditative Japanese pentatonic combining a dark b2 with open fourths and fifths.",
+        "sortOrder": 19,
+        "aliases": [
+          "Japanese Insen"
+        ],
+        "mood": "Sparse, meditative, mysterious"
+      },
+      "kumoi": {
+        "id": "kumoi",
+        "name": "Kumoi Scale",
+        "family": "Pentatonic",
+        "intervals": [
+          0,
+          2,
+          3,
+          7,
+          9
+        ],
+        "formula": [
+          "1",
+          "2",
+          "b3",
+          "5",
+          "6"
+        ],
+        "description": "Captures the sweet-sad essence of Dorian in five crisp notes.",
+        "sortOrder": 20,
+        "aliases": [
+          "Japanese Dorian Pentatonic"
+        ],
+        "mood": "Poetic, calm, poignant"
+      },
+      "iwato": {
+        "id": "iwato",
+        "name": "Iwato Scale",
+        "family": "Pentatonic",
+        "intervals": [
+          0,
+          1,
+          5,
+          6,
+          10
+        ],
+        "formula": [
+          "1",
+          "b2",
+          "4",
+          "b5",
+          "b7"
+        ],
+        "description": "Features two tritones and semitone tension for deeply somber, shadowy improvisation.",
+        "sortOrder": 21,
+        "aliases": [
+          "Japanese Iwato"
+        ],
+        "mood": "Shadowy, stark, dramatic"
+      },
+      "pelog": {
+        "id": "pelog",
+        "name": "Pelog Scale",
+        "family": "Pentatonic",
+        "intervals": [
+          0,
+          1,
+          3,
+          7,
+          8
+        ],
+        "formula": [
+          "1",
+          "b2",
+          "b3",
+          "5",
+          "b6"
+        ],
+        "description": "12-tone approximation of the Indonesian gamelan Pelog pentatonic tuning.",
+        "sortOrder": 22,
+        "aliases": [
+          "Balinese Gamelan"
+        ],
+        "mood": "Mystical, shimmering, hypnotic"
+      },
+      "minor_six_pentatonic": {
+        "id": "minor_six_pentatonic",
+        "name": "Minor 6th Pentatonic",
+        "family": "Pentatonic",
+        "intervals": [
+          0,
+          3,
+          5,
+          7,
+          9
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "4",
+          "5",
+          "6"
+        ],
+        "description": "Replaces the b7 of minor pentatonic with a sweet natural 6th, highlighting m6 and Dorian colors.",
+        "sortOrder": 23,
+        "aliases": [
+          "Blues Minor 6",
+          "Dorian Pentatonic"
+        ],
+        "mood": "Warm, wistful, vintage jazz"
+      },
+      "japanese_in": {
+        "id": "japanese_in",
+        "name": "In Scale (Miyako-bushi)",
+        "family": "Pentatonic",
+        "intervals": [
+          0,
+          1,
+          5,
+          7,
+          8
+        ],
+        "formula": [
+          "1",
+          "b2",
+          "4",
+          "5",
+          "b6"
+        ],
+        "description": "Classic Japanese urban pentatonic scale combining dark half-steps (1–b2, 5–b6) with open fourths.",
+        "sortOrder": 24,
+        "aliases": [
+          "Miyako-bushi",
+          "Sakura Scale",
+          "Japanese In"
+        ],
+        "mood": "Evocative, serene, melancholic"
+      },
+      "minor_blues": {
+        "id": "minor_blues",
+        "name": "Minor Blues",
+        "family": "Blues",
+        "intervals": [
+          0,
+          3,
+          5,
+          6,
+          7,
+          10
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "4",
+          "b5",
+          "5",
+          "b7"
+        ],
+        "description": "The minor pentatonic enriched with the signature chromatic \"blue note\" (b5/#4).",
+        "sortOrder": 25,
+        "aliases": [
+          "Blues Scale",
+          "Hexatonic Blues"
+        ],
+        "mood": "Gritty, soulful, expressive"
+      },
+      "major_blues": {
+        "id": "major_blues",
+        "name": "Major Blues",
+        "family": "Blues",
+        "intervals": [
+          0,
+          2,
+          3,
+          4,
+          7,
+          9
+        ],
+        "formula": [
+          "1",
+          "2",
+          "b3",
+          "3",
+          "5",
+          "6"
+        ],
+        "description": "Major pentatonic colored with a slipping b3 blue note bridging minor and major thirds.",
+        "sortOrder": 26,
+        "aliases": [
+          "Country Blues",
+          "Gospel Blues"
+        ],
+        "mood": "Joyful, swaggering, warm"
+      },
+      "composite_blues": {
+        "id": "composite_blues",
+        "name": "Composite Blues (9-Note)",
+        "family": "Blues",
+        "intervals": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10
+        ],
+        "formula": [
+          "1",
+          "2",
+          "b3",
+          "3",
+          "4",
+          "b5",
+          "5",
+          "6",
+          "b7"
+        ],
+        "description": "Merges major and minor blues scales into a versatile jazz-blues soloing palette.",
+        "sortOrder": 27,
+        "aliases": [
+          "Major/Minor Blues Hybrid"
+        ],
+        "mood": "Fluid, chromatic, swinging"
+      },
+      "whole_tone": {
+        "id": "whole_tone",
+        "name": "Whole Tone",
+        "family": "Symmetrical",
+        "intervals": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "formula": [
+          "1",
+          "2",
+          "3",
+          "#4",
+          "#5",
+          "b7"
+        ],
+        "description": "Six notes separated exclusively by whole steps — dissolves traditional tonal gravity.",
+        "sortOrder": 28,
+        "aliases": [
+          "Debussy Scale",
+          "Hexatonic Whole Tone"
+        ],
+        "mood": "Floating, dreamlike, impressionist"
+      },
+      "chromatic": {
+        "id": "chromatic",
+        "name": "Chromatic Scale",
+        "family": "Symmetrical",
+        "intervals": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "formula": [
+          "1",
+          "b2",
+          "2",
+          "b3",
+          "3",
+          "4",
+          "b5",
+          "5",
+          "b6",
+          "6",
+          "b7",
+          "7"
+        ],
+        "description": "Contains all twelve equal-tempered pitch classes separated by half steps.",
+        "sortOrder": 29,
+        "aliases": [
+          "12-Tone Scale"
+        ],
+        "mood": "Complete, passing, transitional"
+      },
+      "whole_half_dim": {
+        "id": "whole_half_dim",
+        "name": "Whole-Half Diminished",
+        "family": "Symmetrical",
+        "intervals": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          8,
+          9,
+          11
+        ],
+        "formula": [
+          "1",
+          "2",
+          "b3",
+          "4",
+          "b5",
+          "b6",
+          "bb7",
+          "7"
+        ],
+        "description": "Alternates whole and half steps; the primary scale over diminished 7th chords.",
+        "sortOrder": 30,
+        "aliases": [
+          "Octatonic W-H",
+          "Diminished Scale"
+        ],
+        "mood": "Suspenseful, symmetrical, tense"
+      },
+      "half_whole_dim": {
+        "id": "half_whole_dim",
+        "name": "Half-Whole Diminished",
+        "family": "Symmetrical",
+        "intervals": [
+          0,
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10
+        ],
+        "formula": [
+          "1",
+          "b2",
+          "b3",
+          "3",
+          "#4",
+          "5",
+          "6",
+          "b7"
+        ],
+        "description": "Alternates half and whole steps; ideal over 7b9, 7#9, 7#11, and 13b9 dominants.",
+        "sortOrder": 31,
+        "aliases": [
+          "Octatonic H-W",
+          "Dominant Diminished"
+        ],
+        "mood": "Electric, jagged, bebop-dominant"
+      },
+      "augmented_hex": {
+        "id": "augmented_hex",
+        "name": "Augmented Hexatonic",
+        "family": "Symmetrical",
+        "intervals": [
+          0,
+          3,
+          4,
+          7,
+          8,
+          11
+        ],
+        "formula": [
+          "1",
+          "b3",
+          "3",
+          "5",
+          "#5",
+          "7"
+        ],
+        "description": "Two augmented triads a half step apart — alternates minor 3rds and semitones.",
+        "sortOrder": 32,
+        "aliases": [
+          "Symmetrical Augmented",
+          "Coltrane Scale"
+        ],
+        "mood": "Kaleidoscopic, angular, modern"
+      },
+      "bebop_major": {
+        "id": "bebop_major",
+        "name": "Bebop Major",
+        "family": "Bebop",
+        "intervals": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          8,
+          9,
+          11
+        ],
+        "formula": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "#5",
+          "6",
+          "7"
+        ],
+        "description": "Major scale plus a chromatic passing tone between 5 and 6 so chord tones land on downbeats.",
+        "sortOrder": 33,
+        "aliases": [
+          "Major 6th Diminished"
+        ],
+        "mood": "Swinging, classic jazz, upbeat"
+      },
+      "bebop_dominant": {
+        "id": "bebop_dominant",
+        "name": "Bebop Dominant",
+        "family": "Bebop",
+        "intervals": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          10,
+          11
+        ],
+        "formula": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "b7",
+          "7"
+        ],
+        "description": "Mixolydian with an added major 7th passing tone — the workhorse of classic bebop lines.",
+        "sortOrder": 34,
+        "aliases": [
+          "Bebop Mixolydian"
+        ],
+        "mood": "Brisk, swinging, agile"
+      },
+      "bebop_dorian": {
+        "id": "bebop_dorian",
+        "name": "Bebop Dorian",
+        "family": "Bebop",
+        "intervals": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          7,
+          9,
+          10
+        ],
+        "formula": [
+          "1",
+          "2",
+          "b3",
+          "3",
+          "4",
+          "5",
+          "6",
+          "b7"
+        ],
+        "description": "Dorian mode with a chromatic major 3rd connecting b3 and 4 over ii7–V7 progressions.",
+        "sortOrder": 35,
+        "aliases": [
+          "Bebop Minor"
+        ],
+        "mood": "Groovy, fluid, sophisticated"
+      },
+      "bebop_harmonic_minor": {
+        "id": "bebop_harmonic_minor",
+        "name": "Bebop Harmonic Minor",
+        "family": "Bebop",
+        "intervals": [
+          0,
+          2,
+          3,
+          5,
+          7,
+          8,
+          10,
+          11
+        ],
+        "formula": [
+          "1",
+          "2",
+          "b3",
+          "4",
+          "5",
+          "b6",
+          "b7",
+          "7"
+        ],
+        "description": "Blends natural and harmonic minor by including both b7 and leading-tone 7.",
+        "sortOrder": 36,
+        "aliases": [
+          "Bebop Minor 2"
+        ],
+        "mood": "Dramatic, fluid, intricate"
+      },
+      "bebop_melodic_minor": {
+        "id": "bebop_melodic_minor",
+        "name": "Bebop Melodic Minor",
+        "family": "Bebop",
+        "intervals": [
+          0,
+          2,
+          3,
+          5,
+          7,
+          8,
+          9,
+          11
+        ],
+        "formula": [
+          "1",
+          "2",
+          "b3",
+          "4",
+          "5",
+          "b6",
+          "6",
+          "7"
+        ],
+        "description": "Jazz melodic minor with a chromatic b6 passing tone so m6 chord tones land cleanly on downbeats.",
+        "sortOrder": 37,
+        "aliases": [
+          "Minor 6th Diminished",
+          "Barry Harris Minor"
+        ],
+        "mood": "Noir, swinging, classic jazz"
+      },
+      "bebop_locrian": {
+        "id": "bebop_locrian",
+        "name": "Bebop Locrian",
+        "family": "Bebop",
+        "intervals": [
+          0,
+          1,
+          3,
+          5,
+          6,
+          7,
+          8,
+          10
+        ],
+        "formula": [
+          "1",
+          "b2",
+          "b3",
+          "4",
+          "b5",
+          "5",
+          "b6",
+          "b7"
+        ],
+        "description": "Adds a natural 5th passing tone to Locrian so m7b5 chord tones align rhythmically on strong beats.",
+        "sortOrder": 38,
+        "aliases": [
+          "Bebop Half-Diminished"
+        ],
+        "mood": "Tense, fluid, modern bop"
+      },
+      "hungarian_minor": {
+        "id": "hungarian_minor",
+        "name": "Hungarian Minor",
+        "family": "Exotic & World",
+        "intervals": [
+          0,
+          2,
+          3,
+          6,
+          7,
+          8,
+          11
+        ],
+        "formula": [
+          "1",
+          "2",
+          "b3",
+          "#4",
+          "5",
+          "b6",
+          "7"
+        ],
+        "description": "Harmonic minor with a raised #4, creating two haunting augmented seconds.",
+        "sortOrder": 39,
+        "aliases": [
+          "Gypsy Minor",
+          "Double Harmonic Minor"
+        ],
+        "mood": "Fiery, gothic, theatrical"
+      },
+      "hungarian_major": {
+        "id": "hungarian_major",
+        "name": "Hungarian Major",
+        "family": "Exotic & World",
+        "intervals": [
+          0,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10
+        ],
+        "formula": [
+          "1",
+          "#2",
+          "3",
+          "#4",
+          "5",
+          "6",
+          "b7"
+        ],
+        "description": "Unusual folk-inspired dominant scale with both a raised 2nd and raised 4th.",
+        "sortOrder": 40,
+        "aliases": [
+          "Lydian Dominant #2"
+        ],
+        "mood": "Bold, eccentric, energetic"
+      },
+      "persian": {
+        "id": "persian",
+        "name": "Persian Scale",
+        "family": "Exotic & World",
+        "intervals": [
+          0,
+          1,
+          4,
+          5,
+          6,
+          8,
+          11
+        ],
+        "formula": [
+          "1",
+          "b2",
+          "3",
+          "4",
+          "b5",
+          "b6",
+          "7"
+        ],
+        "description": "A dazzling, ornate scale featuring a diminished 5th alongside two augmented seconds.",
+        "sortOrder": 41,
+        "aliases": [
+          "Lowered 5th Double Harmonic"
+        ],
+        "mood": "Opulent, ancient, suspenseful"
+      },
+      "byzantine": {
+        "id": "byzantine",
+        "name": "Byzantine Scale",
+        "family": "Exotic & World",
+        "intervals": [
+          0,
+          1,
+          4,
+          5,
+          7,
+          8,
+          11
+        ],
+        "formula": [
+          "1",
+          "b2",
+          "3",
+          "4",
+          "5",
+          "b6",
+          "7"
+        ],
+        "description": "Timeless Mediterranean and Middle Eastern name for Double Harmonic Major, famed for its two augmented seconds.",
+        "sortOrder": 42,
+        "aliases": [
+          "Double Harmonic Major",
+          "Hijaz Kar",
+          "Bhairav"
+        ],
+        "mood": "Epic, mystic, ornate"
+      },
+      "phrygian_dominant": {
+        "id": "phrygian_dominant",
+        "name": "Phrygian Dominant",
+        "family": "Exotic & World",
+        "intervals": [
+          0,
+          1,
+          4,
+          5,
+          7,
+          8,
+          10
+        ],
+        "formula": [
+          "1",
+          "b2",
+          "3",
+          "4",
+          "5",
+          "b6",
+          "b7"
+        ],
+        "description": "The iconic fifth mode of harmonic minor used across flamenco, klezmer, metal, and film music.",
+        "sortOrder": 43,
+        "aliases": [
+          "Spanish Phrygian",
+          "Hijaz",
+          "Freygish",
+          "5th Mode of Harmonic Minor"
+        ],
+        "parentModeId": "harmonic_minor",
+        "modeDegree": 5,
+        "mood": "Fiery, Spanish, intense"
+      },
+      "neapolitan_minor": {
+        "id": "neapolitan_minor",
+        "name": "Neapolitan Minor",
+        "family": "Exotic & World",
+        "intervals": [
+          0,
+          1,
+          3,
+          5,
+          7,
+          8,
+          11
+        ],
+        "formula": [
+          "1",
+          "b2",
+          "b3",
+          "4",
+          "5",
+          "b6",
+          "7"
+        ],
+        "description": "Combines the dark lowered 2nd of Phrygian with the piercing leading tone of harmonic minor.",
+        "sortOrder": 44,
+        "aliases": [
+          "Harmonic Minor b2"
+        ],
+        "mood": "Operatic, tragic, romantic"
+      },
+      "neapolitan_major": {
+        "id": "neapolitan_major",
+        "name": "Neapolitan Major",
+        "family": "Exotic & World",
+        "intervals": [
+          0,
+          1,
+          3,
+          5,
+          7,
+          9,
+          11
+        ],
+        "formula": [
+          "1",
+          "b2",
+          "b3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "description": "Rare classical scale uniting a Phrygian lower half with an ascending major upper half.",
+        "sortOrder": 45,
+        "aliases": [
+          "Melodic Minor b2"
+        ],
+        "mood": "Surreal, noble, sweeping"
+      },
+      "enigmatic": {
+        "id": "enigmatic",
+        "name": "Enigmatic Scale",
+        "family": "Exotic & World",
+        "intervals": [
+          0,
+          1,
+          4,
+          6,
+          8,
+          10,
+          11
+        ],
+        "formula": [
+          "1",
+          "b2",
+          "3",
+          "#4",
+          "#5",
+          "#6",
+          "7"
+        ],
+        "description": "Devised by Adolfo Crescentini and popularized by Giuseppe Verdi; traditionally lowers its 4th degree when descending.",
+        "sortOrder": 46,
+        "aliases": [
+          "Scala Enigmatica",
+          "Verdi Enigmatic"
+        ],
+        "mood": "Cryptic, otherworldly, restless"
+      },
+      "ukrainian_dorian": {
+        "id": "ukrainian_dorian",
+        "name": "Ukrainian Dorian (Misheberak)",
+        "family": "Exotic & World",
+        "intervals": [
+          0,
+          2,
+          3,
+          6,
+          7,
+          9,
+          10
+        ],
+        "formula": [
+          "1",
+          "2",
+          "b3",
+          "#4",
+          "5",
+          "6",
+          "b7"
+        ],
+        "description": "Evocative Dorian scale with a raised #4 creating a poignant klezmer and Eastern European lift.",
+        "sortOrder": 47,
+        "aliases": [
+          "Romanian Minor",
+          "Dorian #4",
+          "4th Mode of Harmonic Minor"
+        ],
+        "parentModeId": "harmonic_minor",
+        "modeDegree": 4,
+        "mood": "Wistful, dance-like, soulful"
+      },
+      "japanese_akebono": {
+        "id": "japanese_akebono",
+        "name": "Japanese Akebono",
+        "family": "Exotic & World",
+        "intervals": [
+          0,
+          2,
+          3,
+          7,
+          9
+        ],
+        "formula": [
+          "1",
+          "2",
+          "b3",
+          "5",
+          "6"
+        ],
+        "description": "Named after dawn in Japanese poetry; shares the Kumoi pitch collection (1–2–b3–5–6) without the 4th or 7th.",
+        "sortOrder": 48,
+        "aliases": [
+          "Akebono Pentatonic",
+          "Kumoi Equivalent"
+        ],
+        "mood": "Dawn-like, quiet, delicate"
+      },
+      "prometheus": {
+        "id": "prometheus",
+        "name": "Prometheus Scale",
+        "family": "Exotic & World",
+        "intervals": [
+          0,
+          2,
+          4,
+          6,
+          9,
+          10
+        ],
+        "formula": [
+          "1",
+          "2",
+          "3",
+          "#4",
+          "6",
+          "b7"
+        ],
+        "description": "Hexatonic scale underlying Scriabin’s famous Mystic Chord.",
+        "sortOrder": 49,
+        "aliases": [
+          "Mystic Hexatonic",
+          "Lydian Dominant (no 5)"
+        ],
+        "mood": "Luminous, floating, impressionist"
+      },
+      "tritone_scale": {
+        "id": "tritone_scale",
+        "name": "Tritone Scale",
+        "family": "Exotic & World",
+        "intervals": [
+          0,
+          1,
+          4,
+          6,
+          7,
+          10
+        ],
+        "formula": [
+          "1",
+          "b2",
+          "3",
+          "b5",
+          "5",
+          "b7"
+        ],
+        "description": "Two major triads a tritone apart creating crisp bitonal tension.",
+        "sortOrder": 50,
+        "aliases": [
+          "Petrushka Scale"
+        ],
+        "mood": "Angular, fiery, modernist"
+      },
+      "spanish_eight_tone": {
+        "id": "spanish_eight_tone",
+        "name": "Spanish 8-Tone",
+        "family": "Exotic & World",
+        "intervals": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6,
+          8,
+          10
+        ],
+        "formula": [
+          "1",
+          "b2",
+          "b3",
+          "3",
+          "4",
+          "b5",
+          "b6",
+          "b7"
+        ],
+        "description": "An octatonic flamenco favorite uniting both minor and major thirds with Phrygian b2, b5, b6, and b7 colors.",
+        "sortOrder": 51,
+        "aliases": [
+          "Spanish Gypsy Octatonic",
+          "Phrygian Chromatic"
+        ],
+        "mood": "Passionate, fiery, Iberian"
+      },
+      "altered": {
+        "id": "altered",
+        "name": "Altered Scale (Super Locrian)",
+        "family": "Jazz",
+        "intervals": [
+          0,
+          1,
+          3,
+          4,
+          6,
+          8,
+          10
+        ],
+        "formula": [
+          "1",
+          "b2",
+          "b3",
+          "b4",
+          "b5",
+          "b6",
+          "b7"
+        ],
+        "description": "Contains every possible altered tension (b9, #9, b5/#11, b13) over a dominant 7th chord.",
+        "sortOrder": 52,
+        "aliases": [
+          "Super Locrian",
+          "Diminished Whole Tone",
+          "7th Mode of Melodic Minor"
+        ],
+        "parentModeId": "melodic_minor",
+        "modeDegree": 7,
+        "mood": "Maximum dominant tension, modern jazz"
+      },
+      "lydian_dominant": {
+        "id": "lydian_dominant",
+        "name": "Lydian Dominant",
+        "family": "Jazz",
+        "intervals": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          9,
+          10
+        ],
+        "formula": [
+          "1",
+          "2",
+          "3",
+          "#4",
+          "5",
+          "6",
+          "b7"
+        ],
+        "description": "Combines Lydian’s #4 with Mixolydian’s b7 — the go-to scale for 7#11 chords and tritone subs.",
+        "sortOrder": 53,
+        "aliases": [
+          "Lydian b7",
+          "Overtone Scale",
+          "Acoustic Scale",
+          "4th Mode of Melodic Minor"
+        ],
+        "parentModeId": "melodic_minor",
+        "modeDegree": 4,
+        "mood": "Bright, edgy, adventurous"
+      },
+      "mixolydian_b6": {
+        "id": "mixolydian_b6",
+        "name": "Mixolydian b6 (Aeolian Dominant)",
+        "family": "Jazz",
+        "intervals": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          8,
+          10
+        ],
+        "formula": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "b6",
+          "b7"
+        ],
+        "description": "Blends a warm major lower tetrachord with a poignant minor upper tetrachord.",
+        "sortOrder": 54,
+        "aliases": [
+          "Hindu Scale",
+          "Melodic Major",
+          "5th Mode of Melodic Minor"
+        ],
+        "parentModeId": "melodic_minor",
+        "modeDegree": 5,
+        "mood": "Cinematic, bittersweet, heroic"
+      },
+      "locrian_sharp2": {
+        "id": "locrian_sharp2",
+        "name": "Locrian #2 (Half-Diminished)",
+        "family": "Jazz",
+        "intervals": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          8,
+          10
+        ],
+        "formula": [
+          "1",
+          "2",
+          "b3",
+          "4",
+          "b5",
+          "b6",
+          "b7"
+        ],
+        "description": "Removes the harsh b2 of standard Locrian, making it the preferred solo scale over m7b5 chords.",
+        "sortOrder": 55,
+        "aliases": [
+          "Half-Diminished Scale",
+          "Aeolian b5",
+          "6th Mode of Melodic Minor"
+        ],
+        "parentModeId": "melodic_minor",
+        "modeDegree": 6,
+        "mood": "Smoky, lyrical, introspective"
+      },
+      "lydian_augmented": {
+        "id": "lydian_augmented",
+        "name": "Lydian Augmented",
+        "family": "Jazz",
+        "intervals": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          9,
+          11
+        ],
+        "formula": [
+          "1",
+          "2",
+          "3",
+          "#4",
+          "#5",
+          "6",
+          "7"
+        ],
+        "description": "Pairs both #4 and #5 over a maj7#5 chord for dazzling modern jazz color.",
+        "sortOrder": 56,
+        "aliases": [
+          "Lydian #5",
+          "3rd Mode of Melodic Minor"
+        ],
+        "parentModeId": "melodic_minor",
+        "modeDegree": 3,
+        "mood": "Airy, radiant, futuristic"
+      },
+      "dorian_b2": {
+        "id": "dorian_b2",
+        "name": "Dorian b2 (Phrygian #6)",
+        "family": "Jazz",
+        "intervals": [
+          0,
+          1,
+          3,
+          5,
+          7,
+          9,
+          10
+        ],
+        "formula": [
+          "1",
+          "b2",
+          "b3",
+          "4",
+          "5",
+          "6",
+          "b7"
+        ],
+        "description": "Rich exotic minor scale built over 7susb9 chords — balances dark b2 against luminous major 6th.",
+        "sortOrder": 57,
+        "aliases": [
+          "Phrygian #6",
+          "Javanese Scale",
+          "2nd Mode of Melodic Minor"
+        ],
+        "parentModeId": "melodic_minor",
+        "modeDegree": 2,
+        "mood": "Velvet, dark, intriguing"
+      },
+      "locrian_nat6": {
+        "id": "locrian_nat6",
+        "name": "Locrian ♮6",
+        "family": "Jazz",
+        "intervals": [
+          0,
+          1,
+          3,
+          5,
+          6,
+          9,
+          10
+        ],
+        "formula": [
+          "1",
+          "b2",
+          "b3",
+          "4",
+          "b5",
+          "6",
+          "b7"
+        ],
+        "description": "The second mode of harmonic minor — a half-diminished scale brightened by a natural 6th.",
+        "sortOrder": 58,
+        "aliases": [
+          "Locrian #6",
+          "2nd Mode of Harmonic Minor"
+        ],
+        "parentModeId": "harmonic_minor",
+        "modeDegree": 2,
+        "mood": "Shadowy, intriguing, chromatic"
+      },
+      "ionian_sharp5": {
+        "id": "ionian_sharp5",
+        "name": "Ionian #5 (Ionian Augmented)",
+        "family": "Jazz",
+        "intervals": [
+          0,
+          2,
+          4,
+          5,
+          8,
+          9,
+          11
+        ],
+        "formula": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "#5",
+          "6",
+          "7"
+        ],
+        "description": "The third mode of harmonic minor, blending a radiant major scale with an augmented 5th for maj7#5 harmony.",
+        "sortOrder": 59,
+        "aliases": [
+          "Ionian Augmented",
+          "3rd Mode of Harmonic Minor"
+        ],
+        "parentModeId": "harmonic_minor",
+        "modeDegree": 3,
+        "mood": "Shimmering, theatrical, modern"
+      },
+      "lydian_sharp2": {
+        "id": "lydian_sharp2",
+        "name": "Lydian #2",
+        "family": "Jazz",
+        "intervals": [
+          0,
+          3,
+          4,
+          6,
+          7,
+          9,
+          11
+        ],
+        "formula": [
+          "1",
+          "#2",
+          "3",
+          "#4",
+          "5",
+          "6",
+          "7"
+        ],
+        "description": "The sixth mode of harmonic minor, pairing raised #2 and #4 intervals for dramatic major-7th tension.",
+        "sortOrder": 60,
+        "aliases": [
+          "Lydian #9",
+          "6th Mode of Harmonic Minor"
+        ],
+        "parentModeId": "harmonic_minor",
+        "modeDegree": 6,
+        "mood": "Dramatic, luminous, cinematic"
+      },
+      "ultralocrian": {
+        "id": "ultralocrian",
+        "name": "Ultralocrian (Super Locrian bb7)",
+        "family": "Jazz",
+        "intervals": [
+          0,
+          1,
+          3,
+          4,
+          6,
+          8,
+          9
+        ],
+        "formula": [
+          "1",
+          "b2",
+          "b3",
+          "b4",
+          "b5",
+          "b6",
+          "bb7"
+        ],
+        "description": "The seventh mode of harmonic minor; deeply tense over fully diminished 7th chords.",
+        "sortOrder": 61,
+        "aliases": [
+          "7th Mode of Harmonic Minor",
+          "Altered Diminished"
+        ],
+        "parentModeId": "harmonic_minor",
+        "modeDegree": 7,
+        "mood": "Haunting, severe, dissonant"
+      }
+    },
+    "course_benefits": {
+      "live-classes": {
+        "id": "live-classes",
+        "title": "Live Online Classes",
+        "description": "Interactive sessions with structured, practical learning.",
+        "icon": "video",
+        "sortOrder": 0
+      },
+      "doubt-support": {
+        "id": "doubt-support",
+        "title": "Lifetime Doubt Support",
+        "description": "Get continuous guidance and assistance whenever you need it.",
+        "icon": "message",
+        "sortOrder": 1
+      },
+      "weekly-assignments": {
+        "id": "weekly-assignments",
+        "title": "Weekly Assignments",
+        "description": "Regular tasks to strengthen your concepts and track your progress.",
+        "icon": "clipboard",
+        "sortOrder": 2
+      },
+      "recorded-notes": {
+        "id": "recorded-notes",
+        "title": "Recorded Lectures & Notes",
+        "description": "Revisit lessons and access detailed notes for easy revision.",
+        "icon": "file",
+        "sortOrder": 3
+      },
+      "lifetime-access": {
+        "id": "lifetime-access",
+        "title": "Lifetime Resource Access",
+        "description": "Enjoy lifetime access to all recorded lectures and learning materials.",
+        "icon": "infinity",
+        "sortOrder": 4
+      },
+      "bonus-masterclasses": {
+        "id": "bonus-masterclasses",
+        "title": "Exclusive Bonus Masterclasses",
+        "description": "Get access to additional masterclasses from time to time at no extra cost.",
+        "icon": "sparkles",
+        "sortOrder": 5
+      }
+    },
+    "curriculum_programs": {
+      "beginner": {
+        "id": "beginner",
+        "number": "01",
+        "title": "Beginner Piano Program",
+        "stage": "Foundation Stage",
+        "levelNote": "Best for starting from scratch and building strong fundamentals.",
+        "accent": "violet",
+        "curriculum": [
+          "Music Theory (Major & Minor Scales & Chords)",
+          "Circle of Fifths",
+          "Time Signature & Rhythm Basics",
+          "Finger Exercises to build strength & agility",
+          "Learn to play any song just by ear"
+        ],
+        "sortOrder": 0
+      },
+      "intermediate": {
+        "id": "intermediate",
+        "number": "02",
+        "title": "Intermediate Piano Program",
+        "stage": "Development Stage",
+        "levelNote": "Best once you know basic scales and chords and want fluency with both hands.",
+        "accent": "sky",
+        "curriculum": [
+          "Arpeggios & Inversions",
+          "Major & Minor Family Chords",
+          "Harmonic Minor Scales",
+          "How to find out chords",
+          "Playing Piano with Both Hands (Coordination & Independence)",
+          "Fillers & Accompaniment Techniques for Live Performance",
+          "Creating Piano Arrangements"
+        ],
+        "sortOrder": 1
+      },
+      "advanced": {
+        "id": "advanced",
+        "number": "03",
+        "title": "Advanced Piano Program",
+        "stage": "Mastery Stage",
+        "levelNote": "Best for players ready for rich extensions, modes, and professional arrangements.",
+        "accent": "teal",
+        "curriculum": [
+          "Advanced Arpeggios and Chord Extensions (Maj7, Min7, Dom7, Sus2, Sus4, Add9, Add11)",
+          "Modes",
+          "Passing Chords (Secondary Dominant Chord)",
+          "Blues & Pentatonic Scales",
+          "Advanced Time Signatures",
+          "How to make professional Piano Arrangement"
+        ],
+        "sortOrder": 2
+      }
+    },
+    "pricing_entries": {
+      "beginner_regular_group": {
+        "id": "beginner_regular_group",
+        "programId": "beginner",
+        "programTitle": "Beginner Piano Program",
+        "mode": "regular",
+        "session": "group",
+        "duration": "2 Months",
+        "price": 2000,
+        "priceFormatted": "₹2,000",
+        "sortOrder": 0
+      },
+      "intermediate_regular_group": {
+        "id": "intermediate_regular_group",
+        "programId": "intermediate",
+        "programTitle": "Intermediate Piano Program",
+        "mode": "regular",
+        "session": "group",
+        "duration": "2 Months",
+        "price": 3000,
+        "priceFormatted": "₹3,000",
+        "sortOrder": 1
+      },
+      "advanced_regular_group": {
+        "id": "advanced_regular_group",
+        "programId": "advanced",
+        "programTitle": "Advanced Piano Program",
+        "mode": "regular",
+        "session": "group",
+        "duration": "2 Months",
+        "price": 4000,
+        "priceFormatted": "₹4,000",
+        "sortOrder": 2
+      },
+      "mastery_regular_group": {
+        "id": "mastery_regular_group",
+        "programId": "mastery",
+        "programTitle": "Complete Piano Mastery Program",
+        "mode": "regular",
+        "session": "group",
+        "duration": "6 Months",
+        "price": 7000,
+        "priceFormatted": "₹7,000",
+        "sortOrder": 3
+      },
+      "beginner_regular_private": {
+        "id": "beginner_regular_private",
+        "programId": "beginner",
+        "programTitle": "Beginner Piano Program",
+        "mode": "regular",
+        "session": "private",
+        "duration": "2 Months",
+        "price": 5000,
+        "priceFormatted": "₹5,000",
+        "sortOrder": 4
+      },
+      "intermediate_regular_private": {
+        "id": "intermediate_regular_private",
+        "programId": "intermediate",
+        "programTitle": "Intermediate Piano Program",
+        "mode": "regular",
+        "session": "private",
+        "duration": "2 Months",
+        "price": 7000,
+        "priceFormatted": "₹7,000",
+        "sortOrder": 5
+      },
+      "advanced_regular_private": {
+        "id": "advanced_regular_private",
+        "programId": "advanced",
+        "programTitle": "Advanced Piano Program",
+        "mode": "regular",
+        "session": "private",
+        "duration": "2 Months",
+        "price": 9000,
+        "priceFormatted": "₹9,000",
+        "sortOrder": 6
+      },
+      "mastery_regular_private": {
+        "id": "mastery_regular_private",
+        "programId": "mastery",
+        "programTitle": "Complete Piano Mastery Program",
+        "mode": "regular",
+        "session": "private",
+        "duration": "6 Months",
+        "price": 15000,
+        "priceFormatted": "₹15,000",
+        "sortOrder": 7
+      },
+      "beginner_crash_group": {
+        "id": "beginner_crash_group",
+        "programId": "beginner",
+        "programTitle": "Beginner Piano Program",
+        "mode": "crash",
+        "session": "group",
+        "duration": "1 Month",
+        "price": 1000,
+        "priceFormatted": "₹1,000",
+        "sortOrder": 8
+      },
+      "intermediate_crash_group": {
+        "id": "intermediate_crash_group",
+        "programId": "intermediate",
+        "programTitle": "Intermediate Piano Program",
+        "mode": "crash",
+        "session": "group",
+        "duration": "1 Month",
+        "price": 1500,
+        "priceFormatted": "₹1,500",
+        "sortOrder": 9
+      },
+      "advanced_crash_group": {
+        "id": "advanced_crash_group",
+        "programId": "advanced",
+        "programTitle": "Advanced Piano Program",
+        "mode": "crash",
+        "session": "group",
+        "duration": "1 Month",
+        "price": 2000,
+        "priceFormatted": "₹2,000",
+        "sortOrder": 10
+      },
+      "mastery_crash_group": {
+        "id": "mastery_crash_group",
+        "programId": "mastery",
+        "programTitle": "Complete Piano Mastery Program",
+        "mode": "crash",
+        "session": "group",
+        "duration": "3 Months",
+        "price": 3500,
+        "priceFormatted": "₹3,500",
+        "sortOrder": 11
+      },
+      "beginner_crash_private": {
+        "id": "beginner_crash_private",
+        "programId": "beginner",
+        "programTitle": "Beginner Piano Program",
+        "mode": "crash",
+        "session": "private",
+        "duration": "1 Month",
+        "price": 2500,
+        "priceFormatted": "₹2,500",
+        "sortOrder": 12
+      },
+      "intermediate_crash_private": {
+        "id": "intermediate_crash_private",
+        "programId": "intermediate",
+        "programTitle": "Intermediate Piano Program",
+        "mode": "crash",
+        "session": "private",
+        "duration": "1 Month",
+        "price": 3500,
+        "priceFormatted": "₹3,500",
+        "sortOrder": 13
+      },
+      "advanced_crash_private": {
+        "id": "advanced_crash_private",
+        "programId": "advanced",
+        "programTitle": "Advanced Piano Program",
+        "mode": "crash",
+        "session": "private",
+        "duration": "1 Month",
+        "price": 4500,
+        "priceFormatted": "₹4,500",
+        "sortOrder": 14
+      },
+      "mastery_crash_private": {
+        "id": "mastery_crash_private",
+        "programId": "mastery",
+        "programTitle": "Complete Piano Mastery Program",
+        "mode": "crash",
+        "session": "private",
+        "duration": "3 Months",
+        "price": 8000,
+        "priceFormatted": "₹8,000",
+        "sortOrder": 15
+      }
+    },
+    "testimonials": {
+      "riddhi": {
+        "id": "riddhi",
+        "name": "Riddhi Agrawal",
+        "initials": "RA",
+        "location": "Student from Gwalior",
+        "quote": "I found the classes very helpful to build up a strong base. I learnt a lot in the past 3 months & I have a good hold on the basics. If I have to give a review about the classes that would be a 4 on 5. Just amazing.",
+        "sortOrder": 0
+      },
+      "rajvir": {
+        "id": "rajvir",
+        "name": "Rajvir Yadav",
+        "initials": "RY",
+        "location": "Student from Lucknow",
+        "quote": "What began as a hobby quickly turned into something I genuinely looked forward to, thanks to Kaustubh Sir. He is incredibly talented, patient, and knows exactly how to make learning feel easy and enjoyable.",
+        "sortOrder": 1
+      },
+      "aarav": {
+        "id": "aarav",
+        "name": "Aarav Sharma",
+        "initials": "AS",
+        "location": "Student from Jhansi",
+        "quote": "Completing the 6-month Complete Piano Mastery Program was a wonderful experience. Kaustubh Sir makes learning easy and enjoyable, and I've improved so much in both my understanding and playing.",
+        "sortOrder": 2
+      }
+    }
+  }
+}

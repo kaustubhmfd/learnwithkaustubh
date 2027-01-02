@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { UserPreferences } from '../theory/types';
+import { UserPreferences } from '../types/theory';
 
 const STORAGE_KEY = 'lwk_music_theory_studio_prefs_v1';
 

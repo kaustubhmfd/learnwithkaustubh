@@ -1,0 +1,580 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // Global hardened helper primitives
+    // ------------------------------------------------------------------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && (
+          request.auth.token.email == 'kaustubh.mfd@gmail.com'
+          || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        );
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidNumber(val, minVal, maxVal) {
+      return val is number && val >= minVal && val <= maxVal;
+    }
+
+    function isValidStringList(val, minLen, maxLen) {
+      return val is list
+        && val.size() >= minLen
+        && val.size() <= maxLen
+        && (val.size() == 0 || val[0] is string);
+    }
+
+    function isValidNumberList(val, minLen, maxLen) {
+      return val is list
+        && val.size() >= minLen
+        && val.size() <= maxLen
+        && (val.size() == 0 || val[0] is number);
+    }
+
+    function isValidModeLabelMap(m) {
+      return m is map
+        && m.keys().hasAll(['title', 'subtitle'])
+        && m.keys().hasOnly(['title', 'subtitle'])
+        && isValidString(m.title, 1, 100)
+        && isValidString(m.subtitle, 1, 200);
+    }
+
+    // ------------------------------------------------------------------
+    // Validation Blueprints (strict schema, key allowlists, bounds)
+    // ------------------------------------------------------------------
+    function isValidBrandContact(data) {
+      return data.keys().hasAll([
+          'brandName',
+          'tagline',
+          'whatsappNumber',
+          'whatsappBaseUrl',
+          'instagramHandle',
+          'instagramUrl',
+          'email',
+          'emailUrl',
+          'brochurePdfUrl',
+          'curriculumPdfUrl'
+        ])
+        && data.keys().hasOnly([
+          'brandName',
+          'tagline',
+          'whatsappNumber',
+          'whatsappBaseUrl',
+          'instagramHandle',
+          'instagramUrl',
+          'email',
+          'emailUrl',
+          'brochurePdfUrl',
+          'curriculumPdfUrl'
+        ])
+        && isValidString(data.brandName, 1, 120)
+        && isValidString(data.tagline, 1, 200)
+        && isValidString(data.whatsappNumber, 1, 40)
+        && isValidString(data.whatsappBaseUrl, 1, 200)
+        && isValidString(data.instagramHandle, 1, 80)
+        && isValidString(data.instagramUrl, 1, 200)
+        && isValidString(data.email, 1, 120)
+        && isValidString(data.emailUrl, 1, 160)
+        && isValidString(data.brochurePdfUrl, 1, 255)
+        && isValidString(data.curriculumPdfUrl, 1, 255);
+    }
+
+    function isValidCatalogMetadata(data) {
+      return data.keys().hasAll([
+          'chordFamilies',
+          'scaleFamilies',
+          'completeMasteryProgram',
+          'courseModeLabels',
+          'sessionTypeLabels',
+          'allProgramIds'
+        ])
+        && data.keys().hasOnly([
+          'chordFamilies',
+          'scaleFamilies',
+          'completeMasteryProgram',
+          'courseModeLabels',
+          'sessionTypeLabels',
+          'allProgramIds'
+        ])
+        && isValidStringList(data.chordFamilies, 1, 30)
+        && isValidStringList(data.scaleFamilies, 1, 20)
+        && isValidStringList(data.allProgramIds, 1, 10)
+        && data.completeMasteryProgram is map
+        && data.completeMasteryProgram.keys().hasAll(['id', 'title', 'subtitle', 'description', 'stages'])
+        && data.completeMasteryProgram.keys().hasOnly(['id', 'title', 'subtitle', 'description', 'stages'])
+        && isValidString(data.completeMasteryProgram.id, 1, 40)
+        && isValidString(data.completeMasteryProgram.title, 1, 120)
+        && isValidString(data.completeMasteryProgram.subtitle, 1, 200)
+        && isValidString(data.completeMasteryProgram.description, 1, 500)
+        && data.completeMasteryProgram.stages is list
+        && data.completeMasteryProgram.stages.size() >= 1
+        && data.completeMasteryProgram.stages.size() <= 10
+        && data.completeMasteryProgram.stages[0] is map
+        && data.courseModeLabels is map
+        && data.courseModeLabels.keys().hasAll(['regular', 'crash'])
+        && data.courseModeLabels.keys().hasOnly(['regular', 'crash'])
+        && isValidModeLabelMap(data.courseModeLabels.regular)
+        && isValidModeLabelMap(data.courseModeLabels.crash)
+        && data.sessionTypeLabels is map
+        && data.sessionTypeLabels.keys().hasAll(['group', 'private'])
+        && data.sessionTypeLabels.keys().hasOnly(['group', 'private'])
+        && isValidModeLabelMap(data.sessionTypeLabels.group)
+        && isValidModeLabelMap(data.sessionTypeLabels.private);
+    }
+
+    function isValidChordTemplate(data) {
+      return data.keys().hasAll([
+          'id',
+          'name',
+          'symbol',
+          'family',
+          'intervals',
+          'formula',
+          'description',
+          'sortOrder'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'name',
+          'symbol',
+          'family',
+          'secondaryFamilies',
+          'intervals',
+          'formula',
+          'aliases',
+          'description',
+          'slashBassOffset',
+          'slashBassDegree',
+          'sortOrder'
+        ])
+        && isValidId(data.id)
+        && isValidString(data.name, 1, 100)
+        && isValidString(data.symbol, 0, 40)
+        && isValidString(data.family, 1, 40)
+        && isValidNumberList(data.intervals, 1, 12)
+        && isValidStringList(data.formula, 1, 12)
+        && isValidString(data.description, 1, 400)
+        && isValidNumber(data.sortOrder, 0, 10000)
+        && (!('secondaryFamilies' in data) || isValidStringList(data.secondaryFamilies, 0, 10))
+        && (!('aliases' in data) || isValidStringList(data.aliases, 0, 10))
+        && (!('slashBassOffset' in data) || isValidNumber(data.slashBassOffset, 0, 24))
+        && (!('slashBassDegree' in data) || isValidString(data.slashBassDegree, 1, 10));
+    }
+
+    function isValidScaleTemplate(data) {
+      return data.keys().hasAll([
+          'id',
+          'name',
+          'family',
+          'intervals',
+          'formula',
+          'description',
+          'sortOrder'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'name',
+          'family',
+          'intervals',
+          'formula',
+          'aliases',
+          'parentModeId',
+          'modeDegree',
+          'description',
+          'mood',
+          'sortOrder'
+        ])
+        && isValidId(data.id)
+        && isValidString(data.name, 1, 100)
+        && isValidString(data.family, 1, 40)
+        && isValidNumberList(data.intervals, 1, 12)
+        && isValidStringList(data.formula, 1, 12)
+        && isValidString(data.description, 1, 400)
+        && isValidNumber(data.sortOrder, 0, 10000)
+        && (!('aliases' in data) || isValidStringList(data.aliases, 0, 10))
+        && (!('parentModeId' in data) || isValidId(data.parentModeId))
+        && (!('modeDegree' in data) || isValidNumber(data.modeDegree, 1, 12))
+        && (!('mood' in data) || isValidString(data.mood, 1, 120));
+    }
+
+    function isValidCourseBenefit(data) {
+      return data.keys().hasAll(['id', 'title', 'description', 'icon', 'sortOrder'])
+        && data.keys().hasOnly(['id', 'title', 'description', 'icon', 'sortOrder'])
+        && isValidId(data.id)
+        && isValidString(data.title, 1, 100)
+        && isValidString(data.description, 1, 300)
+        && data.icon in ['video', 'message', 'clipboard', 'file', 'infinity', 'sparkles']
+        && isValidNumber(data.sortOrder, 0, 100);
+    }
+
+    function isValidCurriculumProgram(data) {
+      return data.keys().hasAll([
+          'id',
+          'number',
+          'title',
+          'stage',
+          'levelNote',
+          'accent',
+          'curriculum',
+          'sortOrder'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'number',
+          'title',
+          'stage',
+          'levelNote',
+          'accent',
+          'curriculum',
+          'sortOrder'
+        ])
+        && data.id in ['beginner', 'intermediate', 'advanced']
+        && isValidString(data.number, 1, 10)
+        && isValidString(data.title, 1, 120)
+        && isValidString(data.stage, 1, 80)
+        && isValidString(data.levelNote, 1, 300)
+        && data.accent in ['violet', 'sky', 'teal']
+        && isValidStringList(data.curriculum, 1, 20)
+        && isValidNumber(data.sortOrder, 0, 100);
+    }
+
+    function isValidPricingEntry(data) {
+      return data.keys().hasAll([
+          'id',
+          'programId',
+          'programTitle',
+          'mode',
+          'session',
+          'duration',
+          'price',
+          'priceFormatted',
+          'sortOrder'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'programId',
+          'programTitle',
+          'mode',
+          'session',
+          'duration',
+          'price',
+          'priceFormatted',
+          'sortOrder'
+        ])
+        && isValidId(data.id)
+        && data.programId in ['beginner', 'intermediate', 'advanced', 'mastery']
+        && isValidString(data.programTitle, 1, 120)
+        && data.mode in ['regular', 'crash']
+        && data.session in ['group', 'private']
+        && isValidString(data.duration, 1, 40)
+        && isValidNumber(data.price, 0, 1000000)
+        && isValidString(data.priceFormatted, 1, 30)
+        && isValidNumber(data.sortOrder, 0, 100);
+    }
+
+    function isValidTestimonial(data) {
+      return data.keys().hasAll(['id', 'name', 'initials', 'location', 'quote', 'sortOrder'])
+        && data.keys().hasOnly(['id', 'name', 'initials', 'location', 'quote', 'sortOrder'])
+        && isValidId(data.id)
+        && isValidString(data.name, 1, 100)
+        && isValidString(data.initials, 1, 4)
+        && isValidString(data.location, 1, 100)
+        && isValidString(data.quote, 1, 1000)
+        && isValidNumber(data.sortOrder, 0, 100);
+    }
+
+    function isValidStemJob(data) {
+      return data.keys().hasAll([
+          'id',
+          'ownerUid',
+          'fileName',
+          'durationSec',
+          'mode',
+          'model',
+          'status',
+          'stemNames',
+          'pitchSemitones',
+          'tempoPct',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'ownerUid',
+          'fileName',
+          'durationSec',
+          'mode',
+          'model',
+          'status',
+          'stemNames',
+          'pitchSemitones',
+          'tempoPct',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidString(data.ownerUid, 1, 128)
+        && isValidString(data.fileName, 1, 160)
+        && isValidNumber(data.durationSec, 0, 7200)
+        && data.mode in ['two_stem', 'four_stem']
+        && isValidString(data.model, 1, 64)
+        && data.status in ['queued', 'processing', 'completed', 'failed']
+        && isValidStringList(data.stemNames, 0, 6)
+        && isValidNumber(data.pitchSemitones, -12, 12)
+        && isValidNumber(data.tempoPct, 50, 200)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    // ------------------------------------------------------------------
+    // Public read-only educational & brochure collections
+    // Writes strictly restricted to verified admins with schema validation
+    // ------------------------------------------------------------------
+    match /site_config/{configId} {
+      allow get: if isValidId(configId) && configId in ['brand_contact', 'catalog_metadata'];
+      allow list: if false;
+      allow create: if isVerifiedAdmin()
+        && isValidId(configId)
+        && (
+          (configId == 'brand_contact' && isValidBrandContact(incoming()))
+          || (configId == 'catalog_metadata' && isValidCatalogMetadata(incoming()))
+        );
+      allow update: if isVerifiedAdmin()
+        && isValidId(configId)
+        && (
+          (
+            configId == 'brand_contact'
+            && isValidBrandContact(incoming())
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'brandName',
+              'tagline',
+              'whatsappNumber',
+              'whatsappBaseUrl',
+              'instagramHandle',
+              'instagramUrl',
+              'email',
+              'emailUrl',
+              'brochurePdfUrl',
+              'curriculumPdfUrl'
+            ])
+          )
+          || (
+            configId == 'catalog_metadata'
+            && isValidCatalogMetadata(incoming())
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'chordFamilies',
+              'scaleFamilies',
+              'completeMasteryProgram',
+              'courseModeLabels',
+              'sessionTypeLabels',
+              'allProgramIds'
+            ])
+          )
+        );
+      allow delete: if false;
+    }
+
+    match /chord_templates/{templateId} {
+      allow get: if isValidId(templateId);
+      allow list: if true;
+      allow create: if isVerifiedAdmin()
+        && isValidId(templateId)
+        && isValidChordTemplate(incoming())
+        && incoming().id == templateId;
+      allow update: if isVerifiedAdmin()
+        && isValidId(templateId)
+        && isValidChordTemplate(incoming())
+        && incoming().id == existing().id
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name',
+          'symbol',
+          'family',
+          'secondaryFamilies',
+          'intervals',
+          'formula',
+          'aliases',
+          'description',
+          'slashBassOffset',
+          'slashBassDegree',
+          'sortOrder'
+        ]);
+      allow delete: if isVerifiedAdmin() && isValidId(templateId);
+    }
+
+    match /scale_templates/{templateId} {
+      allow get: if isValidId(templateId);
+      allow list: if true;
+      allow create: if isVerifiedAdmin()
+        && isValidId(templateId)
+        && isValidScaleTemplate(incoming())
+        && incoming().id == templateId;
+      allow update: if isVerifiedAdmin()
+        && isValidId(templateId)
+        && isValidScaleTemplate(incoming())
+        && incoming().id == existing().id
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name',
+          'family',
+          'intervals',
+          'formula',
+          'aliases',
+          'parentModeId',
+          'modeDegree',
+          'description',
+          'mood',
+          'sortOrder'
+        ]);
+      allow delete: if isVerifiedAdmin() && isValidId(templateId);
+    }
+
+    match /course_benefits/{benefitId} {
+      allow get: if isValidId(benefitId);
+      allow list: if true;
+      allow create: if isVerifiedAdmin()
+        && isValidId(benefitId)
+        && isValidCourseBenefit(incoming())
+        && incoming().id == benefitId;
+      allow update: if isVerifiedAdmin()
+        && isValidId(benefitId)
+        && isValidCourseBenefit(incoming())
+        && incoming().id == existing().id
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'icon', 'sortOrder']);
+      allow delete: if isVerifiedAdmin() && isValidId(benefitId);
+    }
+
+    match /curriculum_programs/{programId} {
+      allow get: if isValidId(programId);
+      allow list: if true;
+      allow create: if isVerifiedAdmin()
+        && isValidId(programId)
+        && isValidCurriculumProgram(incoming())
+        && incoming().id == programId;
+      allow update: if isVerifiedAdmin()
+        && isValidId(programId)
+        && isValidCurriculumProgram(incoming())
+        && incoming().id == existing().id
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'number',
+          'title',
+          'stage',
+          'levelNote',
+          'accent',
+          'curriculum',
+          'sortOrder'
+        ]);
+      allow delete: if isVerifiedAdmin() && isValidId(programId);
+    }
+
+    match /pricing_entries/{entryId} {
+      allow get: if isValidId(entryId);
+      allow list: if true;
+      allow create: if isVerifiedAdmin()
+        && isValidId(entryId)
+        && isValidPricingEntry(incoming())
+        && incoming().id == entryId;
+      allow update: if isVerifiedAdmin()
+        && isValidId(entryId)
+        && isValidPricingEntry(incoming())
+        && incoming().id == existing().id
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'programTitle',
+          'duration',
+          'price',
+          'priceFormatted',
+          'sortOrder'
+        ]);
+      allow delete: if isVerifiedAdmin() && isValidId(entryId);
+    }
+
+    match /testimonials/{testimonialId} {
+      allow get: if isValidId(testimonialId);
+      allow list: if true;
+      allow create: if isVerifiedAdmin()
+        && isValidId(testimonialId)
+        && isValidTestimonial(incoming())
+        && incoming().id == testimonialId;
+      allow update: if isVerifiedAdmin()
+        && isValidId(testimonialId)
+        && isValidTestimonial(incoming())
+        && incoming().id == existing().id
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'initials', 'location', 'quote', 'sortOrder']);
+      allow delete: if isVerifiedAdmin() && isValidId(testimonialId);
+    }
+
+    // Trusted admin records (server/console-managed only; never client-writable)
+    match /admins/{uid} {
+      allow get: if isSignedIn() && isValidId(uid) && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    // Startup connectivity check sentinel (read-only single doc)
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+      allow list, create, update, delete: if false;
+    }
+
+    // Owner-scoped Stem Separator & Audio Studio job metadata (never stores audio binaries)
+    match /stem_jobs/{jobId} {
+      allow get: if isVerifiedUser()
+        && isValidId(jobId)
+        && existing().ownerUid == request.auth.uid;
+      allow list: if isVerifiedUser()
+        && existing().ownerUid == request.auth.uid;
+      allow create: if isVerifiedUser()
+        && isValidId(jobId)
+        && isValidStemJob(incoming())
+        && incoming().id == jobId
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(jobId)
+        && isValidStemJob(incoming())
+        && existing().ownerUid == request.auth.uid
+        && incoming().id == existing().id
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status',
+          'stemNames',
+          'pitchSemitones',
+          'tempoPct',
+          'updatedAt'
+        ]);
+      allow delete: if isVerifiedUser()
+        && isValidId(jobId)
+        && existing().ownerUid == request.auth.uid;
+    }
+  }
+}

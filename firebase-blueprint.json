@@ -1,0 +1,234 @@
+{
+  "entities": {
+    "BrandContactConfig": {
+      "title": "Brand Contact Configuration",
+      "description": "Public brand identity, contact links, and brochure/curriculum PDF paths displayed in the header, footer, and courses page.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "tagline": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "whatsappNumber": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "whatsappBaseUrl": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "instagramHandle": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "instagramUrl": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "email": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "emailUrl": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "brochurePdfUrl": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "curriculumPdfUrl": { "type": "string", "minLength": 1, "maxLength": 255 }
+      },
+      "required": [
+        "brandName",
+        "tagline",
+        "whatsappNumber",
+        "whatsappBaseUrl",
+        "instagramHandle",
+        "instagramUrl",
+        "email",
+        "emailUrl",
+        "brochurePdfUrl",
+        "curriculumPdfUrl"
+      ]
+    },
+    "CatalogMetadataConfig": {
+      "title": "Catalog Metadata Configuration",
+      "description": "Canonical ordered family lists, course mode/session labels, program ID order, and Complete Piano Mastery program summary.",
+      "type": "object",
+      "properties": {
+        "chordFamilies": { "type": "array", "description": "Ordered list of chord family names (max 30)." },
+        "scaleFamilies": { "type": "array", "description": "Ordered list of scale family names (max 20)." },
+        "completeMasteryProgram": { "type": "object", "description": "Complete Piano Mastery summary card metadata." },
+        "courseModeLabels": { "type": "object", "description": "Regular and Crash mode titles and subtitles." },
+        "sessionTypeLabels": { "type": "object", "description": "Group and 1:1 Private session titles and subtitles." },
+        "allProgramIds": { "type": "array", "description": "Ordered program IDs (max 10)." }
+      },
+      "required": [
+        "chordFamilies",
+        "scaleFamilies",
+        "completeMasteryProgram",
+        "courseModeLabels",
+        "sessionTypeLabels",
+        "allProgramIds"
+      ]
+    },
+    "ChordTemplate": {
+      "title": "Chord Template",
+      "description": "Musicological chord formula definition instantiated across all 12 pitch classes on the client.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "symbol": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "family": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "secondaryFamilies": { "type": "array", "description": "Optional secondary chord families (max 10)." },
+        "intervals": { "type": "array", "description": "Semitone offsets from root (1..12 integers)." },
+        "formula": { "type": "array", "description": "Interval degree formula tokens matching intervals (1..12 strings)." },
+        "aliases": { "type": "array", "description": "Optional alternate symbols/names (max 10 strings)." },
+        "description": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "slashBassOffset": { "type": "number" },
+        "slashBassDegree": { "type": "string", "minLength": 1, "maxLength": 10 },
+        "sortOrder": { "type": "number" }
+      },
+      "required": ["id", "name", "symbol", "family", "intervals", "formula", "description", "sortOrder"]
+    },
+    "ScaleTemplate": {
+      "title": "Scale Template",
+      "description": "Musicological scale formula definition instantiated across all 12 pitch classes on the client.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "family": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "intervals": { "type": "array", "description": "Ascending semitone offsets from root (1..12 integers)." },
+        "formula": { "type": "array", "description": "Interval degree formula tokens matching intervals (1..12 strings)." },
+        "aliases": { "type": "array", "description": "Optional alternate names (max 10 strings)." },
+        "parentModeId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "modeDegree": { "type": "number" },
+        "description": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "mood": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "sortOrder": { "type": "number" }
+      },
+      "required": ["id", "name", "family", "intervals", "formula", "description", "sortOrder"]
+    },
+    "CourseBenefit": {
+      "title": "Course Benefit",
+      "description": "Feature highlight card shown on the Courses page.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "icon": { "type": "string", "enum": ["video", "message", "clipboard", "file", "infinity", "sparkles"] },
+        "sortOrder": { "type": "number" }
+      },
+      "required": ["id", "title", "description", "icon", "sortOrder"]
+    },
+    "CurriculumProgram": {
+      "title": "Curriculum Program",
+      "description": "Structured Beginner, Intermediate, or Advanced piano program curriculum.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] },
+        "number": { "type": "string", "minLength": 1, "maxLength": 10 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "stage": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "levelNote": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "accent": { "type": "string", "enum": ["violet", "sky", "teal"] },
+        "curriculum": { "type": "array", "description": "Ordered module topics (1..20 strings)." },
+        "sortOrder": { "type": "number" }
+      },
+      "required": ["id", "number", "title", "stage", "levelNote", "accent", "curriculum", "sortOrder"]
+    },
+    "PricingEntry": {
+      "title": "Pricing Entry",
+      "description": "Official course pricing combination for program, mode, and session type.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "programId": { "type": "string", "enum": ["beginner", "intermediate", "advanced", "mastery"] },
+        "programTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "mode": { "type": "string", "enum": ["regular", "crash"] },
+        "session": { "type": "string", "enum": ["group", "private"] },
+        "duration": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "price": { "type": "number" },
+        "priceFormatted": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "sortOrder": { "type": "number" }
+      },
+      "required": ["id", "programId", "programTitle", "mode", "session", "duration", "price", "priceFormatted", "sortOrder"]
+    },
+    "StudentTestimonial": {
+      "title": "Student Testimonial",
+      "description": "Verbatim student review displayed in the Courses page testimonials carousel.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "initials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "location": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "quote": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "sortOrder": { "type": "number" }
+      },
+      "required": ["id", "name", "initials", "location", "quote", "sortOrder"]
+    },
+    "AdminRecord": {
+      "title": "Admin Record",
+      "description": "Trusted marker document granting Firestore write access for catalog management.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin"] }
+      },
+      "required": ["email", "role"]
+    },
+    "StemJob": {
+      "title": "Stem Separation Job Metadata",
+      "description": "Lightweight owner-scoped metadata for a Stem Separator & Audio Studio session (no audio binaries or base64 stored).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "durationSec": { "type": "number" },
+        "mode": { "type": "string", "enum": ["two_stem", "four_stem"] },
+        "model": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "status": { "type": "string", "enum": ["queued", "processing", "completed", "failed"] },
+        "stemNames": { "type": "array", "description": "Names of produced stems (max 6 strings)." },
+        "pitchSemitones": { "type": "number" },
+        "tempoPct": { "type": "number" },
+        "createdAt": { "type": "string", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "description": "Server timestamp when updated." }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "fileName",
+        "durationSec",
+        "mode",
+        "model",
+        "status",
+        "stemNames",
+        "pitchSemitones",
+        "tempoPct",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/site_config/{configId}": {
+      "schema": { "$ref": "#/entities/BrandContactConfig" },
+      "description": "Public brand contact info (`brand_contact`) and ordered catalog metadata (`catalog_metadata`)."
+    },
+    "/chord_templates/{templateId}": {
+      "schema": { "$ref": "#/entities/ChordTemplate" },
+      "description": "96 musicological chord templates ordered by `sortOrder`."
+    },
+    "/scale_templates/{templateId}": {
+      "schema": { "$ref": "#/entities/ScaleTemplate" },
+      "description": "54 musicological scale templates ordered by `sortOrder`."
+    },
+    "/course_benefits/{benefitId}": {
+      "schema": { "$ref": "#/entities/CourseBenefit" },
+      "description": "6 Learn With Kaustubh course benefits ordered by `sortOrder`."
+    },
+    "/curriculum_programs/{programId}": {
+      "schema": { "$ref": "#/entities/CurriculumProgram" },
+      "description": "3 structured piano programs (Beginner, Intermediate, Advanced) ordered by `sortOrder`."
+    },
+    "/pricing_entries/{entryId}": {
+      "schema": { "$ref": "#/entities/PricingEntry" },
+      "description": "16 official brochure pricing combinations ordered by `sortOrder`."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/StudentTestimonial" },
+      "description": "3 verbatim student testimonials ordered by `sortOrder`."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Server-managed administrator role records; clients cannot write."
+    },
+    "/stem_jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/StemJob" },
+      "description": "Owner-scoped stem separation session metadata (signed-in verified Google accounts only; no audio binaries)."
+    }
+  }
+}

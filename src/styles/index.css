@@ -1,0 +1,785 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-canvas: #060608;
+    --bg-surface: #0c0d12;
+    --bg-elevated: #13151d;
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --accent-root: #a855f7;
+    --accent-chord: #38bdf8;
+    --accent-scale: #2dd4bf;
+    --accent-selected: #818cf8;
+  }
+
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: #f4f4f6;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Signature ambient aurora subtle backdrop inspired by Learn With Kaustubh brand */
+.lwk-aurora-bg {
+  background:
+    radial-gradient(60% 80% at 8% 100%, rgba(13, 148, 136, 0.22), transparent 65%),
+    radial-gradient(50% 70% at 88% 12%, rgba(124, 58, 237, 0.18), transparent 65%),
+    radial-gradient(45% 60% at 58% 92%, rgba(37, 99, 235, 0.16), transparent 60%),
+    #0a0b10;
+}
+
+/* Subtle studio scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+/* Piano scrollbar & native mobile horizontal scroll optimization */
+.piano-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pinch-zoom;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(168, 85, 247, 0.45) rgba(255, 255, 255, 0.04);
+  contain: layout paint style;
+}
+.piano-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+.piano-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 9999px;
+}
+.piano-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, rgba(168, 85, 247, 0.45), rgba(56, 189, 248, 0.45), rgba(45, 212, 191, 0.45));
+  border-radius: 9999px;
+}
+
+/* Promote the scrollable key bed to a single compositor layer */
+.piano-track {
+  transform: translateZ(0);
+  contain: layout style;
+}
+
+/* Mobile-only full-octave fit (used exclusively by Find the Key).
+   Desktop & tablet (>= 640px) keep their exact existing layout untouched. */
+@media (max-width: 639.98px) {
+  .piano-fit-mobile .piano-scroll {
+    overflow-x: hidden;
+    overflow-y: hidden;
+    padding: 4px 4px 6px;
+    touch-action: manipulation;
+  }
+  .piano-fit-mobile .piano-track {
+    width: 100% !important;
+    min-width: 0 !important;
+    transform: none;
+  }
+  .piano-fit-mobile .piano-white-key {
+    width: auto !important;
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    touch-action: manipulation;
+  }
+  .piano-fit-mobile .piano-black-key {
+    width: var(--piano-black-pct, 8.28%) !important;
+    min-width: 0 !important;
+    touch-action: manipulation;
+  }
+}
+
+/* Realistic ivory & ebony key surface shading */
+.piano-white-key {
+  background: linear-gradient(180deg, #e7e9ee 0%, #f8f9fb 14%, #ffffff 78%, #dfe3ec 100%);
+  box-shadow: inset 0 -4px 6px rgba(15, 23, 42, 0.12), inset 1px 0 0 rgba(255, 255, 255, 0.9);
+  transition: transform 60ms ease;
+  touch-action: pan-x pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+.piano-white-key.is-pressed {
+  transform: translateY(1.5px);
+  box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.22);
+}
+
+.piano-black-key {
+  background: linear-gradient(180deg, #272a36 0%, #161821 48%, #0a0b0f 100%);
+  box-shadow:
+    inset 0 -5px 6px rgba(255, 255, 255, 0.1),
+    inset 1px 0 1px rgba(255, 255, 255, 0.08),
+    0 5px 10px rgba(0, 0, 0, 0.65);
+  transition: transform 60ms ease;
+  touch-action: pan-x pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+.piano-black-key.is-pressed {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 -2px 3px rgba(255, 255, 255, 0.08),
+    0 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* Hover/active press feedback only on fine-pointer devices so touch scrolling never triggers repaint flashes */
+@media (hover: hover) and (pointer: fine) {
+  .piano-white-key:active {
+    transform: translateY(1.5px);
+    box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.22);
+  }
+  .piano-black-key:active {
+    transform: translateY(2px);
+    box-shadow:
+      inset 0 -2px 3px rgba(255, 255, 255, 0.08),
+      0 2px 4px rgba(0, 0, 0, 0.7);
+  }
+}
+
+/* Lighter rasterization cost on coarse mobile touch GPUs */
+@media (hover: none) and (pointer: coarse) {
+  .piano-white-key {
+    box-shadow: inset 0 -3px 4px rgba(15, 23, 42, 0.11), inset 1px 0 0 rgba(255, 255, 255, 0.85);
+  }
+  .piano-black-key {
+    box-shadow:
+      inset 0 -3px 4px rgba(255, 255, 255, 0.08),
+      inset 1px 0 1px rgba(255, 255, 255, 0.07),
+      0 2px 5px rgba(0, 0, 0, 0.55);
+  }
+}
+
+/* Restrained compositor-only modal, popover & drawer transitions */
+@keyframes lwkFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lwkFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes lwkModalIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.982);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes lwkModalOut {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.985);
+  }
+}
+
+@keyframes lwkSheetIn {
+  from {
+    opacity: 0.92;
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes lwkSheetOut {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0.85;
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+@keyframes lwkPopoverIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes lwkPopoverOut {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0) scale(0.985);
+  }
+}
+
+@keyframes lwkDrawerIn {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes lwkDrawerOut {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.lwk-fade-in {
+  animation: lwkFadeIn 200ms ease-out both;
+}
+
+.lwk-fade-out {
+  animation: lwkFadeOut 160ms ease-in both;
+  pointer-events: none;
+}
+
+.lwk-modal-in {
+  animation: lwkModalIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lwk-modal-out {
+  animation: lwkModalOut 160ms cubic-bezier(0.4, 0, 1, 1) both;
+  pointer-events: none;
+}
+
+.lwk-sheet-in {
+  animation: lwkSheetIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lwk-sheet-out {
+  animation: lwkSheetOut 180ms cubic-bezier(0.4, 0, 1, 1) both;
+  pointer-events: none;
+}
+
+@media (max-width: 639.98px) {
+  .lwk-modal-in {
+    animation: lwkSheetIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .lwk-modal-out {
+    animation: lwkSheetOut 180ms cubic-bezier(0.4, 0, 1, 1) both;
+  }
+
+  .lwk-settings-sheet-in {
+    animation: lwkSheetIn 250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .lwk-settings-sheet-out {
+    animation: lwkSheetOut 175ms cubic-bezier(0.4, 0, 1, 1) both;
+    pointer-events: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .lwk-settings-sheet-in {
+    animation: lwkPopoverIn 170ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .lwk-settings-sheet-out {
+    animation: lwkPopoverOut 130ms ease-in both;
+    pointer-events: none;
+  }
+}
+
+.lwk-popover-in {
+  animation: lwkPopoverIn 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lwk-popover-out {
+  animation: lwkPopoverOut 130ms ease-in both;
+  pointer-events: none;
+}
+
+.lwk-drawer-in {
+  animation: lwkDrawerIn 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lwk-drawer-out {
+  animation: lwkDrawerOut 180ms cubic-bezier(0.4, 0, 1, 1) both;
+  pointer-events: none;
+}
+
+@layer components {
+  /* Unified blurred modal overlay (8px frosted glass backdrop) */
+  .lwk-backdrop-blur {
+    background-color: rgba(5, 6, 10, 0.72);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  .lwk-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    overscroll-behavior: contain;
+    background-color: rgba(5, 6, 10, 0.72);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  /* Premium layered dark studio modal surface */
+  .lwk-sheet-surface {
+    background: linear-gradient(180deg, #11131d 0%, #0a0b11 100%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      0 28px 80px -16px rgba(0, 0, 0, 0.92),
+      0 0 0 1px rgba(139, 92, 246, 0.08);
+  }
+
+  .lwk-sheet-handle {
+    width: 2.25rem;
+    height: 0.25rem;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.22);
+  }
+
+  .lwk-safe-pt {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .lwk-safe-pb {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .lwk-safe-px {
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+
+  .lwk-modal-scroll {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  @media (max-height: 520px) and (orientation: landscape) {
+    .lwk-landscape-compact-header {
+      padding-top: 0.35rem;
+      padding-bottom: 0.35rem;
+    }
+    .lwk-landscape-compact-body {
+      padding-top: 0.625rem;
+      padding-bottom: 0.625rem;
+    }
+  }
+}
+
+/* Ambient background — compositor-only aurora glows, twinkling dots & drifting light particles */
+@keyframes lwkAmbientOrb {
+  0% {
+    opacity: 0.72;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(-18px, 22px, 0) scale(1.08);
+  }
+  100% {
+    opacity: 0.78;
+    transform: translate3d(16px, -16px, 0) scale(0.95);
+  }
+}
+
+@keyframes lwkAmbientTwinkle {
+  0%,
+  100% {
+    opacity: 0.08;
+    transform: translate3d(0, 0, 0) scale(0.75);
+  }
+  38% {
+    opacity: var(--lwk-peak-opacity, 0.55);
+    transform: translate3d(0, var(--lwk-drift-y, -4px), 0) scale(1.18);
+  }
+  62% {
+    opacity: calc(var(--lwk-peak-opacity, 0.55) * 0.28);
+    transform: translate3d(0, calc(var(--lwk-drift-y, -4px) * 0.5), 0) scale(0.88);
+  }
+  82% {
+    opacity: calc(var(--lwk-peak-opacity, 0.55) * 0.78);
+    transform: translate3d(0, calc(var(--lwk-drift-y, -4px) * 0.8), 0) scale(1.06);
+  }
+}
+
+@keyframes lwkAmbientParticle {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8vh, 0) scale(0.72);
+  }
+  12% {
+    opacity: var(--lwk-peak-opacity, 0.45);
+  }
+  28% {
+    opacity: calc(var(--lwk-peak-opacity, 0.45) * 0.45);
+    transform: translate3d(calc(var(--lwk-drift-x, 20px) * 0.65), -24vh, 0) scale(0.95);
+  }
+  44% {
+    opacity: var(--lwk-peak-opacity, 0.45);
+    transform: translate3d(calc(var(--lwk-drift-x, 20px) * 0.9), -44vh, 0) scale(1.1);
+  }
+  66% {
+    opacity: calc(var(--lwk-peak-opacity, 0.45) * 0.42);
+    transform: translate3d(calc(var(--lwk-drift-x, 20px) * -0.52), -70vh, 0) scale(0.86);
+  }
+  84% {
+    opacity: var(--lwk-peak-opacity, 0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--lwk-drift-x, 20px) * 0.22), -110vh, 0) scale(0.68);
+  }
+}
+
+@keyframes lwkProgressFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes lwkSoftPulse {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.lwk-ambient-layer {
+  contain: layout style paint;
+}
+
+.lwk-ambient-layer[data-paused='true'] *,
+.lwk-ambient-layer[data-out-of-view='true'] * {
+  animation-play-state: paused;
+}
+
+.lwk-ambient-layer[data-low-perf='true'] .lwk-lowperf-hide {
+  display: none;
+}
+
+.lwk-ambient-orb {
+  animation: lwkAmbientOrb 28s ease-in-out infinite alternate;
+}
+
+.lwk-ambient-twinkle {
+  opacity: 0.12;
+  animation: lwkAmbientTwinkle 6.8s ease-in-out infinite;
+}
+
+.lwk-ambient-particle {
+  opacity: 0;
+  animation: lwkAmbientParticle 26s ease-in-out infinite;
+}
+
+.lwk-progress-fill {
+  transform-origin: left center;
+  animation: lwkProgressFill var(--lwk-progress-duration, 4.2s) linear both;
+}
+
+/* Smooth Courses page scroll reveal */
+.lwk-reveal {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lwk-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Premium dark layered card surface without expensive per-card backdrop-filter GPU blur passes */
+.lwk-card-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(20, 22, 34, 0.92) 0%,
+    rgba(10, 12, 19, 0.96) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.065),
+    0 18px 44px -28px rgba(0, 0, 0, 0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lwk-fade-in,
+  .lwk-fade-out,
+  .lwk-modal-in,
+  .lwk-modal-out,
+  .lwk-sheet-in,
+  .lwk-sheet-out,
+  .lwk-settings-sheet-in,
+  .lwk-settings-sheet-out,
+  .lwk-popover-in,
+  .lwk-popover-out,
+  .lwk-drawer-in,
+  .lwk-drawer-out,
+  .lwk-ambient-orb,
+  .lwk-ambient-twinkle,
+  .lwk-progress-fill {
+    animation: none;
+  }
+
+  .lwk-ambient-orb {
+    opacity: 0.7;
+  }
+
+  .lwk-ambient-twinkle {
+    opacity: calc(var(--lwk-peak-opacity, 0.5) * 0.45);
+  }
+
+  .lwk-ambient-particle {
+    animation: none;
+    opacity: calc(var(--lwk-peak-opacity, 0.35) * 0.45);
+    transform: translate3d(0, -40vh, 0);
+  }
+
+  .lwk-ambient-particle:nth-of-type(even) {
+    transform: translate3d(0, -72vh, 0);
+  }
+
+  .lwk-ambient-particle:nth-of-type(3n) {
+    transform: translate3d(0, -22vh, 0);
+  }
+
+  .lwk-reveal,
+  .lwk-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Mini Games Arcade — lightweight compositor-only micro-interactions */
+@keyframes lwkArcadeFlame {
+  0%,
+  100% {
+    transform: scale3d(1, 1, 1) rotate(-1.5deg);
+    opacity: 0.94;
+  }
+  28% {
+    transform: scale3d(1.06, 1.1, 1) rotate(2deg);
+    opacity: 1;
+  }
+  56% {
+    transform: scale3d(0.97, 1.03, 1) rotate(-1deg);
+    opacity: 0.9;
+  }
+  82% {
+    transform: scale3d(1.04, 1.08, 1) rotate(1.5deg);
+    opacity: 1;
+  }
+}
+
+@keyframes lwkXpPop {
+  0% {
+    transform: scale3d(1, 1, 1);
+  }
+  38% {
+    transform: scale3d(1.13, 1.13, 1);
+  }
+  100% {
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+@keyframes lwkXpFloat {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.92);
+  }
+  20% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate3d(0, -4px, 0) scale(1);
+  }
+  100% {
+    opacity: 0.92;
+    transform: translate3d(0, -4px, 0) scale(1);
+  }
+}
+
+@keyframes lwkSuccessPop {
+  0% {
+    transform: scale3d(0.97, 0.97, 1);
+  }
+  45% {
+    transform: scale3d(1.022, 1.022, 1);
+  }
+  100% {
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+@keyframes lwkWrongShake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  18% {
+    transform: translate3d(-6px, 0, 0);
+  }
+  38% {
+    transform: translate3d(6px, 0, 0);
+  }
+  58% {
+    transform: translate3d(-4px, 0, 0);
+  }
+  78% {
+    transform: translate3d(3px, 0, 0);
+  }
+}
+
+@keyframes lwkQuestionEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes lwkFeedbackEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes lwkWaveBar {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.lwk-arcade-flame {
+  transform-origin: center bottom;
+  animation: lwkArcadeFlame 1.8s ease-in-out infinite;
+}
+
+.lwk-xp-pop {
+  display: inline-block;
+  transform-origin: left center;
+  animation: lwkXpPop 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lwk-xp-float {
+  display: inline-block;
+  animation: lwkXpFloat 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lwk-success-pop {
+  animation: lwkSuccessPop 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lwk-wrong-shake {
+  animation: lwkWrongShake 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.lwk-question-enter {
+  animation: lwkQuestionEnter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lwk-feedback-enter {
+  animation: lwkFeedbackEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lwk-wave-bar {
+  transform-origin: center bottom;
+  animation: lwkWaveBar var(--lwk-wave-dur, 720ms) ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lwk-arcade-flame,
+  .lwk-xp-pop,
+  .lwk-xp-float,
+  .lwk-success-pop,
+  .lwk-wrong-shake,
+  .lwk-question-enter,
+  .lwk-feedback-enter,
+  .lwk-wave-bar {
+    animation: none !important;
+  }
+}
+
+

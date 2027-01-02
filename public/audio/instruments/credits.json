@@ -1,0 +1,612 @@
+[
+  {
+    "file": "acoustic_guitar_1.mp3",
+    "instrument": "Acoustic Guitar",
+    "title": "Acoustic Guitar Strummed Loop [E Major]",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/628766/",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "acoustic_guitar_2.mp3",
+    "instrument": "Acoustic Guitar",
+    "title": "The Beauty of DADGAD.wav",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/546964/",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "acoustic_guitar_3.mp3",
+    "instrument": "Acoustic Guitar",
+    "title": "AcousticGuitar-C-Chord.wav",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/315706/",
+    "durationSec": 3.4,
+    "sizeKB": 54
+  },
+  {
+    "file": "bansuri_1.mp3",
+    "instrument": "Bansuri",
+    "title": "File:Bansuri sample E bass.ogg",
+    "artist": "own work",
+    "license": "Public domain",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File%3ABansuri_sample_E_bass.ogg",
+    "durationSec": 3.8,
+    "sizeKB": 60
+  },
+  {
+    "file": "bansuri_2.mp3",
+    "instrument": "Bansuri",
+    "title": "File:Bansuri sample E bass.ogg",
+    "artist": "own work",
+    "license": "Public domain",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File%3ABansuri_sample_E_bass.ogg",
+    "durationSec": 3.8,
+    "sizeKB": 60
+  },
+  {
+    "file": "bansuri_3.mp3",
+    "instrument": "Bansuri",
+    "title": "bansuri tremolo 4 (PhonosUPF)",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/490823/",
+    "durationSec": 3.8,
+    "sizeKB": 60
+  },
+  {
+    "file": "cajon_1.mp3",
+    "instrument": "Cajon",
+    "title": "Cajon Bass Percussion Drum",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/538255/",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "cajon_2.mp3",
+    "instrument": "Cajon",
+    "title": "Cajon Bass Percussion Drum (var 2)",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/538255/",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "cajon_3.mp3",
+    "instrument": "Cajon",
+    "title": "Cajon.wav",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/378478/",
+    "durationSec": 3.4,
+    "sizeKB": 54
+  },
+  {
+    "file": "cello_1.mp3",
+    "instrument": "Cello",
+    "title": "File:Bach - Cello Suite no. 1 in G major, BWV 1007 - I. Pr\u00e9lude.ogg",
+    "artist": "Bach, Johann-Sebastian.",
+    "license": "Public domain",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File%3ABach_-_Cello_Suite_no._1_in_G_major%2C_BWV_1007_-_I._Pr%C3%A9lude.ogg",
+    "durationSec": 3.8,
+    "sizeKB": 60
+  },
+  {
+    "file": "cello_2.mp3",
+    "instrument": "Cello",
+    "title": "File:Bach - Cello Suite no. 1 in G major, BWV 1007 - I. Pr\u00e9lude.ogg",
+    "artist": "Bach, Johann-Sebastian.",
+    "license": "Public domain",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File%3ABach_-_Cello_Suite_no._1_in_G_major%2C_BWV_1007_-_I._Pr%C3%A9lude.ogg",
+    "durationSec": 3.8,
+    "sizeKB": 60
+  },
+  {
+    "file": "cello_3.mp3",
+    "instrument": "Cello",
+    "title": "cello-phrase-5sec.wav",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/368377/",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "clarinet_1.mp3",
+    "instrument": "Clarinet",
+    "title": "File:B-Klarinette, Beeth 8.III.ogg",
+    "artist": "Richard Haynes",
+    "license": "CC BY-SA 4.0",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File%3AB-Klarinette%2C_Beeth_8.III.ogg",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "clarinet_2.mp3",
+    "instrument": "Clarinet",
+    "title": "File:C-Klarinette, Barbier v Sevillia.ogg",
+    "artist": "Richard Haynes",
+    "license": "CC BY-SA 4.0",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File%3AC-Klarinette%2C_Barbier_v_Sevillia.ogg",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "clarinet_3.mp3",
+    "instrument": "Clarinet",
+    "title": "Clarinet long sustain",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/372953/",
+    "durationSec": 3.5,
+    "sizeKB": 56
+  },
+  {
+    "file": "dhol_1.mp3",
+    "instrument": "Dhol",
+    "title": "File:DHOL BEAT.wav",
+    "artist": "Johnny Kalsi",
+    "license": "CC BY 3.0",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File%3ADHOL_BEAT.wav",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "dhol_2.mp3",
+    "instrument": "Dhol",
+    "title": "File:Dhol Thap Punjab Folk.ogg",
+    "artist": "Aphijoiya",
+    "license": "CC BY-SA 4.0",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File%3ADhol_Thap_Punjab_Folk.ogg",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "dholak_1.mp3",
+    "instrument": "Dholak",
+    "title": "DHOLAK-085-01.wav",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/479246/",
+    "durationSec": 3.4,
+    "sizeKB": 54
+  },
+  {
+    "file": "dholak_2.mp3",
+    "instrument": "Dholak",
+    "title": "DHOLAK-085-01.wav (part 2)",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/479246/",
+    "durationSec": 3.4,
+    "sizeKB": 54
+  },
+  {
+    "file": "drum_kit_1.mp3",
+    "instrument": "Drum Kit",
+    "title": "106 BPM Drum Loop 1.wav",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/431874/",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "drum_kit_2.mp3",
+    "instrument": "Drum Kit",
+    "title": "[Drumloop] 110 BPM Drums 003",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/547235/",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "drum_kit_3.mp3",
+    "instrument": "Drum Kit",
+    "title": "Drum Loop With Open High Hat 100bpm",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/863447/",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "electric_guitar_1.mp3",
+    "instrument": "Electric Guitar",
+    "title": "File:Electric guitar lick in the style of Chuck Berry.wav",
+    "artist": "Include.aliment",
+    "license": "CC BY-SA 4.0",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File%3AElectric_guitar_lick_in_the_style_of_Chuck_Berry.wav",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "electric_guitar_2.mp3",
+    "instrument": "Electric Guitar",
+    "title": "Western electric Guitar Riff",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/671901/",
+    "durationSec": 3.39,
+    "sizeKB": 54
+  },
+  {
+    "file": "electric_guitar_3.mp3",
+    "instrument": "Electric Guitar",
+    "title": "Chopped Electric Guitar Riff",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/500745/",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "flute_1.mp3",
+    "instrument": "Flute",
+    "title": "Short Flute Melody.wav",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/637104/",
+    "durationSec": 3.5,
+    "sizeKB": 56
+  },
+  {
+    "file": "flute_2.mp3",
+    "instrument": "Flute",
+    "title": "JpFlute 75.wav",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/336302/",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "flute_3.mp3",
+    "instrument": "Flute",
+    "title": "flute echo",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/778756/",
+    "durationSec": 3.5,
+    "sizeKB": 56
+  },
+  {
+    "file": "harmonium_1.mp3",
+    "instrument": "Harmonium",
+    "title": "File:Harmonium (C Major).wav",
+    "artist": "ShortStat",
+    "license": "CC BY-SA 4.0",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File%3AHarmonium_(C_Major).wav",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "harmonium_2.mp3",
+    "instrument": "Harmonium",
+    "title": "Harmonium-G2",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/523889/",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "harmonium_3.mp3",
+    "instrument": "Harmonium",
+    "title": "File:Harmonium (C Major).wav",
+    "artist": "ShortStat",
+    "license": "CC BY-SA 4.0",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File%3AHarmonium_(C_Major).wav",
+    "durationSec": 2.94,
+    "sizeKB": 47
+  },
+  {
+    "file": "piano_1.mp3",
+    "instrument": "Piano",
+    "title": "Calm-Piano_ShortMelody_2024",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/745909/",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "piano_2.mp3",
+    "instrument": "Piano",
+    "title": "Piano_Melody.wav",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/386742/",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "piano_3.mp3",
+    "instrument": "Piano",
+    "title": "piano melody 3.mp3",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/44355/",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "santoor_1.mp3",
+    "instrument": "Santoor",
+    "title": "File:Santur by Mohammad R Azadehfar.wav",
+    "artist": "Mohammad R Azadehfar",
+    "license": "CC BY-SA 4.0",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File%3ASantur_by_Mohammad_R_Azadehfar.wav",
+    "durationSec": 3.48,
+    "sizeKB": 55
+  },
+  {
+    "file": "santoor_2.mp3",
+    "instrument": "Santoor",
+    "title": "File:Santur by Mohammad R Azadehfar.wav",
+    "artist": "Mohammad R Azadehfar",
+    "license": "CC BY-SA 4.0",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File%3ASantur_by_Mohammad_R_Azadehfar.wav",
+    "durationSec": 3.8,
+    "sizeKB": 60
+  },
+  {
+    "file": "santoor_3.mp3",
+    "instrument": "Santoor",
+    "title": "sant-roll-A#3.aif",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/10676/",
+    "durationSec": 3.8,
+    "sizeKB": 60
+  },
+  {
+    "file": "sarangi_1.mp3",
+    "instrument": "Sarangi",
+    "title": "File:Sarangi Music by Balaram Gandarbha.ogg",
+    "artist": "Krish Dulal",
+    "license": "CC BY-SA 3.0",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File%3ASarangi_Music_by_Balaram_Gandarbha.ogg",
+    "durationSec": 3.8,
+    "sizeKB": 60
+  },
+  {
+    "file": "sarangi_2.mp3",
+    "instrument": "Sarangi",
+    "title": "File:Sarangi Music by Balaram Gandarbha.ogg",
+    "artist": "Krish Dulal",
+    "license": "CC BY-SA 3.0",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File%3ASarangi_Music_by_Balaram_Gandarbha.ogg",
+    "durationSec": 3.8,
+    "sizeKB": 60
+  },
+  {
+    "file": "sarangi_3.mp3",
+    "instrument": "Sarangi",
+    "title": "Sarangi.mp3",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/556679/",
+    "durationSec": 3.8,
+    "sizeKB": 60
+  },
+  {
+    "file": "saxophone_1.mp3",
+    "instrument": "Saxophone",
+    "title": "cb-sax-phrase.wav",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/660699/",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "saxophone_2.mp3",
+    "instrument": "Saxophone",
+    "title": "Sax solo 1.wav",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/682337/",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "saxophone_3.mp3",
+    "instrument": "Saxophone",
+    "title": "Saxophone chinese melody",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/100476/",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "sitar_1.mp3",
+    "instrument": "Sitar",
+    "title": "File:Raga Bag Bhim, Ranjit Makkuni.ogg",
+    "artist": "TheRealRanjitMakkuni",
+    "license": "CC BY-SA 3.0",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File%3ARaga_Bag_Bhim%2C_Ranjit_Makkuni.ogg",
+    "durationSec": 3.8,
+    "sizeKB": 60
+  },
+  {
+    "file": "sitar_2.mp3",
+    "instrument": "Sitar",
+    "title": "File:Raga Kaushi Kanra, Ranjit Makkuni.ogg",
+    "artist": "TheRealRanjitMakkuni",
+    "license": "CC BY-SA 3.0",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File%3ARaga_Kaushi_Kanra%2C_Ranjit_Makkuni.ogg",
+    "durationSec": 3.8,
+    "sizeKB": 60
+  },
+  {
+    "file": "sitar_3.mp3",
+    "instrument": "Sitar",
+    "title": "File:RagaSri , Ranjit Makkuni.ogg",
+    "artist": "TheRealRanjitMakkuni",
+    "license": "CC BY-SA 3.0",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File%3ARagaSri_%2C_Ranjit_Makkuni.ogg",
+    "durationSec": 3.8,
+    "sizeKB": 60
+  },
+  {
+    "file": "tabla_1.mp3",
+    "instrument": "Tabla",
+    "title": "tabla_loop_4bars_90bpm.wav",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/242591/",
+    "durationSec": 3.8,
+    "sizeKB": 60
+  },
+  {
+    "file": "tabla_2.mp3",
+    "instrument": "Tabla",
+    "title": "tabla_loop_4bars_90bpm.wav (bar 3)",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/242591/",
+    "durationSec": 3.8,
+    "sizeKB": 60
+  },
+  {
+    "file": "tabla_3.mp3",
+    "instrument": "Tabla",
+    "title": "TablaLoop 139bpm.aif",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/536056/",
+    "durationSec": 3.8,
+    "sizeKB": 60
+  },
+  {
+    "file": "tanpura_1.mp3",
+    "instrument": "Tanpura",
+    "title": "Tanpura Slow strumming 02E minor.wav",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/416774/",
+    "durationSec": 4.0,
+    "sizeKB": 63
+  },
+  {
+    "file": "tanpura_2.mp3",
+    "instrument": "Tanpura",
+    "title": "Tanpura Slow strumming 02E minor.wav (var 2)",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/416774/",
+    "durationSec": 4.0,
+    "sizeKB": 63
+  },
+  {
+    "file": "tanpura_3.mp3",
+    "instrument": "Tanpura",
+    "title": "Tanpura note A sharp.wav",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/416606/",
+    "durationSec": 3.8,
+    "sizeKB": 60
+  },
+  {
+    "file": "trombone_1.mp3",
+    "instrument": "Trombone",
+    "title": "trombone melody",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/487641/",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "trombone_2.mp3",
+    "instrument": "Trombone",
+    "title": "tombone fanfare 2",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/491150/",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "trombone_3.mp3",
+    "instrument": "Trombone",
+    "title": "trombone set 3",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/491004/",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "trumpet_1.mp3",
+    "instrument": "Trumpet",
+    "title": "Real Trumpet Fanfare 1",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/855457/",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "trumpet_2.mp3",
+    "instrument": "Trumpet",
+    "title": "Trumpet1.wav",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/636485/",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "trumpet_3.mp3",
+    "instrument": "Trumpet",
+    "title": "Trumpet vibrato sustain",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/374183/",
+    "durationSec": 3.4,
+    "sizeKB": 54
+  },
+  {
+    "file": "violin_1.mp3",
+    "instrument": "Violin",
+    "title": "Summer - Violins Clean.wav",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/575617/",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "violin_2.mp3",
+    "instrument": "Violin",
+    "title": "Happy Solo Violin",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/517211/",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  },
+  {
+    "file": "violin_3.mp3",
+    "instrument": "Violin",
+    "title": "violin sequence 10",
+    "artist": "Freesound CC0 contributor",
+    "license": "CC0 1.0",
+    "sourcePage": "https://freesound.org/s/494645/",
+    "durationSec": 3.6,
+    "sizeKB": 57
+  }
+]

@@ -30,11 +30,14 @@ export default defineConfig(() => {
           name: 'Learn With Kaustubh',
           short_name: 'Learn With Kaustubh',
           description:
-            'For musicians, by a musician. Explore chords, scales, note-based finders, local audio analysis utilities, and live online piano courses.',
+            'For musicians, by a musician. Online piano classes, chord and scale dictionaries, note-based finders, browser audio analysis tools, and interactive ear training games.',
           theme_color: '#060608',
           background_color: '#060608',
           display: 'standalone',
-          start_url: '/',
+          orientation: 'any',
+          lang: 'en',
+          categories: ['education', 'music'],
+          start_url: '/courses',
           scope: '/',
           icons: [
             {
@@ -58,11 +61,23 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
+          cleanupOutdatedCaches: true,
+          maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
-          globIgnores: ['assets/aistudio/**'],
+          globIgnores: [
+            'assets/aistudio/**',
+            'assets/ort*.js',
+            'assets/*.wasm',
+            'audio/**',
+            'src/assets/**',
+            'og-image.jpg',
+          ],
           navigateFallback: '/index.html',
           navigateFallbackDenylist: [
             /^\/api\//,
+            /^\/assets\/aistudio\//,
+            /^\/audio\//,
+            /\.pdf$/i,
             /^\/sitemap\.xml$/,
             /^\/robots\.txt$/,
             /^\/manifest\.webmanifest$/,
@@ -70,12 +85,20 @@ export default defineConfig(() => {
           ],
           runtimeCaching: [
             {
+              urlPattern: /\/api\/.*/i,
+              handler: 'NetworkOnly',
+            },
+            {
+              urlPattern: /^https:\/\/raw\.githubusercontent\.com\/kaustubhmfd\/samples\/.*/i,
+              handler: 'NetworkOnly',
+            },
+            {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
               handler: 'CacheFirst',
               options: {
                 cacheName: 'google-fonts-cache',
                 expiration: {
-                  maxEntries: 10,
+                  maxEntries: 12,
                   maxAgeSeconds: 60 * 60 * 24 * 365,
                 },
                 cacheableResponse: {
@@ -89,7 +112,7 @@ export default defineConfig(() => {
               options: {
                 cacheName: 'gstatic-fonts-cache',
                 expiration: {
-                  maxEntries: 10,
+                  maxEntries: 16,
                   maxAgeSeconds: 60 * 60 * 24 * 365,
                 },
                 cacheableResponse: {
@@ -114,8 +137,8 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(import.meta.dirname, 'dist');
+          const srcAssets = path.resolve(import.meta.dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
@@ -123,16 +146,39 @@ export default defineConfig(() => {
         },
       },
     ],
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (!id.includes('node_modules')) return undefined;
+            if (id.includes('/firebase/') || id.includes('@firebase/')) {
+              return 'vendor-firebase';
+            }
+            if (id.includes('/react/') || id.includes('/react-dom/') || id.includes('/scheduler/')) {
+              return 'vendor-react';
+            }
+            if (id.includes('/smplr/')) {
+              return 'vendor-piano';
+            }
+            return undefined;
+          },
+        },
+      },
+    },
     optimizeDeps: {
       include: ['react', 'react-dom', 'react-dom/client', 'lucide-react'],
+      exclude: ['onnxruntime-web'],
     },
     resolve: {
       dedupe: ['react', 'react-dom'],
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     server: {
+      host: '0.0.0.0',
+      port: 3000,
+      allowedHosts: true as const,
       hmr: process.env.DISABLE_HMR !== 'true',
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },

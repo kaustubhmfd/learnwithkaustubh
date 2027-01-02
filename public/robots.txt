@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
 Sitemap: https://learnwithkaustubh.vercel.app/sitemap.xml

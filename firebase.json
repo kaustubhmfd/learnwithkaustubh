@@ -1,0 +1,7 @@
+{
+  "firestore": {
+    "database": "ai-studio-learnwithkaustub-e6fcd14a-e100-4fd1-97d6-f19fde1019dc",
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  }
+}

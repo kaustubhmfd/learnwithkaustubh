@@ -1,4 +1,4 @@
-import { NotationMode, PitchClass } from './types';
+import { NotationMode, PitchClass } from '../types/theory';
 
 export const SHARP_NAMES: readonly string[] = [
   'C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B',
@@ -189,7 +189,40 @@ export function noteToMidi(pc: PitchClass, octave: number): number {
   return (octave + 1) * 12 + pc;
 }
 
-export function semitonesToIntervalName(semitones: number): string {
+export function semitonesToIntervalName(semitones: number, degreeToken?: string): string {
+  const deg = degreeToken?.trim();
+
+  // Degree-aware disambiguation for enharmonic and compound intervals
+  if (deg) {
+    if (semitones === 6) {
+      if (deg === 'b5') return 'Diminished 5th (d5)';
+      if (deg === '#4') return 'Augmented 4th (A4)';
+    }
+    if (semitones === 8) {
+      if (deg === '#5') return 'Augmented 5th (A5)';
+      if (deg === 'b6') return 'Minor 6th (m6)';
+    }
+    if (semitones === 9 && deg === 'bb7') return 'Diminished 7th (d7)';
+    if (semitones === 10 && deg === '#6') return 'Augmented 6th (A6)';
+    if (semitones === 12 && deg === '8') return 'Perfect Octave (P8)';
+    if (semitones === 15) {
+      if (deg === 'b3') return 'Minor 10th (m10)';
+      if (deg === '#9') return 'Augmented 9th (A9)';
+    }
+    if (semitones === 16 && deg === '3') return 'Major 10th (M10)';
+    if (semitones === 18) {
+      if (deg === '#11') return 'Augmented 11th (A11)';
+      if (deg === 'b12') return 'Diminished 12th (d12)';
+    }
+    if (semitones === 19 && deg === '5') return 'Perfect 12th (P12)';
+    if (semitones === 20) {
+      if (deg === 'b13') return 'Minor 13th (m13)';
+      if (deg === '#12') return 'Augmented 12th (A12)';
+    }
+    if (semitones === 21 && (deg === '6' || deg === '13')) return 'Major 13th (M13)';
+    if (semitones === 26 && deg === '9') return 'Major 16th (M16 / Compound M9)';
+  }
+
   const names: Record<number, string> = {
     0: 'Perfect Unison (P1)',
     1: 'Minor 2nd (m2)',
@@ -207,10 +240,13 @@ export function semitonesToIntervalName(semitones: number): string {
     13: 'Minor 9th (m9)',
     14: 'Major 9th (M9)',
     15: 'Augmented 9th (A9)',
+    16: 'Major 10th (M10)',
     17: 'Perfect 11th (P11)',
     18: 'Augmented 11th (A11)',
+    19: 'Perfect 12th (P12)',
     20: 'Minor 13th (m13)',
     21: 'Major 13th (M13)',
+    26: 'Major 16th (M16 / Compound M9)',
   };
   return names[semitones] ?? `${semitones} semitones`;
 }

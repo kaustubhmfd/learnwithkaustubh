@@ -1,8 +1,17 @@
-export type CourseMode = 'regular' | 'crash';
-export type SessionType = 'group' | 'private';
-export type ProgramId = 'beginner' | 'intermediate' | 'advanced' | 'mastery';
+import {
+  BrandContact,
+  CompleteMasteryProgram,
+  CourseBenefit,
+  CourseMode,
+  CurriculumProgram,
+  ModeLabelInfo,
+  PricingEntry,
+  ProgramId,
+  SessionType,
+  StudentTestimonial,
+} from '../types/courses';
 
-export const BRAND_CONTACT = {
+export const BRAND_CONTACT: BrandContact = {
   brandName: 'Learn With Kaustubh',
   tagline: 'For musicians, by a musician.',
   whatsappNumber: '+91 9196 100886',
@@ -13,14 +22,7 @@ export const BRAND_CONTACT = {
   emailUrl: 'mailto:official.kaustubhs@gmail.com',
   brochurePdfUrl: '/assets/aistudio/Learn_With_Kaustubh_47a84b16.pdf',
   curriculumPdfUrl: '/assets/aistudio/Curriculum_-_Learn_With_Kaustubh_eff3fc3a.pdf',
-} as const;
-
-export interface CourseBenefit {
-  id: string;
-  title: string;
-  description: string;
-  icon: 'video' | 'message' | 'clipboard' | 'file' | 'infinity' | 'sparkles';
-}
+};
 
 export const COURSE_BENEFITS: readonly CourseBenefit[] = [
   {
@@ -61,16 +63,6 @@ export const COURSE_BENEFITS: readonly CourseBenefit[] = [
   },
 ];
 
-export interface CurriculumProgram {
-  id: Exclude<ProgramId, 'mastery'>;
-  number: string;
-  title: string;
-  stage: string;
-  levelNote: string;
-  accent: 'violet' | 'sky' | 'teal';
-  curriculum: readonly string[];
-}
-
 export const CURRICULUM_PROGRAMS: readonly CurriculumProgram[] = [
   {
     id: 'beginner',
@@ -83,7 +75,7 @@ export const CURRICULUM_PROGRAMS: readonly CurriculumProgram[] = [
       'Music Theory (Major & Minor Scales & Chords)',
       'Circle of Fifths',
       'Time Signature & Rhythm Basics',
-      'Finger Exercises to build strength and agility',
+      'Finger Exercises to build strength & agility',
       'Learn to play any song just by ear',
     ],
   },
@@ -122,7 +114,7 @@ export const CURRICULUM_PROGRAMS: readonly CurriculumProgram[] = [
   },
 ];
 
-export const COMPLETE_MASTERY_PROGRAM = {
+export const COMPLETE_MASTERY_PROGRAM: CompleteMasteryProgram = {
   id: 'mastery' as ProgramId,
   title: 'Complete Piano Mastery Program',
   subtitle: 'All Three Stages · Complete Learning Journey',
@@ -133,30 +125,20 @@ export const COMPLETE_MASTERY_PROGRAM = {
     { label: 'Intermediate', stage: 'Development Stage' },
     { label: 'Advanced', stage: 'Mastery Stage' },
   ],
-} as const;
+};
 
-export interface PricingEntry {
-  programId: ProgramId;
-  programTitle: string;
-  mode: CourseMode;
-  session: SessionType;
-  duration: string;
-  price: number;
-  priceFormatted: string;
-}
-
-export const COURSE_MODE_LABELS: Record<CourseMode, { title: string; subtitle: string }> = {
+export const COURSE_MODE_LABELS: Record<CourseMode, ModeLabelInfo> = {
   regular: {
     title: 'Regular Course',
-    subtitle: '2 months per stage · 6 months Complete Mastery',
+    subtitle: '2 months per stage (16 classes per stage)',
   },
   crash: {
     title: 'Crash Course',
-    subtitle: '1 month per stage · 3 months Complete Mastery',
+    subtitle: '1 month per stage (8 classes per stage)',
   },
 };
 
-export const SESSION_TYPE_LABELS: Record<SessionType, { title: string; subtitle: string }> = {
+export const SESSION_TYPE_LABELS: Record<SessionType, ModeLabelInfo> = {
   group: {
     title: 'Group Session',
     subtitle: 'Collaborative live online batch learning',
@@ -337,56 +319,6 @@ export function getPricingEntry(
     throw new Error(`Missing official pricing entry for ${programId} / ${mode} / ${session}`);
   }
   return found;
-}
-
-export function buildEnrollmentWhatsAppMessage(entry: PricingEntry): string {
-  const courseTypeLabel = entry.mode === 'regular' ? 'Regular Course' : 'Crash Course';
-  const sessionTypeLabel = entry.session === 'group' ? 'Group Session' : '1:1 Private Session';
-  const closingLine =
-    entry.session === 'group'
-      ? 'Please share the details regarding enrolment and upcoming batches.'
-      : 'Please share the details regarding enrolment.';
-
-  return [
-    'Hello Kaustubh Sir,',
-    '',
-    `I am interested in enrolling in the ${entry.programTitle}.`,
-    '',
-    `Course Type: ${courseTypeLabel}`,
-    `Session Type: ${sessionTypeLabel}`,
-    `Duration: ${entry.duration}`,
-    `Course Fee: ${entry.priceFormatted}`,
-    '',
-    closingLine,
-    '',
-    'Thank you.',
-  ].join('\n');
-}
-
-export function buildEnrollmentWhatsAppUrl(entry: PricingEntry): string {
-  const message = buildEnrollmentWhatsAppMessage(entry);
-  return `${BRAND_CONTACT.whatsappBaseUrl}?text=${encodeURIComponent(message)}`;
-}
-
-export function buildGeneralEnquiryWhatsAppUrl(): string {
-  const message = [
-    'Hello Kaustubh Sir,',
-    '',
-    'I am interested in learning Piano/Keyboard through Learn With Kaustubh.',
-    '',
-    'I would like to know more about the available courses and enrolment process.',
-    '',
-    'Thank you.',
-  ].join('\n');
-  return `${BRAND_CONTACT.whatsappBaseUrl}?text=${encodeURIComponent(message)}`;
-}
-
-export interface StudentTestimonial {
-  id: string;
-  name: string;
-  initials: string;
-  location: string;
-  quote: string;
 }
 
 /**
